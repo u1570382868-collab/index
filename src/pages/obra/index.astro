@@ -31,7 +31,7 @@ const sinAprobar = obras.filter((o) => !o.aprobada).length;
     </nav>
     {sinAprobar > 0 && (
       <Pendiente titulo={`${sinAprobar} fichas esperan tu visto bueno`}>
-        <p>En la web publicada solo salen las fichas aprobadas. Cada una lleva su lista de dudas al final.</p>
+        <p>En la web publicada solo salen las fichas aprobadas. Cada una lleva su lista de dudas.</p>
       </Pendiente>
     )}
   </div>
@@ -72,7 +72,7 @@ const sinAprobar = obras.filter((o) => !o.aprobada).length;
 
   {deBoda.length > 0 && (
     <section class="contenedor seccion-s" aria-labelledby="t-boda">
-      <h2 id="t-boda" class="rotulo">Papelería de boda</h2>
+      <h2 id="t-boda" class="rotulo">Papelería de boda y celebraciones</h2>
       <div class="rejilla">
         {deBoda.map((o) => <ObraTarjeta obra={o} />)}
       </div>

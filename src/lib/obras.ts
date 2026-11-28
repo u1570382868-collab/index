@@ -131,7 +131,8 @@ export function textoEstado(o: Obra): string | null {
     case 'disponible': return 'Disponible';
     case 'reservada': return 'Reservada';
     case 'vendida': return 'En colección particular';
-    case 'encargo-entregado': return 'Encargo entregado, en colección particular';
+    // La papelería (invitaciones, meseros, recordatorios) se entrega, pero no es una pieza de colección.
+    case 'encargo-entregado': return o.colecciones.includes('bodas') ? 'Encargo entregado' : 'Encargo entregado, en colección particular';
     case 'obra-de-estudio': return 'Obra de estudio, no está en venta';
     default: return null;
   }

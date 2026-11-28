@@ -120,7 +120,7 @@ const pendientes = [...obra.pendiente, ...(obra.aprobada ? [] : ['Cuando la des 
         <p class="nota">Publicado en {fechaLarga(obra.fecha)}. <a href={`https://www.instagram.com/p/${obra.instagram}/`} rel="noopener">Ver la publicación en Instagram</a></p>
       )}
 
-      <Pendiente titulo="Por confirmar en esta ficha" puntos={pendientes} />
+      {pendientes.length > 0 && <Pendiente titulo="Por confirmar en esta ficha" puntos={pendientes} />}
     </div>
 
     {resto.length > 0 && (
@@ -157,7 +157,7 @@ const pendientes = [...obra.pendiente, ...(obra.aprobada ? [] : ['Cuando la des 
 
   {relacionadas.length > 0 && (
     <section class="contenedor seccion-s">
-      <h2 class="otras">{esBoda ? 'Más papelería de boda' : esLienzo ? 'Otros cuadros' : 'Más acuarela y papel'}</h2>
+      <h2 class="otras">{esBoda ? 'Más papelería' : esLienzo ? 'Otros cuadros' : 'Más acuarela y papel'}</h2>
       <div class="rejilla">
         {relacionadas.map((o) => <ObraTarjeta obra={o} />)}
       </div>

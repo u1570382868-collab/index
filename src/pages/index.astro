@@ -11,6 +11,7 @@ import { dePortada, existe, fotoDe, lienzos } from '../lib/obras';
 import { MENSAJES, SITE, wa } from '../lib/site';
 import retrato from '../assets/carmen/carmen-paleta-estudio.jpg';
 import poster from '../assets/carmen/video-poster.jpg';
+import conPaleta from '../assets/carmen/carmen-paleta-selfi.jpg';
 
 const heroe = fotoDe('reflejos-del-atardecer', 1);
 const textura = fotoDe('cdr-2024-01', 3);
@@ -32,6 +33,11 @@ const puertas = [
     href: '/acuarelas/', titulo: 'Una acuarela para regalar', enlace: 'Acuarelas',
     texto: 'Una ciudad, una fachada, una playa. En papel y enmarcada.',
     foto: fotoDe('playa-de-covas-viveiro', 2),
+  },
+  {
+    href: '/talleres/', titulo: 'Un taller en tu casa', enlace: 'Talleres de pintura',
+    texto: 'Para un cumpleaños, una celebración o una tarde con amigos. En Madrid, y voy yo.',
+    foto: { src: conPaleta },
   },
 ];
 
@@ -69,7 +75,7 @@ const formatos = [
     <ul class="puertas" role="list">
       {puertas.map((p) => (
         <li class="puerta">
-          <div class="puerta-foto"><Imagen src={p.foto.src} alt="" sizes="(min-width: 56rem) 30vw, 66vw" maximo={960} /></div>
+          <div class="puerta-foto"><Imagen src={p.foto.src} alt="" sizes="(min-width: 68rem) 22vw, (min-width: 40rem) 46vw, 66vw" maximo={960} /></div>
           <h3><a href={p.href}>{p.titulo}</a></h3>
           <p>{p.texto}</p>
           <p class="puerta-enlace" aria-hidden="true">{p.enlace}</p>
@@ -179,11 +185,12 @@ const formatos = [
 
   /* ---------- tres puertas ---------- */
   .puertas { display: grid; gap: clamp(2rem, 1rem + 3vw, 3rem); }
-  @media (min-width: 56rem) { .puertas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 40rem) { .puertas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 68rem) { .puertas { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; } }
   .puerta { position: relative; display: grid; gap: 0.6rem; align-content: start; }
   .puerta-foto { aspect-ratio: 4 / 5; overflow: hidden; background: var(--niebla-2); margin-bottom: 0.6rem; }
   .puerta-foto :global(picture), .puerta-foto :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .puerta h3 { font-size: var(--t-32); font-variation-settings: 'opsz' 72; font-weight: 380; line-height: 1.1; letter-spacing: -0.01em; }
+  .puerta h3 { font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem); font-variation-settings: 'opsz' 72; font-weight: 380; line-height: 1.1; letter-spacing: -0.01em; }
   .puerta h3 a { color: var(--noche); text-decoration: none; }
   .puerta h3 a::after { content: ''; position: absolute; inset: 0; }
   .puerta h3 a:focus-visible { outline: none; }
@@ -191,7 +198,7 @@ const formatos = [
   .puerta p { max-width: 24rem; }
   .puerta-enlace { font-weight: 520; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; margin-top: 0.2rem; }
   .puerta:hover .puerta-enlace, .puerta:hover h3 a { color: var(--poso); }
-  @media (max-width: 55.99rem) { .puerta-foto { aspect-ratio: 5 / 4; } }
+  @media (max-width: 39.99rem) { .puerta-foto { aspect-ratio: 5 / 4; } }
 
   /* ---------- obra reciente ---------- */
   .cabecera-seccion { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.75rem 2rem; margin-bottom: 2.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--noche); }

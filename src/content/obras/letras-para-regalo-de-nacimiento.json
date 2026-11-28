@@ -28,6 +28,18 @@
     {
       "archivo": "letras-para-regalo-de-nacimiento-02.jpg",
       "tipo": "obra",
+      "alt": "Dos cuadros enmarcados con paspartú rosa: las iniciales con el nombre y la fecha de nacimiento, y una oración ilustrada con una cuna",
+      "pie": "Enmarcados, con el nombre y la fecha"
+    },
+    {
+      "archivo": "letras-para-regalo-de-nacimiento-03.jpg",
+      "tipo": "obra",
+      "alt": "Unas manos sostienen la letra B ya enmarcada, con paspartú azul y marco de madera",
+      "pie": "La letra, enmarcada"
+    },
+    {
+      "archivo": "letras-para-regalo-de-nacimiento-04.jpg",
+      "tipo": "obra",
       "alt": "Las iniciales M y V en blanco, rodeadas de flores y hojas en acuarela",
       "pie": null
     }
@@ -35,8 +47,6 @@
   "tarjeta": 0,
   "portada": null,
   "instagram": "DBJlngYIWfw",
-  "aprobada": false,
-  "pendiente": [
-    "No uso la foto de los cuadros enmarcados porque se leen el nombre y la fecha de nacimiento."
-  ]
+  "aprobada": true,
+  "pendiente": []
 }

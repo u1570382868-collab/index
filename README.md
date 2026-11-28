@@ -18,7 +18,7 @@ Es un sitio estático hecho con [Astro](https://astro.build). Cada obra es un ar
 ## Vista previa y web publicada
 
 - **Vista previa** (cualquier rama que no sea la principal): salen todas las fichas, con una franja arriba y notas «Por confirmar» para Carmen. Los buscadores no entran.
-- **Web publicada** (rama principal): solo salen las fichas con `"aprobada": true`, sin notas. Lo que no está confirmado no se enseña.
+- **Web publicada** (rama principal): solo salen las fichas con `"aprobada": true`, sin notas. Desde el 28 de noviembre de 2026 están todas aprobadas; para retirar una, se pone `false`.
 
 En local, `npm run dev` enseña la vista previa. Para ver la versión publicada: `VISTA_PREVIA=0 npm run build && npm run preview`.
 
@@ -86,6 +86,7 @@ Cuando Carmen tenga los archivos del móvil o fotos nuevas, se sustituyen con el
 
 - Aviso legal y condiciones de venta: necesitan los datos de la titular y la revisión de una asesoría.
 - Precios «desde», plazos y forma de pago.
-- Páginas de talleres y diario.
+- Diario de estudio.
+- De los talleres: precio, tamaño de grupo, duración y fotos reales.
 - Panel para que Carmen publique sin tocar archivos.
 - Medición de visitas y de clics en WhatsApp.

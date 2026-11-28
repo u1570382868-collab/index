@@ -1,0 +1,181 @@
+---
+import Base from '../../layouts/Base.astro';
+import Migas from '../../components/Migas.astro';
+import Imagen from '../../components/Imagen.astro';
+import Pasos from '../../components/Pasos.astro';
+import Compositor, { type Campo } from '../../components/Compositor.astro';
+import Pendiente from '../../components/Pendiente.astro';
+import Cierre from '../../components/Cierre.astro';
+import { fotoDe } from '../../lib/obras';
+import { MENSAJES, wa } from '../../lib/site';
+import retrato from '../../assets/carmen/carmen-paleta-selfi.jpg';
+import paleta from '../../assets/carmen/paleta.jpg';
+import pinceles from '../../assets/carmen/pinceles-al-sol.jpg';
+
+const migas = [{ nombre: 'Talleres', href: '/talleres/' }];
+const pintando = fotoDe('playa-os-castelos', 3);
+const mesa = fotoDe('orilla-viva', 4);
+
+const planes = [
+  { titulo: 'Cumpleaños', texto: 'En casa, con tu gente y con algo que hacer entre el aperitivo y la tarta. Cada invitado pinta el suyo.' },
+  { titulo: 'Celebraciones', texto: 'Una despedida, un aniversario, una reunión de familia. El recuerdo no es una foto: es un cuadro.' },
+  { titulo: 'Un plan con amigos', texto: 'De esos planes en Madrid que no piden reservar ni hacer cola. Una mesa, pintura y conversación.' },
+  { titulo: 'Eventos', texto: 'Si organizas algo para un grupo, cuéntamelo y vemos cómo encaja un taller.' },
+];
+
+const pasos = [
+  { titulo: 'Me escribes con la idea', texto: 'Qué celebráis, cuántos sois, qué día os viene bien y en qué zona de Madrid.' },
+  { titulo: 'Te propongo el taller', texto: 'Qué pintamos, cuánto dura y cuánto cuesta. Te lo digo por mensaje, antes de cerrar nada.' },
+  { titulo: 'Voy a tu casa', texto: 'Ese día llego con el taller y lo montamos donde quepa el grupo.' },
+  { titulo: 'Cada uno se queda su cuadro', texto: 'Pintado por él y firmado por él.' },
+];
+
+const campos: Campo[] = [
+  { id: 'fecha', etiqueta: 'Fecha', pregunta: '¿Qué día os gustaría?', ayuda: 'Una fecha o varias posibles.' },
+  { id: 'cuantos', etiqueta: 'Personas', pregunta: '¿Cuántos sois?' },
+  { id: 'ocasion', etiqueta: 'Qué celebramos', pregunta: '¿Qué plan es?', opciones: ['Cumpleaños', 'Celebración', 'Plan con amigos', 'Evento', 'Otra cosa'] },
+  { id: 'quienes', etiqueta: 'Quiénes', pregunta: '¿Quiénes pintan?', opciones: ['Adultos', 'Niños', 'De todo'] },
+  { id: 'zona', etiqueta: 'Zona', pregunta: '¿En qué zona de Madrid?', ayuda: 'El barrio o el municipio.' },
+];
+
+const dudas = [
+  { p: '¿Hace falta saber pintar?', r: 'No. Es un plan para pasarlo bien. Yo os voy guiando.' },
+  { p: '¿Dónde se hace?', r: 'En tu casa, en Madrid. Si tienes otro sitio en mente, cuéntamelo.' },
+  { p: '¿Cuánto cuesta?', r: 'Depende de cuántos seáis y de lo que pintemos. Te lo digo por mensaje, antes de cerrar la fecha.' },
+  { p: '¿Qué hay que tener en casa?', r: 'Sitio para sentar al grupo. Lo demás te lo cuento al concretar.' },
+  { p: '¿Es también una clase de pintura?', r: 'Sí: es una clase de una tarde, en grupo. Si queréis repetir o ir más despacio, lo hablamos.' },
+  { p: '¿Se puede regalar?', r: 'Sí. Dime para quién es y qué celebra, y lo organizamos.' },
+];
+
+const url = new URL('/talleres/', Astro.site).href;
+const jsonld = [{
+  '@type': 'Service', '@id': `${url}#servicio`, name: 'Talleres de pintura a domicilio en Madrid', serviceType: 'Taller de pintura para grupos', url,
+  provider: { '@id': `${Astro.site!.href}#carmen` },
+  areaServed: { '@type': 'City', name: 'Madrid' },
+  description: 'Talleres de pintura para grupos en casa del cliente, en Madrid: cumpleaños, celebraciones, planes con amigos y eventos.',
+}];
+---
+<Base
+  titulo="Taller de pintura a domicilio en Madrid para grupos · Carmen del Río"
+  descripcion="Un plan distinto en Madrid: voy a tu casa y pintamos en grupo. Para cumpleaños, celebraciones y tardes con amigos. Cada uno termina su cuadro."
+  migas={migas}
+  jsonld={jsonld}
+>
+  <div class="contenedor titulo-pagina">
+    <Migas migas={migas} />
+    <h1>Talleres de pintura a domicilio en Madrid</h1>
+  </div>
+
+  <section class="contenedor dos entrada">
+    <div class="prosa">
+      <p class="entradilla">El plan va a tu casa. Tú juntas a tu gente, yo llevo el taller y cada uno termina su cuadro.</p>
+      <p>¿Hay mejor plan que pintar con amigas? Lo escribí en mayo de 2025, después de dar mi primer taller. Desde entonces los llevo a casa de quien me lo pide, en Madrid.</p>
+      <p>Sirve para un cumpleaños, para una celebración o para una tarde en la que apetece hacer algo distinto sin salir de casa.</p>
+      <div class="botones">
+        <a class="boton" href="#cuentame">Cuéntame el plan</a>
+        <a class="boton linea" href={wa(MENSAJES.taller)} rel="noopener" data-wa="talleres">Escribir por WhatsApp</a>
+      </div>
+      <dl class="datos resumen">
+        <dt>Dónde</dt><dd>En tu casa, en Madrid</dd>
+        <dt>Para quién</dt><dd>Grupos de amigos, familias y eventos</dd>
+        <dt>Qué pintamos</dt><dd>Lo decidimos según el grupo y la ocasión</dd>
+        <dt>Qué te llevas</dt><dd>Tu cuadro, pintado por ti</dd>
+        <dt>Precio</dt><dd>Según cuántos seáis. Te lo digo por mensaje</dd>
+      </dl>
+    </div>
+    <figure>
+      <Imagen src={pintando.src} alt={pintando.alt} sizes="(min-width: 60rem) 44vw, 66vw" prioridad maximo={889} />
+      <figcaption class="nota">Pintando las rocas de Os Castelos, un encargo de 2025.</figcaption>
+    </figure>
+  </section>
+
+  <section class="contenedor seccion-s" aria-labelledby="t-planes">
+    <h2 id="t-planes" class="titulo-seccion">Para qué plan</h2>
+    <ul class="planes" role="list">
+      {planes.map((p) => (
+        <li>
+          <h3>{p.titulo}</h3>
+          <p>{p.texto}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="banda seccion" aria-labelledby="t-casa">
+    <div class="contenedor">
+      <div class="dos">
+        <h2 id="t-casa">Por qué en tu casa</h2>
+        <div class="prosa">
+          <p>Un taller de pintura suele ser en un local, a una hora fija y con gente que no conoces. Este es al revés: tu casa, tu hora y tu grupo.</p>
+          <p>No es una academia. Es un taller privado con una pintora que el resto del año pinta por encargo: playas, montañas y los lugares que le piden.</p>
+          <p><a class="enlace-fuerte" href="/obra/">Ver lo que pinto</a></p>
+        </div>
+      </div>
+      <div class="tira">
+        <figure><Imagen src={retrato} alt="Carmen del Río sonríe en su estudio con la paleta llena de pintura en la mano" sizes="(min-width: 60rem) 30vw, 34vw" maximo={960} /></figure>
+        <figure><Imagen src={paleta} alt="Una mano sostiene un papel usado como paleta, con azules y blancos" sizes="(min-width: 60rem) 30vw, 34vw" maximo={767} /></figure>
+        <figure><Imagen src={pinceles} alt="Botes con pinceles en una mesa, con el sol entrando por la ventana" sizes="(min-width: 60rem) 30vw, 34vw" maximo={960} /></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="contenedor seccion" aria-labelledby="t-como">
+    <div class="dos">
+      <div>
+        <h2 id="t-como">Cómo se organiza</h2>
+        <p class="intro">Cuatro pasos y un grupo de WhatsApp menos: lo hablamos tú y yo.</p>
+        <figure class="mesa">
+          <Imagen src={mesa.src} alt={mesa.alt} sizes="(min-width: 60rem) 30vw, 60vw" maximo={960} />
+          <figcaption class="nota">La mesa de mi estudio. La tuya quedará parecida.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <Pasos pasos={pasos} />
+        <Pendiente titulo="Por confirmar de los talleres">
+          <p>Precio o cómo lo calculas, tamaño de grupo, duración, qué llevas tú y qué pone la casa, edades y hasta dónde te desplazas. Y fotos de un taller, con permiso de quien salga: ahora la página no enseña ninguna.</p>
+        </Pendiente>
+      </div>
+    </div>
+  </section>
+
+  <section class="banda seccion" id="cuentame" aria-labelledby="t-cuentame">
+    <div class="contenedor dos">
+      <div>
+        <h2 id="t-cuentame">Cuéntame el plan</h2>
+        <p class="intro">Contesta lo que sepas. El mensaje se escribe solo y lo mandas tú por WhatsApp.</p>
+      </div>
+      <Compositor saludo="Hola Carmen, quiero organizar un taller de pintura en casa." campos={campos} origen="talleres-compositor" respaldo={MENSAJES.taller} />
+    </div>
+  </section>
+
+  <section class="contenedor seccion-s" aria-labelledby="t-dudas">
+    <h2 id="t-dudas" class="titulo-seccion">Dudas</h2>
+    <dl class="dudas">
+      {dudas.map((d) => (<><dt>{d.p}</dt><dd>{d.r}</dd></>))}
+      <dt>¿Y si prefiero un cuadro hecho por ti?</dt>
+      <dd>Eso es un encargo. Mira <a href="/encargos/">cómo funcionan</a>.</dd>
+    </dl>
+  </section>
+
+  <Cierre titulo="¿Montamos el plan?" texto="Dime qué celebráis y cuántos sois." boton="Cuéntame el plan" href={wa(MENSAJES.taller)} origen="talleres-cierre" />
+</Base>
+
+<style>
+  .entrada { padding-top: clamp(2rem, 1rem + 3vw, 3.5rem); padding-bottom: var(--aire-s); }
+  .entrada .botones { margin-top: 0.5rem; }
+  .resumen { margin-top: 1.25rem; }
+  .planes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0 2.5rem; }
+  .planes li { padding: 1.4rem 0; border-top: 1px solid var(--linea); display: grid; gap: 0.5rem; align-content: start; }
+  .planes h3 { font-size: var(--t-32); font-variation-settings: 'opsz' 72; font-weight: 380; letter-spacing: -0.01em; line-height: 1.1; }
+  .tira { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: clamp(2rem, 1rem + 3vw, 3.5rem); }
+  .tira figure { aspect-ratio: 4 / 5; overflow: hidden; background: var(--niebla); }
+  .tira :global(picture), .tira :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .intro { font-size: var(--t-20); margin-top: 1rem; max-width: 26rem; }
+  .mesa { margin-top: 2.5rem; max-width: 22rem; }
+  .dos :global(.pendiente) { margin-top: 1.5rem; }
+  .dudas { display: grid; max-width: 46rem; }
+  .dudas dt { font-family: var(--serif); font-variation-settings: 'opsz' 30; font-size: var(--t-24); line-height: 1.25; padding-top: 1.25rem; border-top: 1px solid var(--linea); }
+  .dudas dt:first-child { border-top: 0; padding-top: 0; }
+  .dudas dd { padding: 0.4rem 0 1.25rem; max-width: 38rem; }
+  #cuentame { scroll-margin-top: 1rem; }
+</style>

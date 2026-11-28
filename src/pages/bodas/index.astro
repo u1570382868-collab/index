@@ -18,6 +18,7 @@ const extremenos2 = fotoDe('meseros-de-tematica-extremena', 2);
 const ciudades = fotoDe('meseros-y-recordatorios-de-ciudades', 1);
 const impresos = fotoDe('meseros-y-recordatorios-de-ciudades', 2);
 const flores = fotoDe('flores-en-acuarela', 2);
+const comunion = fotoDe('recordatorios-de-primera-comunion', 1);
 
 const campos: Campo[] = [
   { id: 'fecha', etiqueta: 'Fecha', pregunta: '¿Cuándo os casáis?' },
@@ -35,7 +36,7 @@ const jsonld = [{
 ---
 <Base
   titulo="Invitaciones de boda en acuarela y meseros · Carmen del Río"
-  descripcion="Pinto a mano la iglesia y los lugares de vuestra boda para la invitación, los meseros y los recordatorios. Ejemplos reales."
+  descripcion="Pinto a mano la iglesia y los lugares de vuestra boda para la invitación, los meseros y los recordatorios. También recordatorios de comunión."
   migas={migas}
   jsonld={jsonld}
 >
@@ -93,12 +94,19 @@ const jsonld = [{
   <section class="contenedor seccion-s bloque" id="recordatorios" aria-labelledby="t-rec">
     <div class="bloque-texto prosa">
       <h2 id="t-rec">Recordatorios y más papelería</h2>
-      <p>Recordatorios de boda con ciudades, monumentos y paisajes. También de Primera Comunión.</p>
-      <p>Y con las mismas acuarelas, lo que haga falta: programas, menús, flores para decorar el papel.</p>
+      <p>Recordatorios de boda con ciudades, monumentos y paisajes.</p>
+      <p>Y de Primera Comunión: el niño pintado de monaguillo por delante, con su nombre y la fecha, y una oración por detrás.</p>
+      <p>Con las mismas acuarelas sale lo que haga falta: programas, menús, flores para decorar el papel.</p>
+      <ul class="fichas" role="list">
+        {[enlace('recordatorios-de-primera-comunion', 'Ver los recordatorios de Primera Comunión'), enlace('flores-en-acuarela', 'Ver las flores en acuarela')].filter(Boolean).map((e) => (
+          <li><a class="enlace-fuerte" href={e!.href}>{e!.texto}</a></li>
+        ))}
+      </ul>
     </div>
-    <div class="bloque-fotos dos-fotos">
-      <figure><Imagen src={impresos.src} alt={impresos.alt} sizes="(min-width: 60rem) 26vw, 34vw" maximo={960} /></figure>
-      <figure><Imagen src={flores.src} alt={flores.alt} sizes="(min-width: 60rem) 26vw, 34vw" maximo={960} /></figure>
+    <div class="bloque-fotos tres">
+      <figure class="grande"><Imagen src={comunion.src} alt={comunion.alt} sizes="(min-width: 60rem) 36vw, 66vw" maximo={1170} /></figure>
+      <figure><Imagen src={impresos.src} alt={impresos.alt} sizes="(min-width: 60rem) 18vw, 34vw" maximo={960} /></figure>
+      <figure><Imagen src={flores.src} alt={flores.alt} sizes="(min-width: 60rem) 18vw, 34vw" maximo={960} /></figure>
     </div>
   </section>
 
