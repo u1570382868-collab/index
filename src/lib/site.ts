@@ -34,6 +34,7 @@ export const MENSAJES = {
   lugar: 'Hola Carmen, quiero encargarte un cuadro de … Lo necesitaría para … y lo voy a colgar en …',
   boda: 'Hola Carmen, nos casamos el … en … y nos interesan las invitaciones, los meseros y los recordatorios en acuarela.',
   regaloBoda: 'Hola Carmen, quiero regalar un cuadro por una boda. El lugar es … y la boda es el …',
+  regaloCumple: 'Hola Carmen, quiero regalar un cuadro por un cumpleaños. El lugar es … y el cumpleaños es el …',
   acuarela: 'Hola Carmen, quiero encargarte una acuarela de … y la necesitaría para …',
   taller: 'Hola Carmen, quiero organizar un taller de pintura en casa. Somos … personas, sería hacia el … y celebramos …',
   subasta: 'Hola Carmen, avísame cuando abras la próxima subasta.',

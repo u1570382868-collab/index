@@ -5,7 +5,8 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://cdelri.art',
   trailingSlash: 'always',
-  build: { format: 'directory' },
+  // Los estilos van dentro de cada página (son unos 7 KB comprimidos) para que el móvil no tenga que pedirlos aparte antes de pintar.
+  build: { format: 'directory', inlineStylesheets: 'always' },
   integrations: [sitemap()],
   image: {
     // Calidad por formato. AVIF a 64 pesa un 20 % menos que WebP a 82 con una fidelidad parecida.

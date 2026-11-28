@@ -1,0 +1,98 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Migas from '../../../components/Migas.astro';
+import Imagen from '../../../components/Imagen.astro';
+import ObraTarjeta from '../../../components/ObraTarjeta.astro';
+import Compositor, { type Campo } from '../../../components/Compositor.astro';
+import Pendiente from '../../../components/Pendiente.astro';
+import Cierre from '../../../components/Cierre.astro';
+import { existe, fotoDe, obras } from '../../../lib/obras';
+import { MENSAJES, wa } from '../../../lib/site';
+
+const migas = [{ nombre: 'Encargos', href: '/encargos/' }, { nombre: 'Regalo de cumpleaños', href: '/encargos/regalo-de-cumpleanos/' }];
+const portada = fotoDe('corzos-en-penamellera-baja', 1);
+const deCumple = obras.filter((o) => o.ocasion === 'Regalo de cumpleaños');
+const campos: Campo[] = [
+  { id: 'lugar', etiqueta: 'Lugar', frase: 'El lugar es ….', pregunta: '¿Qué lugar quieres regalar?', ayuda: 'Por ejemplo, su playa, su pueblo, el campo al que va siempre o una ciudad.' },
+  { id: 'fecha', etiqueta: 'Fecha del cumpleaños', frase: 'El cumpleaños es ….', pregunta: '¿Cuándo es el cumpleaños?', ayuda: 'Por ejemplo, el 14 de junio.' },
+  { id: 'tipo', etiqueta: 'Formato', frase: 'Sobre el formato, ….', pregunta: '¿Qué te imaginas?', opciones: ['Cuadro con textura', 'Acuarela', 'No lo sé, aconséjame'] },
+  { id: 'presupuesto', etiqueta: 'Presupuesto aproximado', frase: 'El presupuesto es de unos ….', pregunta: '¿Qué presupuesto tienes?', ayuda: 'Si lo regaláis entre varios, dime el total.' },
+];
+---
+<Base
+  titulo="Regalo original de cumpleaños, un cuadro de su lugar | Carmen del Río"
+  descripcion="Un cuadro de su playa, su pueblo o su monte es un regalo de cumpleaños original y pintado a mano. Mira los que ya he pintado y cómo encargarlo."
+  imagen="/compartir-encargos.jpg"
+  imagenAlt="Carmen del Río pintando un tríptico de mar. Un cuadro de tu lugar."
+  migas={migas}
+>
+  <div class="contenedor titulo-pagina">
+    <Migas migas={migas} />
+    <h1>Un cuadro de su lugar como regalo de cumpleaños original</h1>
+  </div>
+
+  <section class="contenedor dos ancho-foto entrada">
+    <figure>
+      <Imagen src={portada.src} alt={portada.alt} sizes="(min-width: 60rem) 42vw, 66vw" prioridad />
+      <figcaption class="nota">“Corzos en Peñamellera Baja, Asturias”, de 60 × 40 cm.</figcaption>
+    </figure>
+    <div class="prosa">
+      <p class="entradilla">Para el cumpleaños de un amante del campo me encargaron unos corzos en Peñamellera Baja, en Asturias, y es una de mis obras favoritas.</p>
+      <p>Los tres regalos de cumpleaños que he pintado hasta ahora son lugares. Además de los corzos, he pintado Covadonga con la gruta y la basílica, en dos lienzos de 70 × 70 cm, y la playa de Zarautz en un lienzo de 50 × 60 cm con la espuma en relieve.</p>
+
+      <h2>Qué lugar elegir</h2>
+      <p>Si no sabes por dónde empezar, piensa en un sitio al que esa persona vuelve siempre.</p>
+      <ul>
+        <li>La playa o el pueblo de sus veranos</li>
+        <li>El campo o el monte al que se escapa</li>
+        <li>La ciudad donde nació o donde estudió</li>
+        <li>Un lugar de un viaje que no olvida</li>
+      </ul>
+      <p>Mándame las fotos que tengas del sitio y dime qué es lo que no puede faltar.</p>
+
+      <h2>Qué medida regalar</h2>
+      <p>Los corzos miden 60 × 40 cm y la playa de Zarautz 50 × 60 cm, dos medidas que caben en casi cualquier pared. Covadonga son dos lienzos de 70 × 70 cm y juntos piden una pared más larga.</p>
+      <p>Si sabes dónde lo va a colgar, <a href="/encargos/que-medida-elegir/">prueba con el ancho de su sofá</a> y verás las medidas dibujadas a escala. Si lo regaláis entre varios, decidme el presupuesto total y os propongo medida.</p>
+
+      <h2>También en acuarela</h2>
+      <p>Si prefieres algo más pequeño, pinto en acuarela ciudades, fachadas y playas. De regalo he entregado enmarcadas la Biblioteca y el Ayuntamiento de Lovaina y, en un A3 con paspartú marrón, la playa de Covas.</p>
+      <Pendiente titulo="Por confirmar">
+        <p>Con cuánta antelación hay que pedirlo para que llegue al cumpleaños, y los precios “desde” de cada formato.</p>
+      </Pendiente>
+    </div>
+  </section>
+
+  {deCumple.length > 0 && (
+    <section class="contenedor seccion-s" aria-labelledby="t-reales">
+      <h2 id="t-reales" class="titulo-seccion">Regalos de cumpleaños que he pintado</h2>
+      <div class="rejilla">
+        {deCumple.map((o) => <ObraTarjeta obra={o} />)}
+      </div>
+    </section>
+  )}
+
+  <section class="contenedor seccion-s" aria-labelledby="t-otros">
+    <div class="prosa">
+      <h2 id="t-otros">Otros regalos que me han encargado</h2>
+      <p>Para un nacimiento he pintado {existe('letras-para-regalo-de-nacimiento') ? <a href="/obra/letras-para-regalo-de-nacimiento/">letras, oraciones y abecedarios en acuarela</a> : 'letras, oraciones y abecedarios en acuarela'}, y para varias bodas, <a href="/encargos/regalo-de-boda/">el lugar de los novios</a>.</p>
+      <p>Y si lo que quieres regalar es un plan, voy a tu casa, en Madrid, a dar un <a href="/talleres/">taller de pintura para celebrar el cumpleaños</a>. Después del primero, en mayo de 2025, escribí en Instagram “¿Hay mejor plan que pintar con amigas?”.</p>
+    </div>
+  </section>
+
+  <section class="contenedor seccion" aria-labelledby="t-cuentame">
+    <div class="dos">
+      <div>
+        <h2 id="t-cuentame">Cuéntame el regalo</h2>
+        <p class="intro">Contesta lo que sepas. El mensaje se escribe solo y lo mandas tú por WhatsApp.</p>
+      </div>
+      <Compositor saludo="Hola Carmen, quiero regalar un cuadro por un cumpleaños." campos={campos} origen="regalo-cumple-compositor" respaldo={MENSAJES.regaloCumple} />
+    </div>
+  </section>
+
+  <Cierre titulo="¿Se acerca un cumpleaños?" texto="Dime qué lugar es y para cuándo lo necesitas." boton="Escríbeme" href={wa(MENSAJES.regaloCumple)} origen="regalo-cumple-cierre" segundo={{ texto: 'Cómo funciona un encargo', href: '/encargos/' }} />
+</Base>
+
+<style>
+  .entrada { padding-top: clamp(2rem, 1rem + 3vw, 3.5rem); padding-bottom: var(--aire-s); }
+  .intro { font-size: var(--t-20); margin-top: 1rem; max-width: 26rem; }
+</style>

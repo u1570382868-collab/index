@@ -191,6 +191,8 @@ const pendientes = [...obra.pendiente, ...(obra.aprobada ? [] : ['Cuando la des 
         {coleccion && <a class="enlace-fuerte" href={`/${coleccion.slug}/`}>Ver {coleccion.h1.toLowerCase()}</a>}
         {esGrande(obra) && <a class="enlace-fuerte" href="/cuadros-grandes/">Ver cuadros grandes para el salón</a>}
         {pieza && <a class="enlace-fuerte" href={`/bodas/${pieza.slug}/`}>{pieza.h1}</a>}
+        {obra.ocasion === 'Regalo de boda' && <a class="enlace-fuerte" href="/encargos/regalo-de-boda/">Un cuadro como regalo de boda</a>}
+        {obra.ocasion === 'Regalo de cumpleaños' && <a class="enlace-fuerte" href="/encargos/regalo-de-cumpleanos/">Un cuadro como regalo de cumpleaños</a>}
         {esBoda && <a class="enlace-fuerte" href="/bodas/">Ver la papelería de boda</a>}
         <a class="enlace-fuerte" href="/obra/">Ver toda la obra</a>
       </p>
