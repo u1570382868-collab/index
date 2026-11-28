@@ -27,6 +27,7 @@ const grafo: Record<string, unknown>[] = [
   { '@type': 'WebSite', '@id': `${base}#web`, url: base, name: SITE.nombre, inLanguage: 'es' },
   {
     '@type': 'Person', '@id': `${base}#carmen`, name: SITE.nombre, alternateName: SITE.alias, jobTitle: 'Artista', url: base,
+    description: SITE.frase,
     sameAs: [SITE.instagram],
     address: { '@type': 'PostalAddress', addressLocality: 'Madrid', addressCountry: 'ES' },
   },
