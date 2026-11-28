@@ -51,6 +51,7 @@ export const OBRA: Pregunta[] = [
   { p: '¿Se pueden comprar los cuadros que salen en la web?', r: 'Casi todos fueron encargos y ya tienen casa, pero si te gusta uno puedo pintarte algo parecido. Cuando un cuadro está disponible o sale a subasta, lo dice su ficha.' },
   { p: '¿Puedo ver un cuadro de cerca?', r: 'Cada foto de una ficha se abre a tamaño completo, que es la mejor manera de ver la textura sin tener el cuadro delante.' },
   { p: '¿Cuánto ocupa un cuadro en mi pared?', r: 'En cada ficha está dibujado a escala sobre un sofá de 200 cm.', enlace: { href: '/encargos/que-medida-elegir/', texto: 'Aquí puedes probar con el ancho del tuyo' } },
+  { p: '¿Qué lugares has pintado?', r: 'Sobre todo playas y sitios del norte, de Galicia al País Vasco, y también Formigal, Madrid y El Puerto de Santa María.', enlace: { href: '/lugares/', texto: 'Ver los lugares en un mapa' } },
   { p: '¿Puedo usar las fotos de tus cuadros?', r: 'Las obras y las fotos son mías, así que pregúntame antes de usarlas.' },
 ];
 

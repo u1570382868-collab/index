@@ -90,6 +90,8 @@ const datos = JSON.stringify({ '@context': 'https://schema.org', '@graph': grafo
     <link rel="preload" as="font" type="font/woff2" href={frauncesUrl} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={hankenUrl} crossorigin />
     <script is:inline>document.documentElement.classList.add('js');</script>
+    {/* En Chrome, la página siguiente se empieza a descargar al posar el cursor o al tocar el enlace, y así abre al instante. Los demás navegadores lo ignoran. */}
+    <script is:inline type="speculationrules" set:html={JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/_astro/*' } }] }, eagerness: 'moderate' }] })} />
     <script type="application/ld+json" set:html={datos} />
   </head>
   <body>
