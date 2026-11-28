@@ -7,7 +7,7 @@ import Pendiente from '../../components/Pendiente.astro';
 import Cierre from '../../components/Cierre.astro';
 import SubastaTarjeta from '../../components/SubastaTarjeta.astro';
 import { cerradas, dia, euros, masAlta, vivas } from '../../lib/subastas';
-import { MENSAJES, wa } from '../../lib/site';
+import { MENSAJES, faq, wa } from '../../lib/site';
 import estudio from '../../assets/carmen/estudio-lienzos.jpg';
 
 const migas = [{ nombre: 'Subastas', href: '/subastas/' }];
@@ -47,6 +47,7 @@ const resultado = (s: (typeof cerradas)[number]) => {
   imagen="/compartir-subastas.jpg"
   imagenAlt="Lienzos de Carmen del Río en su estudio. Subastas de cuadros originales."
   migas={migas}
+  jsonld={[faq(new URL('/subastas/', Astro.site).href, dudas)]}
 >
   <div class="contenedor titulo-pagina">
     <Migas migas={migas} />

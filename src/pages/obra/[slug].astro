@@ -160,6 +160,7 @@ const pendientes = [...obra.pendiente, ...(obra.aprobada ? [] : ['Cuando la des 
               : `Mide ${obra.medidas.ancho} cm de ancho por ${obra.medidas.alto} cm de alto.`}
             {' '}Si dudas con el tamaño para tu casa, mándame una foto de la pared y lo vemos.
           </p>
+          <p class="espacio"><a class="enlace-fuerte" href="/encargos/que-medida-elegir/">Prueba con el ancho de tu sofá</a></p>
         </div>
         <Escala ancho={obra.medidas.ancho} alto={obra.medidas.alto} paneles={obra.medidas.paneles} titulo={obra.titulo} />
       </div>
