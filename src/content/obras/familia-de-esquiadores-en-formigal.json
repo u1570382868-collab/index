@@ -1,0 +1,53 @@
+{
+  "titulo": "Familia de esquiadores en Formigal",
+  "provisional": true,
+  "referencia": "CDR-2026-01",
+  "fecha": "2026-01-07",
+  "anio": "2026",
+  "soporte": "lienzo",
+  "tecnica": "Acrílico sobre lienzo",
+  "formato": "unica",
+  "medidas": {
+    "ancho": 100,
+    "alto": 60,
+    "paneles": 1
+  },
+  "paneles": 1,
+  "medidasTexto": null,
+  "estado": "encargo-entregado",
+  "precio": null,
+  "ocasion": "Encargo",
+  "lugar": "Formigal",
+  "historia": "Una familia de esquiadores en Formigal, descendiendo la Vuelta desde la Foratata. Padres, siete hijos y el perro, todos juntos entre montañas.\nFue un placer enorme pintar este cuadro.",
+  "colecciones": [
+    "paisajes",
+    "cuadros-con-textura"
+  ],
+  "imagenes": [
+    {
+      "archivo": "familia-de-esquiadores-en-formigal-01.jpg",
+      "tipo": "obra",
+      "alt": "Cuadro de montañas nevadas con una fila de esquiadores diminutos en la pista, sobre un caballete",
+      "pie": null
+    },
+    {
+      "archivo": "familia-de-esquiadores-en-formigal-02.jpg",
+      "tipo": "detalle",
+      "alt": "Detalle: la cumbre nevada y, abajo, los esquiadores y el perro bajando por la pista",
+      "pie": "Detalle"
+    },
+    {
+      "archivo": "familia-de-esquiadores-en-formigal-03.jpg",
+      "tipo": "carmen",
+      "alt": "Carmen del Río de pie junto al cuadro en el caballete",
+      "pie": null
+    }
+  ],
+  "tarjeta": 0,
+  "portada": 2,
+  "instagram": "DTNLY37gJya",
+  "aprobada": true,
+  "pendiente": [
+    "El título es mío, sacado de tu texto. Ponle el tuyo si tiene."
+  ]
+}

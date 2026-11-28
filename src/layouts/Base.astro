@@ -1,0 +1,82 @@
+---
+import '@fontsource-variable/fraunces/opsz.css';
+import '@fontsource-variable/hanken-grotesk/wght.css';
+import '../styles/base.css';
+import frauncesUrl from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url';
+import hankenUrl from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
+import Cabecera from '../components/Cabecera.astro';
+import Pie from '../components/Pie.astro';
+import { SITE, VISTA_PREVIA } from '../lib/site';
+
+interface Miga { nombre: string; href: string }
+interface Props {
+  titulo: string;
+  descripcion: string;
+  imagen?: string;
+  imagenAlt?: string;
+  migas?: Miga[];
+  jsonld?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+const { titulo, descripcion, imagen, imagenAlt, migas = [], jsonld = [], noindex = false } = Astro.props;
+const base = Astro.site!.href;
+const canonica = new URL(Astro.url.pathname, Astro.site).href;
+const compartir = new URL(imagen ?? '/compartir.jpg', Astro.site).href;
+
+const grafo: Record<string, unknown>[] = [
+  { '@type': 'WebSite', '@id': `${base}#web`, url: base, name: SITE.nombre, inLanguage: 'es' },
+  {
+    '@type': 'Person', '@id': `${base}#carmen`, name: SITE.nombre, alternateName: SITE.alias, jobTitle: 'Artista', url: base,
+    sameAs: [SITE.instagram],
+    address: { '@type': 'PostalAddress', addressLocality: 'Madrid', addressCountry: 'ES' },
+  },
+];
+if (migas.length) {
+  grafo.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ nombre: 'Inicio', href: '/' }, ...migas].map((m, i) => ({
+      '@type': 'ListItem', position: i + 1, name: m.nombre, item: new URL(m.href, Astro.site).href,
+    })),
+  });
+}
+grafo.push(...jsonld);
+const datos = JSON.stringify({ '@context': 'https://schema.org', '@graph': grafo });
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonica} />
+    {(VISTA_PREVIA || noindex) && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#ECEDED" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content={SITE.nombre} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:image" content={compartir} />
+    {imagenAlt && <meta property="og:image:alt" content={imagenAlt} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" as="font" type="font/woff2" href={frauncesUrl} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={hankenUrl} crossorigin />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script type="application/ld+json" set:html={datos} />
+  </head>
+  <body>
+    <a class="salto" href="#contenido">Saltar al contenido</a>
+    {VISTA_PREVIA && (
+      <aside class="aviso-previa" aria-label="Aviso de vista previa"><p>Vista previa. Las notas «Por confirmar» solo se ven aquí: en la web publicada no salen.</p></aside>
+    )}
+    <Cabecera />
+    <main id="contenido">
+      <slot />
+    </main>
+    <Pie />
+  </body>
+</html>

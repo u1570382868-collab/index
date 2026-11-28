@@ -1,0 +1,200 @@
+import type { ImageMetadata } from 'astro';
+import { MENSAJES, VISTA_PREVIA, wa } from './site';
+
+export type Estado = 'disponible' | 'reservada' | 'vendida' | 'encargo-entregado' | 'obra-de-estudio' | 'por-confirmar';
+export type Formato = 'unica' | 'diptico' | 'triptico' | 'serie';
+export type Soporte = 'lienzo' | 'papel';
+export type TipoImagen = 'obra' | 'detalle' | 'canto' | 'pared' | 'estudio' | 'proceso' | 'simulacion' | 'carmen' | 'lugar';
+
+export interface Medidas { ancho: number; alto: number; paneles: number }
+export interface ImagenObra { archivo: string; tipo: TipoImagen; alt: string; pie: string | null; src: ImageMetadata }
+export interface Obra {
+  slug: string;
+  titulo: string;
+  provisional: boolean;
+  referencia: string;
+  fecha: string;
+  anio: string;
+  soporte: Soporte;
+  tecnica: string | null;
+  formato: Formato;
+  medidas: Medidas | null;
+  paneles: number;
+  medidasTexto: string | null;
+  estado: Estado;
+  precio: number | null;
+  ocasion: string | null;
+  lugar: string | null;
+  historia: string | null;
+  colecciones: string[];
+  imagenes: ImagenObra[];
+  tarjeta: number;
+  portada: number | null;
+  instagram: string | null;
+  aprobada: boolean;
+  pendiente: string[];
+}
+
+const archivos = import.meta.glob<Record<string, unknown>>('/src/content/obras/*.json', { eager: true, import: 'default' });
+const fotos = import.meta.glob<ImageMetadata>('/src/assets/obras/*.{jpg,jpeg,png,webp}', { eager: true, import: 'default' });
+const foto = (archivo: string): ImageMetadata => {
+  const hallada = fotos[`/src/assets/obras/${archivo}`];
+  if (!hallada) throw new Error(`Falta la imagen ${archivo} en src/assets/obras`);
+  return hallada;
+};
+
+const todas: Obra[] = Object.entries(archivos)
+  .map(([ruta, d]) => {
+    const dato = d as Record<string, any>;
+    return {
+      slug: ruta.split('/').pop()!.replace('.json', ''),
+      titulo: dato.titulo,
+      provisional: !!dato.provisional,
+      referencia: dato.referencia,
+      fecha: dato.fecha,
+      anio: dato.anio ?? String(dato.fecha).slice(0, 4),
+      soporte: dato.soporte ?? 'lienzo',
+      tecnica: dato.tecnica ?? null,
+      formato: dato.formato ?? 'unica',
+      medidas: dato.medidas ?? null,
+      paneles: dato.paneles ?? dato.medidas?.paneles ?? 1,
+      medidasTexto: dato.medidasTexto ?? null,
+      estado: dato.estado ?? 'por-confirmar',
+      precio: dato.precio ?? null,
+      ocasion: dato.ocasion ?? null,
+      lugar: dato.lugar ?? null,
+      historia: dato.historia ?? null,
+      colecciones: dato.colecciones ?? [],
+      imagenes: (dato.imagenes ?? []).map((i: any) => ({ ...i, pie: i.pie ?? null, src: foto(i.archivo) })),
+      tarjeta: dato.tarjeta ?? 0,
+      portada: dato.portada ?? null,
+      instagram: dato.instagram ?? null,
+      aprobada: !!dato.aprobada,
+      pendiente: dato.pendiente ?? [],
+    } satisfies Obra;
+  })
+  .sort((a, b) => (a.fecha < b.fecha ? 1 : a.fecha > b.fecha ? -1 : a.referencia < b.referencia ? 1 : -1));
+
+/** En la web publicada solo salen las fichas que Carmen ha aprobado. En la vista previa salen todas. */
+export const obras: Obra[] = todas.filter((o) => VISTA_PREVIA || o.aprobada);
+
+export const lienzos = obras.filter((o) => o.soporte === 'lienzo');
+export const papel = obras.filter((o) => o.soporte === 'papel');
+export const obraPorSlug = (slug: string) => obras.find((o) => o.slug === slug);
+export const obrasDe = (coleccion: string) => obras.filter((o) => o.colecciones.includes(coleccion));
+export const dePortada = () => obras.filter((o) => o.portada !== null).sort((a, b) => a.portada! - b.portada!);
+
+/** Imagen de una ficha por su posición (1 es la primera). Sirve para usar fotos de obras en otras páginas. */
+export function fotoDe(slug: string, n = 1): ImagenObra {
+  const o = todas.find((x) => x.slug === slug);
+  const i = o?.imagenes[n - 1];
+  if (!i) throw new Error(`No existe la imagen ${n} de la obra ${slug}`);
+  return i;
+}
+/** Enlace a una ficha solo si esa ficha se publica. Evita enlaces rotos en la web publicada. */
+export const existe = (slug: string) => obras.some((o) => o.slug === slug);
+
+export const imagenTarjeta = (o: Obra) => o.imagenes[o.tarjeta] ?? o.imagenes[0];
+
+export const HUECO = 5; // centímetros entre lienzos al colgar un díptico o un tríptico
+export const anchoTotal = (m: Medidas) => m.ancho * m.paneles + HUECO * (m.paneles - 1);
+
+const nombreFormato: Record<Formato, string> = { unica: 'Pieza única', diptico: 'Díptico', triptico: 'Tríptico', serie: 'Serie' };
+
+export function textoTecnica(o: Obra): string {
+  return o.tecnica ?? (o.soporte === 'lienzo' ? 'Pintura sobre lienzo' : 'Sobre papel');
+}
+
+export function textoMedidas(o: Obra): string | null {
+  if (o.medidasTexto) return o.medidasTexto;
+  if (!o.medidas) return null;
+  const { ancho, alto, paneles } = o.medidas;
+  const base = `${ancho} × ${alto} cm`;
+  return paneles > 1 ? `${base} cada ${o.soporte === 'lienzo' ? 'lienzo' : 'pieza'}` : base;
+}
+
+/** Medidas en corto, para las tarjetas: «3 de 60 × 60 cm». */
+export function medidasCortas(o: Obra): string | null {
+  if (o.medidasTexto) return o.medidasTexto.split(',')[0];
+  if (!o.medidas) return null;
+  const { ancho, alto, paneles } = o.medidas;
+  return paneles > 1 ? `${paneles} de ${ancho} × ${alto} cm` : `${ancho} × ${alto} cm`;
+}
+
+export function textoFormato(o: Obra): string {
+  if (o.formato === 'serie') return o.paneles > 1 ? `Serie de ${o.paneles}` : 'Serie';
+  return nombreFormato[o.formato];
+}
+
+export function textoEstado(o: Obra): string | null {
+  switch (o.estado) {
+    case 'disponible': return 'Disponible';
+    case 'reservada': return 'Reservada';
+    case 'vendida': return 'En colección particular';
+    // La papelería (invitaciones, meseros, recordatorios) se entrega, pero no es una pieza de colección.
+    case 'encargo-entregado': return o.colecciones.includes('bodas') ? 'Encargo entregado' : 'Encargo entregado, en colección particular';
+    case 'obra-de-estudio': return 'Obra de estudio, no está en venta';
+    default: return null;
+  }
+}
+
+/** Texto corto para las tarjetas del catálogo. */
+export function estadoCorto(o: Obra): string | null {
+  switch (o.estado) {
+    case 'disponible': return 'Disponible';
+    case 'reservada': return 'Reservada';
+    case 'vendida': return 'En colección particular';
+    case 'encargo-entregado': return o.ocasion ?? 'Encargo';
+    case 'obra-de-estudio': return 'Obra de estudio';
+    default: return null;
+  }
+}
+
+export function botonDe(o: Obra): { texto: string; href: string; externo: boolean } {
+  const nombre = `${o.titulo} (${o.referencia})`;
+  switch (o.estado) {
+    case 'disponible': return { texto: 'Me interesa esta obra', href: wa(MENSAJES.interesa(nombre)), externo: true };
+    case 'reservada': return { texto: 'Avísame si se libera', href: wa(MENSAJES.avisame(nombre)), externo: true };
+    case 'vendida':
+    case 'encargo-entregado':
+    case 'obra-de-estudio': return { texto: 'Quiero algo parecido', href: wa(MENSAJES.parecido(nombre)), externo: true };
+    default: return { texto: 'Pregúntame por esta obra', href: wa(MENSAJES.pregunta(nombre)), externo: true };
+  }
+}
+
+export interface Coleccion {
+  slug: string;
+  nombre: string;
+  h1: string;
+  titulo: string;
+  descripcion: string;
+}
+
+export const COLECCIONES: Coleccion[] = [
+  {
+    slug: 'cuadros-con-textura', nombre: 'Con textura', h1: 'Cuadros con textura',
+    titulo: 'Cuadros con textura hechos a mano · Carmen del Río',
+    descripcion: 'Acrílico con relieve de harina, sal y arena. Cuadros con textura pintados a mano y encargos a medida desde mi estudio en Madrid.',
+  },
+  {
+    slug: 'marinas', nombre: 'Mar', h1: 'Cuadros de mar, barcos y playas',
+    titulo: 'Cuadros de mar, barcos y playas · Carmen del Río',
+    descripcion: 'Marinas con textura pintadas a mano: playas del Cantábrico, veleros y mares de niebla. Encarga la tuya.',
+  },
+  {
+    slug: 'paisajes', nombre: 'Montaña y campo', h1: 'Cuadros de paisajes y montañas',
+    titulo: 'Cuadros de paisajes y montañas pintados a mano · Carmen del Río',
+    descripcion: 'Montañas, valles y campo pintados a mano: Formigal, Covadonga, Asturias. Cuéntame tu lugar y te lo pinto.',
+  },
+  {
+    slug: 'abstractos', nombre: 'Abstractos', h1: 'Cuadros abstractos',
+    titulo: 'Cuadros abstractos con textura · Carmen del Río',
+    descripcion: 'Horizontes y atardeceres abstractos en acrílico con relieve. Piezas únicas, dípticos y trípticos pintados a mano en Madrid.',
+  },
+  {
+    slug: 'acuarelas', nombre: 'Acuarelas', h1: 'Acuarelas',
+    titulo: 'Acuarelas de ciudades y lugares por encargo · Carmen del Río',
+    descripcion: 'Acuarelas de ciudades, iglesias y playas, del natural o por encargo, en papel o enmarcadas para regalar.',
+  },
+];
+export const coleccionPorSlug = (slug: string) => COLECCIONES.find((c) => c.slug === slug);

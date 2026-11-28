@@ -1,0 +1,105 @@
+---
+import Base from '../../layouts/Base.astro';
+import Migas from '../../components/Migas.astro';
+import ObraTarjeta from '../../components/ObraTarjeta.astro';
+import Pendiente from '../../components/Pendiente.astro';
+import { COLECCIONES, lienzos, obras, obrasDe, papel } from '../../lib/obras';
+import { MENSAJES, wa } from '../../lib/site';
+
+const migas = [{ nombre: 'Obra', href: '/obra/' }];
+const recientes = lienzos.filter((o) => o.fecha >= '2024');
+const primeros = lienzos.filter((o) => o.fecha < '2024');
+const papelSinBoda = papel.filter((o) => !o.colecciones.includes('bodas') || o.colecciones.includes('acuarelas'));
+const deBoda = papel.filter((o) => o.colecciones.includes('bodas') && !o.colecciones.includes('acuarelas'));
+const filtros = COLECCIONES.filter((c) => obrasDe(c.slug).length > 0);
+const sinAprobar = obras.filter((o) => !o.aprobada).length;
+---
+<Base
+  titulo="Obra: cuadros originales y acuarelas · Carmen del Río"
+  descripcion="Todos mis cuadros y acuarelas desde 2022, con sus medidas, su técnica y para quién fueron. Si te gusta uno, te pinto algo parecido."
+  migas={migas}
+>
+  <div class="contenedor cabeza">
+    <Migas migas={migas} />
+    <h1>Obra</h1>
+    <p class="entradilla estrecho">Cada cuadro con sus medidas, su técnica y la ocasión para la que lo pinté. Casi todos fueron encargos y hoy viven en casa de alguien.</p>
+    <nav class="filtros" aria-label="Ver por tipo">
+      <ul role="list">
+        {filtros.map((c) => <li><a href={`/${c.slug}/`}>{c.nombre}</a></li>)}
+        <li><a href="/bodas/">Bodas</a></li>
+      </ul>
+    </nav>
+    {sinAprobar > 0 && (
+      <Pendiente titulo={`${sinAprobar} fichas esperan tu visto bueno`}>
+        <p>En la web publicada solo salen las fichas aprobadas. Cada una lleva su lista de dudas.</p>
+      </Pendiente>
+    )}
+  </div>
+
+  {obras.length === 0 && (
+    <section class="contenedor seccion-s">
+      <p class="entradilla estrecho">Estoy terminando de revisar las fichas. Mientras tanto, la obra está en <a href="https://www.instagram.com/c.delri/" rel="noopener">Instagram</a>.</p>
+    </section>
+  )}
+
+  {recientes.length > 0 && (
+    <section class="contenedor seccion-s" aria-labelledby="t-lienzos">
+      <h2 id="t-lienzos" class="rotulo">Cuadros</h2>
+      <div class="rejilla">
+        {recientes.map((o, i) => <ObraTarjeta obra={o} prioridad={i < 3} />)}
+      </div>
+    </section>
+  )}
+
+  {primeros.length > 0 && (
+    <section class="contenedor seccion-s" aria-labelledby="t-primeros">
+      <h2 id="t-primeros" class="rotulo">Primeros encargos, 2022 y 2023</h2>
+      <p class="estrecho intro">Dípticos y trípticos de mar, de atardecer y de desierto. Aquí empecé a mezclar el acrílico con harina, azúcar y sal gorda.</p>
+      <div class="rejilla">
+        {primeros.map((o) => <ObraTarjeta obra={o} />)}
+      </div>
+    </section>
+  )}
+
+  {papelSinBoda.length > 0 && (
+    <section class="contenedor seccion-s" aria-labelledby="t-papel">
+      <h2 id="t-papel" class="rotulo">Acuarela y papel</h2>
+      <div class="rejilla">
+        {papelSinBoda.map((o) => <ObraTarjeta obra={o} />)}
+      </div>
+    </section>
+  )}
+
+  {deBoda.length > 0 && (
+    <section class="contenedor seccion-s" aria-labelledby="t-boda">
+      <h2 id="t-boda" class="rotulo">Papelería de boda y celebraciones</h2>
+      <div class="rejilla">
+        {deBoda.map((o) => <ObraTarjeta obra={o} />)}
+      </div>
+      <p class="mas"><a class="enlace-fuerte" href="/bodas/">Ver bodas en acuarela</a></p>
+    </section>
+  )}
+
+  <section class="contenedor seccion-s">
+    <div class="cierre">
+      <h2>¿Te gusta alguno?</h2>
+      <p>Los que fueron encargos ya tienen casa, pero puedo pintarte uno parecido con tu lugar.</p>
+      <div class="botones">
+        <a class="boton" href={wa(MENSAJES.lugar)} rel="noopener" data-wa="obra">Cuéntame tu lugar</a>
+        <a class="boton linea" href="/encargos/">Cómo funciona un encargo</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cabeza { padding-top: 1.5rem; display: grid; gap: 1.5rem; }
+  h1 { margin-top: clamp(1rem, 3vw, 2.5rem); }
+  .filtros ul { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .filtros a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 1rem; border: 1px solid var(--bruma); color: var(--noche); text-decoration: none; font-size: var(--t-15); }
+  .filtros a:hover { background: var(--noche); border-color: var(--noche); color: var(--niebla); }
+  .rotulo { font-size: var(--t-32); margin-bottom: 2rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--noche); }
+  .intro { margin: -0.75rem 0 2.5rem; color: var(--tenue); }
+  .mas { margin-top: 2.5rem; }
+  .cierre { display: grid; gap: 1rem; max-width: 38rem; }
+</style>

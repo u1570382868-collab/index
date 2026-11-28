@@ -1,0 +1,41 @@
+{
+  "titulo": "Inspirado en el atardecer",
+  "provisional": true,
+  "referencia": "CDR-2023-02",
+  "fecha": "2023-04-12",
+  "anio": "2023",
+  "soporte": "lienzo",
+  "tecnica": "Acrílico, azúcar y harina sobre lienzo",
+  "formato": "diptico",
+  "medidas": {
+    "ancho": 30,
+    "alto": 30,
+    "paneles": 2
+  },
+  "paneles": 2,
+  "medidasTexto": null,
+  "estado": "vendida",
+  "precio": null,
+  "ocasion": "Cuadros para amigos",
+  "lugar": null,
+  "historia": null,
+  "colecciones": [
+    "abstractos",
+    "cuadros-con-textura"
+  ],
+  "imagenes": [
+    {
+      "archivo": "inspirado-en-el-atardecer-01.jpg",
+      "tipo": "obra",
+      "alt": "Dos lienzos pequeños: un cielo naranja y rosa sobre un mar azul oscuro",
+      "pie": null
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "Cq7iiPzNi3i",
+  "aprobada": true,
+  "pendiente": [
+    "El título son tus palabras del pie de foto. Cámbialo si quieres."
+  ]
+}

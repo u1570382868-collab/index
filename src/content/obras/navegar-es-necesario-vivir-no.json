@@ -1,0 +1,54 @@
+{
+  "titulo": "Navegar es necesario, vivir no",
+  "provisional": false,
+  "referencia": "CDR-2025-10",
+  "fecha": "2025-10-22",
+  "anio": "2025",
+  "soporte": "lienzo",
+  "tecnica": null,
+  "formato": "unica",
+  "medidas": {
+    "ancho": 130,
+    "alto": 75,
+    "paneles": 1
+  },
+  "paneles": 1,
+  "medidasTexto": null,
+  "estado": "encargo-entregado",
+  "precio": null,
+  "ocasion": "Encargo",
+  "lugar": null,
+  "historia": "Me encantan los encargos con significado.",
+  "colecciones": [
+    "marinas"
+  ],
+  "imagenes": [
+    {
+      "archivo": "navegar-es-necesario-vivir-no-01.jpg",
+      "tipo": "obra",
+      "alt": "Velero de tres palos con todas las velas desplegadas sobre un mar verde azulado",
+      "pie": null
+    },
+    {
+      "archivo": "navegar-es-necesario-vivir-no-02.jpg",
+      "tipo": "pared",
+      "alt": "El cuadro colgado en una pared gris verdosa, sobre un sofá rosa",
+      "pie": "En su casa"
+    },
+    {
+      "archivo": "navegar-es-necesario-vivir-no-03.jpg",
+      "tipo": "canto",
+      "alt": "Canto del lienzo, pintado, visto de lado",
+      "pie": "El canto"
+    }
+  ],
+  "tarjeta": 0,
+  "portada": 4,
+  "instagram": "DQHUVvaDP8y",
+  "aprobada": true,
+  "pendiente": [
+    "Falta la técnica: publicaste solo «lienzo».",
+    "Cuenta cuál era el significado, con permiso de quien lo encargó.",
+    "Confirma que hay permiso para enseñar la foto del salón."
+  ]
+}

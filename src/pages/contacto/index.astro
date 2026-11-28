@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import Migas from '../../components/Migas.astro';
+import Imagen from '../../components/Imagen.astro';
+import { fotoDe } from '../../lib/obras';
+import { MENSAJES, SITE, wa } from '../../lib/site';
+const migas = [{ nombre: 'Contacto', href: '/contacto/' }];
+const foto = fotoDe('familia-de-esquiadores-en-formigal', 3);
+---
+<Base
+  titulo="Contacto · Carmen del Río"
+  descripcion="Escríbeme por WhatsApp para encargar un cuadro, una acuarela o la papelería de tu boda. Estoy en Madrid y te contesto yo."
+  migas={migas}
+>
+  <div class="contenedor titulo-pagina">
+    <Migas migas={migas} />
+    <h1>Escríbeme</h1>
+  </div>
+  <section class="contenedor dos entrada">
+    <div class="prosa">
+      <p class="entradilla">Por WhatsApp. Te contesto yo.</p>
+      <div class="botones">
+        <a class="boton" href={wa(MENSAJES.general)} rel="noopener" data-wa="contacto">Abrir WhatsApp</a>
+        <a class="boton linea" href={SITE.instagram} rel="noopener">Instagram, @c.delri</a>
+      </div>
+      <p class="cifras">Mi número es el {SITE.telefono}. Estoy en Madrid.</p>
+
+      <h2>Qué contarme</h2>
+      <ul>
+        <li>El lugar o el motivo.</li>
+        <li>Para quién es y para cuándo.</li>
+        <li>Dónde irá colgado, o el ancho de la pared.</li>
+        <li>Un presupuesto aproximado, si lo tienes.</li>
+      </ul>
+      <p>Si prefieres ir por partes, hay preguntas guiadas para <a href="/encargos/#cuentame">un cuadro</a>, para <a href="/encargos/regalo-de-boda/">un regalo de boda</a>, para <a href="/bodas/#cuentame">la papelería de vuestra boda</a> y para <a href="/talleres/#cuentame">un taller en casa</a>.</p>
+    </div>
+    <figure>
+      <Imagen src={foto.src} alt={foto.alt} sizes="(min-width: 60rem) 44vw, 66vw" prioridad maximo={1280} />
+    </figure>
+  </section>
+</Base>
+
+<style>
+  .entrada { padding-top: clamp(2rem, 1rem + 3vw, 3.5rem); }
+  .entrada figure { max-width: 30rem; }
+</style>

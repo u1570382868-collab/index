@@ -1,0 +1,52 @@
+{
+  "titulo": "Meseros de temática extremeña",
+  "provisional": false,
+  "referencia": "CDR-2026-03",
+  "fecha": "2026-03-15",
+  "anio": "2026",
+  "soporte": "papel",
+  "tecnica": "Acuarela",
+  "formato": "serie",
+  "medidas": null,
+  "paneles": 1,
+  "medidasTexto": null,
+  "estado": "encargo-entregado",
+  "precio": null,
+  "ocasion": "Boda",
+  "lugar": null,
+  "historia": "Meseros de temática extremeña. Cada mesa lleva el nombre de un lugar, un plato o una fiesta de Extremadura: Cáceres, Zafra, Almendralejo, las migas, el jamón ibérico, el Carnaval de Badajoz.",
+  "colecciones": [
+    "bodas"
+  ],
+  "imagenes": [
+    {
+      "archivo": "meseros-de-tematica-extremena-01.jpg",
+      "tipo": "obra",
+      "alt": "Una mano sostiene cuatro meseros en acuarela: migas extremeñas, pimentón de la Vera, cava extremeño y jamón ibérico",
+      "pie": null
+    },
+    {
+      "archivo": "meseros-de-tematica-extremena-02.jpg",
+      "tipo": "obra",
+      "alt": "Meseros de la mesa presidencial, con una casa de Almendralejo, y de la mesa 16, sobre lino y con tulipanes",
+      "pie": null
+    },
+    {
+      "archivo": "meseros-de-tematica-extremena-03.jpg",
+      "tipo": "obra",
+      "alt": "Meseros de las mesas 4 y 5: una mujer con traje regional y una figura del Carnaval de Badajoz",
+      "pie": null
+    },
+    {
+      "archivo": "meseros-de-tematica-extremena-04.jpg",
+      "tipo": "obra",
+      "alt": "Meseros de las mesas 2 y 8, con las vistas de Zafra y de Cáceres",
+      "pie": null
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "DV6I4ncjPmF",
+  "aprobada": true,
+  "pendiente": []
+}

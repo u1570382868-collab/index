@@ -1,0 +1,222 @@
+---
+import Base from '../../layouts/Base.astro';
+import Migas from '../../components/Migas.astro';
+import Imagen from '../../components/Imagen.astro';
+import Escala from '../../components/Escala.astro';
+import Pasos from '../../components/Pasos.astro';
+import Compositor, { type Campo } from '../../components/Compositor.astro';
+import Pendiente from '../../components/Pendiente.astro';
+import Cierre from '../../components/Cierre.astro';
+import { existe, fotoDe, obras } from '../../lib/obras';
+import { MENSAJES, wa } from '../../lib/site';
+
+const migas = [{ nombre: 'Encargos', href: '/encargos/' }];
+const pintando = fotoDe('playa-os-castelos', 3);
+const entregados = obras.filter((o) => o.estado === 'encargo-entregado').length;
+
+interface Enlace { slug: string; texto: string }
+const ocasiones: { titulo: string; texto: string; foto: ReturnType<typeof fotoDe>; enlaces: Enlace[]; mas?: { href: string; texto: string } }[] = [
+  {
+    titulo: 'Regalo de boda',
+    texto: 'El sitio donde se prometieron, en dos lienzos. Un cielo con escayola. Unas acuarelas de Lovaina, enmarcadas.',
+    foto: fotoDe('santuario-de-santo-andre-de-teixido', 3),
+    enlaces: [
+      { slug: 'santuario-de-santo-andre-de-teixido', texto: 'Santo André de Teixido' },
+      { slug: 'cielo-abierto', texto: 'Cielo abierto' },
+      { slug: 'biblioteca-y-ayuntamiento-de-lovaina', texto: 'Lovaina' },
+    ],
+    mas: { href: '/encargos/regalo-de-boda/', texto: 'Un cuadro como regalo de boda' },
+  },
+  {
+    titulo: 'Cumpleaños',
+    texto: 'Covadonga, con la gruta y la basílica. Unos corzos para un amante del campo. La playa de Zarautz.',
+    foto: fotoDe('corzos-en-penamellera-baja', 1),
+    enlaces: [
+      { slug: 'covadonga', texto: 'Covadonga' },
+      { slug: 'corzos-en-penamellera-baja', texto: 'Corzos en Peñamellera Baja' },
+      { slug: 'playa-de-zarautz', texto: 'Playa de Zarautz' },
+    ],
+  },
+  {
+    titulo: 'Para tu casa',
+    texto: 'Un velero de 130 × 75 cm. Una barca varada en dos lienzos. Una familia entera esquiando, con el perro.',
+    foto: fotoDe('familia-de-esquiadores-en-formigal', 3),
+    enlaces: [
+      { slug: 'navegar-es-necesario-vivir-no', texto: 'Navegar es necesario, vivir no' },
+      { slug: 'que-grande-tu-mar-que-pequena-mi-barca', texto: 'Que grande Tu mar' },
+      { slug: 'familia-de-esquiadores-en-formigal', texto: 'Formigal' },
+    ],
+  },
+  {
+    titulo: 'Para un negocio',
+    texto: 'Tres piezas para una cafetería nueva de Madrid, en tonos tierra y con referencias al arte rupestre.',
+    foto: fotoDe('tres-piezas-para-un-cafe-de-madrid', 2),
+    enlaces: [{ slug: 'tres-piezas-para-un-cafe-de-madrid', texto: 'Tres piezas para un café de Madrid' }],
+  },
+];
+
+const medidas = [
+  { ancho: 40, alto: 40, paneles: 1, nombre: '40 × 40 cm', obra: 'Verso l’alto' },
+  { ancho: 60, alto: 40, paneles: 1, nombre: '60 × 40 cm', obra: 'Corzos en Peñamellera Baja' },
+  { ancho: 100, alto: 60, paneles: 1, nombre: '100 × 60 cm', obra: 'Formigal' },
+  { ancho: 100, alto: 80, paneles: 1, nombre: '100 × 80 cm', obra: 'Reflejos del atardecer' },
+  { ancho: 130, alto: 75, paneles: 1, nombre: '130 × 75 cm', obra: 'Navegar es necesario, vivir no' },
+  { ancho: 150, alto: 50, paneles: 1, nombre: '150 × 50 cm', obra: 'Orilla viva' },
+  { ancho: 60, alto: 80, paneles: 2, nombre: 'Díptico de 60 × 80 cm', obra: 'Que grande Tu mar' },
+  { ancho: 60, alto: 60, paneles: 3, nombre: 'Tríptico de 60 × 60 cm', obra: 'Playa Os Castelos' },
+];
+
+const campos: Campo[] = [
+  { id: 'lugar', etiqueta: 'Lugar o motivo', pregunta: '¿Qué lugar o motivo quieres?', ayuda: 'Una playa, una casa, una montaña, una frase.' },
+  { id: 'cuando', etiqueta: 'Para cuándo', pregunta: '¿Para cuándo lo necesitas?', ayuda: 'Una fecha, o «sin prisa».' },
+  { id: 'donde', etiqueta: 'Dónde irá', pregunta: '¿Dónde irá colgado?', ayuda: 'Si sabes el ancho de la pared, dímelo.' },
+  { id: 'presupuesto', etiqueta: 'Presupuesto aproximado', pregunta: '¿Qué presupuesto aproximado tienes?', ayuda: 'Me ayuda a proponerte medida y formato.' },
+];
+
+const dudas = [
+  { p: '¿Pintas a partir de fotos?', r: 'Sí. Mándame las que tengas del lugar y dime qué es lo que no puede faltar.' },
+  { p: '¿Cuánto cuesta?', r: 'Depende de la medida y del formato. Te lo digo por mensaje, antes de empezar.' },
+  { p: '¿Va enmarcado?', r: 'No hace falta. Pinto los cantos del lienzo para que se pueda colgar tal cual.' },
+  { p: '¿Va firmado?', r: 'Sí, con mi firma: C.delri.' },
+  { p: '¿Puede ser más de un lienzo?', r: 'Sí. He pintado dípticos, trípticos y una serie de seis lienzos pequeños.' },
+];
+
+const url = new URL('/encargos/', Astro.site).href;
+const jsonld = [{
+  '@type': 'Service', '@id': `${url}#servicio`, name: 'Cuadros por encargo', serviceType: 'Pintura por encargo', url,
+  provider: { '@id': `${Astro.site!.href}#carmen` },
+  description: 'Cuadros con textura y acuarelas pintados a mano por encargo: un lugar, una medida y una ocasión.',
+}];
+---
+<Base
+  titulo="Cuadros por encargo pintados a mano · Carmen del Río"
+  descripcion="Cuéntame el lugar y te lo pinto. Cómo funciona un encargo, qué medidas hago y para qué ocasiones me los piden."
+  migas={migas}
+  jsonld={jsonld}
+>
+  <div class="contenedor titulo-pagina">
+    <Migas migas={migas} />
+    <h1>Cuadros por encargo</h1>
+  </div>
+
+  <section class="contenedor dos entrada">
+    <div class="prosa">
+      <p class="entradilla">Cuéntame el lugar y te lo pinto.</p>
+      <p>Casi todo lo que ves en esta web empezó con un mensaje. Alguien quería una playa, una montaña o un sitio que solo significa algo para él, y me lo contó.</p>
+      <p>Pinto sobre lienzo, con acrílico y textura, en una pieza o en varias. Y en acuarela, cuando lo que quieres es una ciudad o una fachada.</p>
+      {entregados > 0 && <p>En esta web hay {entregados} encargos entregados, cada uno con su medida, su técnica y su ocasión.</p>}
+      <div class="botones">
+        <a class="boton" href="#cuentame">Cuéntame tu lugar</a>
+        <a class="boton linea" href="/obra/">Ver la obra</a>
+      </div>
+    </div>
+    <figure>
+      <Imagen src={pintando.src} alt={pintando.alt} sizes="(min-width: 60rem) 44vw, 66vw" prioridad />
+      <figcaption class="nota">Pintando las rocas de Os Castelos.</figcaption>
+    </figure>
+  </section>
+
+  <section class="contenedor seccion-s" aria-labelledby="t-ocasiones">
+    <h2 id="t-ocasiones" class="titulo-seccion">Para qué me los piden</h2>
+    <ul class="ocasiones" role="list">
+      {ocasiones.map((o) => (
+        <li>
+          <div class="ocasion-foto"><Imagen src={o.foto.src} alt={o.foto.alt} sizes="(min-width: 56rem) 22vw, 66vw" maximo={960} /></div>
+          <h3>{o.titulo}</h3>
+          <p>{o.texto}</p>
+          <ul class="ocasion-enlaces" role="list">
+            {o.enlaces.filter((e) => existe(e.slug)).map((e) => <li><a href={`/obra/${e.slug}/`}>{e.texto}</a></li>)}
+          </ul>
+          {o.mas && <p><a class="enlace-fuerte" href={o.mas.href}>{o.mas.texto}</a></p>}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="contenedor seccion-s" aria-labelledby="t-como">
+    <div class="dos">
+      <div>
+        <h2 id="t-como">Cómo funciona</h2>
+        <p class="como-intro">Cuatro pasos, sin formularios. Hablamos por WhatsApp de principio a fin.</p>
+      </div>
+      <div>
+        <Pasos />
+        <Pendiente titulo="Por confirmar en el proceso">
+          <p>Señal y forma de pago, plazo habitual por tamaño, envío o entrega en mano, y si enseñas fotos mientras pintas. Con eso completo esta parte.</p>
+        </Pendiente>
+      </div>
+    </div>
+  </section>
+
+  <section class="banda seccion" aria-labelledby="t-medidas">
+    <div class="contenedor">
+      <div class="dos medidas-cabeza">
+        <h2 id="t-medidas">Qué medidas hago</h2>
+        <p>He pintado desde 20 × 20 hasta 150 × 50 cm, y conjuntos de dos, tres y seis lienzos. Estas ocho medidas están dibujadas a escala sobre un sofá de 200 cm. Si la tuya no está, también se puede.</p>
+      </div>
+      <ul class="medidas" role="list">
+        {medidas.map((m) => (
+          <li>
+            <Escala ancho={m.ancho} alto={m.alto} paneles={m.paneles} titulo={m.obra} compacto />
+            <p class="medida-nombre cifras">{m.nombre}</p>
+            <p class="nota">{m.obra}</p>
+          </li>
+        ))}
+      </ul>
+      <Pendiente titulo="Faltan los precios «desde»">
+        <p>Un precio de partida por formato ayuda a que escriba quien no sabe si puede permitírselo. Cuando los tengas, los pongo bajo cada medida.</p>
+      </Pendiente>
+    </div>
+  </section>
+
+  <section class="contenedor seccion" id="cuentame" aria-labelledby="t-cuentame">
+    <div class="dos">
+      <div>
+        <h2 id="t-cuentame">Cuéntame tu lugar</h2>
+        <p class="como-intro">Cuatro preguntas. Contesta las que sepas y el mensaje se escribe solo.</p>
+      </div>
+      <Compositor saludo="Hola Carmen, quiero encargarte un cuadro." campos={campos} origen="encargos-compositor" respaldo={MENSAJES.lugar} />
+    </div>
+  </section>
+
+  <section class="contenedor seccion-s" aria-labelledby="t-dudas">
+    <h2 id="t-dudas" class="titulo-seccion">Dudas</h2>
+    <dl class="dudas">
+      {dudas.map((d) => (<><dt>{d.p}</dt><dd>{d.r}</dd></>))}
+      <dt>¿Y si lo quiero en acuarela?</dt>
+      <dd>También. Mira las <a href="/acuarelas/">acuarelas</a> y, si es para una boda, <a href="/bodas/">bodas en acuarela</a>.</dd>
+      <dt>¿Haces talleres?</dt>
+      <dd>Sí, y voy a tu casa: para cumpleaños, celebraciones y planes con amigos en Madrid. Mira los <a href="/talleres/">talleres de pintura a domicilio</a>.</dd>
+    </dl>
+    <Pendiente titulo="Dudas que aún no puedo contestar por ti">
+      <p>Cuánto tarda un encargo, si envías fuera de Madrid y qué pasa si alguien quiere cambios a mitad.</p>
+    </Pendiente>
+  </section>
+
+  <Cierre titulo="¿Empezamos?" texto="Un mensaje con el lugar y la ocasión. Lo demás lo hablamos." boton="Cuéntame tu lugar" href={wa(MENSAJES.lugar)} origen="encargos-cierre" />
+</Base>
+
+<style>
+  .entrada { padding-top: clamp(2rem, 1rem + 3vw, 3.5rem); padding-bottom: var(--aire-s); }
+  .entrada .botones { margin-top: 0.5rem; }
+  .ocasiones { display: grid; gap: 3rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  .ocasiones > li { display: grid; gap: 0.6rem; align-content: start; }
+  .ocasion-foto { aspect-ratio: 4 / 5; overflow: hidden; background: var(--niebla-2); margin-bottom: 0.5rem; }
+  .ocasion-foto :global(picture), .ocasion-foto :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .ocasion-enlaces { display: grid; gap: 0; }
+  .ocasion-enlaces a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: var(--t-15); }
+  .como-intro { font-size: var(--t-20); margin-top: 1rem; max-width: 26rem; }
+  .dos :global(.pendiente) { margin-top: 1.5rem; }
+  .medidas-cabeza { margin-bottom: 3rem; align-items: end; }
+  .medidas-cabeza p { max-width: 34rem; }
+  .medidas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1.5rem; align-items: start; }
+  @media (min-width: 56rem) { .medidas { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3rem 2.5rem; } }
+  .medida-nombre { font-family: var(--serif); font-variation-settings: 'opsz' 30; font-size: var(--t-20); margin-top: 0.9rem; }
+  .banda :global(.pendiente) { margin-top: 3rem; max-width: 40rem; }
+  .dudas { display: grid; max-width: 46rem; }
+  .dudas dt { font-family: var(--serif); font-variation-settings: 'opsz' 30; font-size: var(--t-24); line-height: 1.25; padding-top: 1.25rem; border-top: 1px solid var(--linea); }
+  .dudas dt:first-child { border-top: 0; padding-top: 0; }
+  .dudas dd { padding: 0.4rem 0 1.25rem; max-width: 38rem; }
+  .dudas + :global(.pendiente) { margin-top: 2rem; max-width: 46rem; }
+  #cuentame { scroll-margin-top: 1rem; }
+</style>

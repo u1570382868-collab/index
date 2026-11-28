@@ -1,0 +1,42 @@
+{
+  "titulo": "Sin título (niebla y azul, díptico)",
+  "provisional": true,
+  "referencia": "CDR-2022-07",
+  "fecha": "2022-12-28",
+  "anio": "2022",
+  "soporte": "lienzo",
+  "tecnica": "Acrílico sobre lienzo",
+  "formato": "diptico",
+  "medidas": {
+    "ancho": 80,
+    "alto": 80,
+    "paneles": 2
+  },
+  "paneles": 2,
+  "medidasTexto": null,
+  "estado": "por-confirmar",
+  "precio": null,
+  "ocasion": null,
+  "lugar": null,
+  "historia": null,
+  "colecciones": [
+    "abstractos",
+    "marinas"
+  ],
+  "imagenes": [
+    {
+      "archivo": "cdr-2022-07-01.jpg",
+      "tipo": "obra",
+      "alt": "Díptico: niebla blanca arriba y azul profundo abajo, con una línea de relieve en el horizonte",
+      "pie": null
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "CmtkDuMox18",
+  "aprobada": true,
+  "pendiente": [
+    "No tiene título. El que ves entre paréntesis es una descripción mía.",
+    "La foto es pequeña. Si tienes otra mejor, la cambio."
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "titulo": "Sin título (playa de Berria, díptico)",
+  "provisional": true,
+  "referencia": "CDR-2022-06",
+  "fecha": "2022-11-08",
+  "anio": "2022",
+  "soporte": "lienzo",
+  "tecnica": "Acrílico sobre lienzo",
+  "formato": "diptico",
+  "medidas": {
+    "ancho": 60,
+    "alto": 60,
+    "paneles": 2
+  },
+  "paneles": 2,
+  "medidasTexto": null,
+  "estado": "por-confirmar",
+  "precio": null,
+  "ocasion": null,
+  "lugar": "Playa de Berria, Cantabria",
+  "historia": "Inspirada siempre en paisajes.",
+  "colecciones": [
+    "marinas",
+    "abstractos",
+    "cuadros-con-textura"
+  ],
+  "imagenes": [
+    {
+      "archivo": "cdr-2022-06-01.jpg",
+      "tipo": "obra",
+      "alt": "Díptico sobre una balda: cielo gris y un mar azul oscuro con relieves de color en el horizonte",
+      "pie": null
+    },
+    {
+      "archivo": "cdr-2022-06-02.jpg",
+      "tipo": "detalle",
+      "alt": "Detalle del horizonte: empastes rosas, amarillos y blancos sobre el azul",
+      "pie": "Detalle"
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "CktU901ogPc",
+  "aprobada": true,
+  "pendiente": [
+    "No tiene título. El que ves entre paréntesis es una descripción mía."
+  ]
+}

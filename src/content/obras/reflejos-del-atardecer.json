@@ -1,0 +1,53 @@
+{
+  "titulo": "Reflejos del atardecer",
+  "provisional": false,
+  "referencia": "CDR-2025-08",
+  "fecha": "2025-09-10",
+  "anio": "2025",
+  "soporte": "lienzo",
+  "tecnica": "Acrílico sobre lienzo",
+  "formato": "unica",
+  "medidas": {
+    "ancho": 100,
+    "alto": 80,
+    "paneles": 1
+  },
+  "paneles": 1,
+  "medidasTexto": null,
+  "estado": "por-confirmar",
+  "precio": null,
+  "ocasion": null,
+  "lugar": null,
+  "historia": "He disfrutado muchísimo de este cuadro tan especial. Me encantan los colores.",
+  "colecciones": [
+    "abstractos",
+    "cuadros-con-textura"
+  ],
+  "imagenes": [
+    {
+      "archivo": "reflejos-del-atardecer-01.jpg",
+      "tipo": "carmen",
+      "alt": "Carmen del Río sentada junto al cuadro, con la paleta al lado, delante de una puerta de acero oxidado",
+      "pie": null
+    },
+    {
+      "archivo": "reflejos-del-atardecer-02.jpg",
+      "tipo": "obra",
+      "alt": "El cuadro entero: franjas grises, rojas y doradas sobre un primer plano claro",
+      "pie": null
+    },
+    {
+      "archivo": "reflejos-del-atardecer-03.jpg",
+      "tipo": "carmen",
+      "alt": "Carmen pinta sentada junto al cuadro, con la paleta sobre las rodillas",
+      "pie": null
+    }
+  ],
+  "tarjeta": 1,
+  "portada": null,
+  "instagram": "DObjp3AjK8K",
+  "aprobada": true,
+  "pendiente": [
+    "¿Está disponible? Si lo está, falta el precio."
+  ]
+}

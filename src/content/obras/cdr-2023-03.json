@@ -1,0 +1,48 @@
+{
+  "titulo": "Sin título (horizonte verde)",
+  "provisional": true,
+  "referencia": "CDR-2023-03",
+  "fecha": "2023-05-08",
+  "anio": "2023",
+  "soporte": "lienzo",
+  "tecnica": "Acrílico, harina y azúcar sobre lienzo",
+  "formato": "unica",
+  "medidas": {
+    "ancho": 100,
+    "alto": 70,
+    "paneles": 1
+  },
+  "paneles": 1,
+  "medidasTexto": null,
+  "estado": "por-confirmar",
+  "precio": null,
+  "ocasion": null,
+  "lugar": null,
+  "historia": null,
+  "colecciones": [
+    "abstractos",
+    "cuadros-con-textura"
+  ],
+  "imagenes": [
+    {
+      "archivo": "cdr-2023-03-01.jpg",
+      "tipo": "obra",
+      "alt": "Un cielo rosa sobre un campo verde, separados por una franja oscura en relieve",
+      "pie": null
+    },
+    {
+      "archivo": "cdr-2023-03-02.jpg",
+      "tipo": "detalle",
+      "alt": "Detalle de la franja del horizonte, con la pintura en relieve",
+      "pie": "Detalle"
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "Cr_D4aFNWBO",
+  "aprobada": true,
+  "pendiente": [
+    "No tiene título. El que ves entre paréntesis es una descripción mía.",
+    "¿Está disponible?"
+  ]
+}

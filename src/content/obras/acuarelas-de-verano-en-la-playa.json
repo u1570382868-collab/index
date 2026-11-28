@@ -1,0 +1,40 @@
+{
+  "titulo": "Acuarelas de verano en la playa",
+  "provisional": false,
+  "referencia": "CDR-2024-10",
+  "fecha": "2024-10-01",
+  "anio": "2024",
+  "soporte": "papel",
+  "tecnica": "Acuarela en cuaderno",
+  "formato": "serie",
+  "medidas": null,
+  "paneles": 1,
+  "medidasTexto": null,
+  "estado": "obra-de-estudio",
+  "precio": null,
+  "ocasion": null,
+  "lugar": null,
+  "historia": "Acuarelas de este verano en la playa: atardecer en el mar y pruebas de colores con cangrejos.",
+  "colecciones": [
+    "acuarelas"
+  ],
+  "imagenes": [
+    {
+      "archivo": "acuarelas-de-verano-en-la-playa-01.jpg",
+      "tipo": "obra",
+      "alt": "Página de cuaderno llena de cangrejos en acuarela, cada uno de un color",
+      "pie": null
+    },
+    {
+      "archivo": "acuarelas-de-verano-en-la-playa-02.jpg",
+      "tipo": "obra",
+      "alt": "Página de cuaderno con un atardecer en la playa y unas figuras en la orilla",
+      "pie": null
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "DAkzTBmi_33",
+  "aprobada": true,
+  "pendiente": []
+}

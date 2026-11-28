@@ -1,0 +1,79 @@
+---
+// Preguntas que componen el mensaje de WhatsApp. No envía nada: solo escribe el mensaje y abre WhatsApp.
+import { SITE, wa } from '../lib/site';
+export interface Campo { id: string; pregunta: string; etiqueta: string; ayuda?: string; opciones?: string[]; largo?: boolean }
+interface Props { saludo: string; campos: Campo[]; boton?: string; origen: string; respaldo: string }
+const { saludo, campos, boton = 'Abrir WhatsApp con el mensaje', origen, respaldo } = Astro.props;
+---
+<form class="compositor" data-compositor data-saludo={saludo} data-numero={SITE.whatsapp} novalidate>
+  {campos.map((c) => c.opciones ? (
+    <fieldset class="campo" data-etiqueta={c.etiqueta}>
+      <legend>{c.pregunta}</legend>
+      <div class="opciones">
+        {c.opciones.map((o, i) => (
+          <label class="opcion"><input type="checkbox" name={c.id} value={o} id={`${c.id}-${i}`} /> <span>{o}</span></label>
+        ))}
+      </div>
+      {c.ayuda && <p class="ayuda">{c.ayuda}</p>}
+    </fieldset>
+  ) : (
+    <div class="campo">
+      <label for={`f-${c.id}`}>{c.pregunta}</label>
+      {c.largo
+        ? <textarea id={`f-${c.id}`} name={c.id} rows="3" data-etiqueta={c.etiqueta} aria-describedby={c.ayuda ? `a-${c.id}` : undefined}></textarea>
+        : <input id={`f-${c.id}`} name={c.id} type="text" autocomplete="off" data-etiqueta={c.etiqueta} aria-describedby={c.ayuda ? `a-${c.id}` : undefined} />}
+      {c.ayuda && <p class="ayuda" id={`a-${c.id}`}>{c.ayuda}</p>}
+    </div>
+  ))}
+  <div class="vista" aria-live="polite">
+    <p class="nota">Así queda tu mensaje</p>
+    <p class="mensaje" data-vista>{saludo}</p>
+  </div>
+  <div class="botones">
+    <button class="boton" type="submit" data-wa={origen}>{boton}</button>
+  </div>
+  <p class="nota">Esta página no envía ni guarda nada. El botón abre WhatsApp con el mensaje escrito y tú decides si lo mandas.</p>
+  <noscript><p><a class="enlace-fuerte" href={wa(respaldo)} rel="noopener">Escríbeme por WhatsApp</a></p></noscript>
+</form>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-compositor]').forEach(function (f) {
+      var vista = f.querySelector('[data-vista]');
+      function mensaje() {
+        var lineas = [f.getAttribute('data-saludo')];
+        f.querySelectorAll('[data-etiqueta]').forEach(function (el) {
+          var valor = '';
+          if (el.tagName === 'FIELDSET') {
+            valor = Array.prototype.map.call(el.querySelectorAll('input:checked'), function (i) { return i.value; }).join(', ');
+          } else { valor = el.value.trim(); }
+          if (valor) lineas.push(el.getAttribute('data-etiqueta') + ': ' + valor);
+        });
+        return lineas.join('\n');
+      }
+      function pinta() { if (vista) vista.textContent = mensaje(); }
+      f.addEventListener('input', pinta);
+      f.addEventListener('change', pinta);
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        window.location.href = 'https://wa.me/' + f.getAttribute('data-numero') + '?text=' + encodeURIComponent(mensaje());
+      });
+      pinta();
+    });
+  })();
+</script>
+
+<style>
+  .compositor { display: grid; gap: 1.4rem; max-width: 40rem; }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  legend { font-size: var(--t-15); font-weight: 520; padding: 0; margin-bottom: 0.4rem; }
+  .opciones { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .opcion { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; padding: 0.4rem 0.9rem; border: 1px solid var(--bruma); background: var(--papel); font-size: var(--t-15); font-weight: 400; cursor: pointer; }
+  .opcion input { width: 1.1rem; height: 1.1rem; min-height: 0; margin: 0; accent-color: var(--pizarra); padding: 0; }
+  .opcion:has(input:checked) { border-color: var(--noche); background: var(--niebla-2); }
+  .opcion:has(input:focus-visible) { outline: 2px solid var(--poso); outline-offset: 2px; }
+  textarea { resize: vertical; }
+  .vista { border-left: 2px solid var(--arena); padding: 0.25rem 0 0.25rem 1rem; }
+  .mensaje { white-space: pre-line; font-size: var(--t-15); line-height: 1.5; margin-top: 0.25rem; overflow-wrap: anywhere; }
+  :global(html:not(.js)) .vista, :global(html:not(.js)) .compositor .botones { display: none; }
+</style>

@@ -1,0 +1,48 @@
+{
+  "titulo": "Meseros y recordatorios de ciudades",
+  "provisional": false,
+  "referencia": "CDR-2025-11",
+  "fecha": "2025-11-15",
+  "anio": "2025",
+  "soporte": "papel",
+  "tecnica": "Acuarela",
+  "formato": "serie",
+  "medidas": null,
+  "paneles": 1,
+  "medidasTexto": null,
+  "estado": "encargo-entregado",
+  "precio": null,
+  "ocasion": "Boda",
+  "lugar": null,
+  "historia": "Meseros y recordatorios de boda: ciudades, monumentos y paisajes. Los hacemos entre dos, Almas de Norte y yo.",
+  "colecciones": [
+    "bodas"
+  ],
+  "imagenes": [
+    {
+      "archivo": "meseros-y-recordatorios-de-ciudades-01.jpg",
+      "tipo": "obra",
+      "alt": "Seis meseros en acuarela con su número de mesa: El Escorial, Barcelona, Lourdes, Fátima, Montecarmelo y Málaga",
+      "pie": null
+    },
+    {
+      "archivo": "meseros-y-recordatorios-de-ciudades-02.jpg",
+      "tipo": "detalle",
+      "alt": "Los meseros ya impresos y amontonados; arriba, el de Barcelona con la Sagrada Familia",
+      "pie": "Detalle"
+    },
+    {
+      "archivo": "meseros-y-recordatorios-de-ciudades-03.jpg",
+      "tipo": "obra",
+      "alt": "Otros seis meseros en acuarela, entre ellos Madrid, Vitoria, Florencia y Zarauz",
+      "pie": null
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "DRE2vccjLuO",
+  "aprobada": true,
+  "pendiente": [
+    "Confirma cómo quieres acreditar a Almas de Norte."
+  ]
+}

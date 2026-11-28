@@ -1,0 +1,42 @@
+{
+  "titulo": "Sin título (espuma y arena, tríptico)",
+  "provisional": true,
+  "referencia": "CDR-2023-05",
+  "fecha": "2023-06-25",
+  "anio": "2023",
+  "soporte": "lienzo",
+  "tecnica": "Acrílico, harina y azúcar sobre lienzo",
+  "formato": "triptico",
+  "medidas": {
+    "ancho": 60,
+    "alto": 60,
+    "paneles": 3
+  },
+  "paneles": 3,
+  "medidasTexto": null,
+  "estado": "encargo-entregado",
+  "precio": null,
+  "ocasion": "Encargo",
+  "lugar": null,
+  "historia": null,
+  "colecciones": [
+    "marinas",
+    "cuadros-con-textura"
+  ],
+  "imagenes": [
+    {
+      "archivo": "cdr-2023-05-01.jpg",
+      "tipo": "detalle",
+      "alt": "Detalle: la espuma blanca en relieve entre un mar gris verdoso y la arena",
+      "pie": "Detalle de uno de los lienzos"
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "Ct6qswSt-sA",
+  "aprobada": true,
+  "pendiente": [
+    "No tiene título. El que ves entre paréntesis es una descripción mía.",
+    "Falta una foto de los tres lienzos juntos."
+  ]
+}

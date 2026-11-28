@@ -1,0 +1,54 @@
+{
+  "titulo": "Láminas en acuarela enmarcadas",
+  "provisional": false,
+  "referencia": "CDR-2024-07",
+  "fecha": "2024-06-17",
+  "anio": "2024",
+  "soporte": "papel",
+  "tecnica": "Acuarela sobre papel",
+  "formato": "serie",
+  "medidas": null,
+  "paneles": 1,
+  "medidasTexto": null,
+  "estado": "por-confirmar",
+  "precio": null,
+  "ocasion": null,
+  "lugar": null,
+  "historia": null,
+  "colecciones": [
+    "acuarelas"
+  ],
+  "imagenes": [
+    {
+      "archivo": "laminas-en-acuarela-enmarcadas-01.jpg",
+      "tipo": "obra",
+      "alt": "Tres láminas en acuarela enmarcadas sobre una balda, con paspartús verde, azul y rojo",
+      "pie": null
+    },
+    {
+      "archivo": "laminas-en-acuarela-enmarcadas-02.jpg",
+      "tipo": "obra",
+      "alt": "Lámina: dos buceadores sobre un fondo marino con algas y peces",
+      "pie": null
+    },
+    {
+      "archivo": "laminas-en-acuarela-enmarcadas-03.jpg",
+      "tipo": "obra",
+      "alt": "Lámina: una ladera con una fila de caminantes y unas rocas rojizas al fondo",
+      "pie": null
+    },
+    {
+      "archivo": "laminas-en-acuarela-enmarcadas-04.jpg",
+      "tipo": "obra",
+      "alt": "Lámina: un paseo entre árboles sin hojas, con gente caminando",
+      "pie": null
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "C8T9ysDCXoW",
+  "aprobada": true,
+  "pendiente": [
+    "¿Qué lugares son? ¿Están disponibles?"
+  ]
+}

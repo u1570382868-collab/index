@@ -1,0 +1,64 @@
+---
+// Dibujo a escala: el cuadro con sus medidas reales sobre un sofá de 200 cm.
+// Es la manera de ver de un vistazo cuánto ocupa una obra en una pared.
+import { HUECO } from '../lib/obras';
+interface Props { ancho: number; alto: number; paneles?: number; titulo: string; compacto?: boolean }
+const { ancho, alto, paneles = 1, titulo, compacto = false } = Astro.props;
+
+const total = ancho * paneles + HUECO * (paneles - 1);
+const SOFA = { ancho: 200, alto: 82, asiento: 42, brazo: 18 };
+const margen = compacto ? 10 : 30;
+const anchoLienzo = Math.max(total, SOFA.ancho) + margen * 2;
+const sobreSofa = 25;                               // distancia entre el respaldo y el cuadro
+const techo = compacto ? 150 : alto + 34;           // en compacto todos comparten altura para poder compararlos
+const altoLienzo = SOFA.alto + sobreSofa + techo;
+const suelo = altoLienzo - 6;
+const xSofa = (anchoLienzo - SOFA.ancho) / 2;
+const ySofa = suelo - SOFA.alto;
+const x0 = (anchoLienzo - total) / 2;
+const y0 = ySofa - sobreSofa - alto;
+const medida = paneles > 1 ? `${paneles} lienzos de ${ancho} × ${alto} cm, ${total} cm en total` : `${ancho} × ${alto} cm`;
+---
+<figure class:list={['escala', { compacto }]}>
+  <svg viewBox={`0 0 ${anchoLienzo} ${altoLienzo}`} role="img" aria-label={`«${titulo}» a escala sobre un sofá de 200 cm de ancho: ${medida}`}>
+    <line x1="0" y1={suelo} x2={anchoLienzo} y2={suelo} class="suelo" />
+    {Array.from({ length: paneles }, (_, i) => (
+      <rect x={x0 + i * (ancho + HUECO)} y={y0} width={ancho} height={alto} class="cuadro" />
+    ))}
+    {!compacto && (
+      <g class="cota">
+        <line x1={x0} y1={y0 - 9} x2={x0 + total} y2={y0 - 9} />
+        <line x1={x0} y1={y0 - 13} x2={x0} y2={y0 - 5} />
+        <line x1={x0 + total} y1={y0 - 13} x2={x0 + total} y2={y0 - 5} />
+        <text x={x0 + total / 2} y={y0 - 14} text-anchor="middle">{total} cm</text>
+      </g>
+    )}
+    <g class="sofa">
+      <rect x={xSofa} y={ySofa} width={SOFA.ancho} height={SOFA.alto - 8} />
+      <rect x={xSofa} y={ySofa + SOFA.asiento - 8} width={SOFA.brazo} height={SOFA.alto - SOFA.asiento} />
+      <rect x={xSofa + SOFA.ancho - SOFA.brazo} y={ySofa + SOFA.asiento - 8} width={SOFA.brazo} height={SOFA.alto - SOFA.asiento} />
+      <line x1={xSofa + SOFA.brazo} y1={ySofa + SOFA.asiento} x2={xSofa + SOFA.ancho - SOFA.brazo} y2={ySofa + SOFA.asiento} />
+      <line x1={xSofa + SOFA.ancho / 2} y1={ySofa + SOFA.asiento} x2={xSofa + SOFA.ancho / 2} y2={ySofa + SOFA.alto - 8} />
+      <line x1={xSofa + 8} y1={ySofa + SOFA.alto - 8} x2={xSofa + 8} y2={suelo} />
+      <line x1={xSofa + SOFA.ancho - 8} y1={ySofa + SOFA.alto - 8} x2={xSofa + SOFA.ancho - 8} y2={suelo} />
+    </g>
+  </svg>
+  {!compacto && <figcaption class="nota">A escala, sobre un sofá de 200 cm. {paneles > 1 ? `Con ${HUECO} cm entre lienzos.` : ''}</figcaption>}
+</figure>
+
+<style>
+  .escala { display: grid; gap: 0.6rem; }
+  svg { width: 100%; height: auto; max-height: 22rem; overflow: visible; }
+  .compacto svg { max-height: none; }
+  .suelo { stroke: var(--bruma); stroke-width: 0.8; vector-effect: non-scaling-stroke; }
+  .cuadro { fill: var(--pizarra); stroke: none; }
+  .sofa rect, .sofa line { fill: none; stroke: var(--noche); stroke-width: 1.1; vector-effect: non-scaling-stroke; }
+  .sofa rect { fill: var(--niebla); }
+  .cota line { stroke: var(--tenue); stroke-width: 0.6; vector-effect: non-scaling-stroke; }
+  .cota text { font-family: var(--sans); font-size: 9px; fill: var(--tenue); font-variant-numeric: tabular-nums; }
+  :global(.banda) .sofa rect { fill: var(--niebla-2); }
+  :global(.sobre-noche) .sofa rect { fill: var(--noche); }
+  :global(.sobre-noche) .sofa rect, :global(.sobre-noche) .sofa line { stroke: var(--nube); }
+  :global(.sobre-noche) .cuadro { fill: var(--arena-clara); }
+  :global(.sobre-noche) .suelo { stroke: var(--bruma); }
+</style>

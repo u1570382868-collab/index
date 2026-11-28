@@ -1,0 +1,253 @@
+---
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Imagen from '../components/Imagen.astro';
+import ObraTarjeta from '../components/ObraTarjeta.astro';
+import Escala from '../components/Escala.astro';
+import Pasos from '../components/Pasos.astro';
+import Cierre from '../components/Cierre.astro';
+import Pendiente from '../components/Pendiente.astro';
+import { dePortada, existe, fotoDe, lienzos } from '../lib/obras';
+import { MENSAJES, SITE, wa } from '../lib/site';
+import retrato from '../assets/carmen/carmen-paleta-estudio.jpg';
+import poster from '../assets/carmen/video-poster.jpg';
+import conPaleta from '../assets/carmen/carmen-paleta-selfi.jpg';
+
+const heroe = fotoDe('reflejos-del-atardecer', 1);
+const textura = fotoDe('cdr-2024-01', 3);
+const recientes = dePortada().length >= 3 ? dePortada() : lienzos.slice(0, 6);
+const posterVideo = await getImage({ src: poster, width: Math.min(poster.width, 720), format: 'webp', quality: 80 });
+
+const puertas = [
+  {
+    href: '/encargos/', titulo: 'Un cuadro de tu lugar', enlace: 'Cuadros por encargo',
+    texto: 'Una playa, una montaña, el sitio donde os prometisteis. Con textura, para tu casa o para regalar.',
+    foto: fotoDe('santuario-de-santo-andre-de-teixido', 1),
+  },
+  {
+    href: '/bodas/', titulo: 'Vuestra boda en acuarela', enlace: 'Bodas en acuarela',
+    texto: 'La iglesia y los lugares de vuestra boda, en la invitación, los meseros y los recordatorios.',
+    foto: fotoDe('invitacion-iglesia-prioral', 1),
+  },
+  {
+    href: '/acuarelas/', titulo: 'Una acuarela para regalar', enlace: 'Acuarelas',
+    texto: 'Una ciudad, una fachada, una playa. En papel y enmarcada.',
+    foto: fotoDe('playa-de-covas-viveiro', 2),
+  },
+  {
+    href: '/talleres/', titulo: 'Un taller en tu casa', enlace: 'Talleres de pintura',
+    texto: 'Para un cumpleaños, una celebración o una tarde con amigos. En Madrid, y voy yo.',
+    foto: { src: conPaleta },
+  },
+];
+
+const formatos = [
+  { ancho: 40, alto: 40, paneles: 1, nombre: '40 × 40 cm', obra: 'Verso l’alto', slug: 'verso-l-alto' },
+  { ancho: 100, alto: 60, paneles: 1, nombre: '100 × 60 cm', obra: 'Familia de esquiadores en Formigal', slug: 'familia-de-esquiadores-en-formigal' },
+  { ancho: 130, alto: 75, paneles: 1, nombre: '130 × 75 cm', obra: 'Navegar es necesario, vivir no', slug: 'navegar-es-necesario-vivir-no' },
+  { ancho: 60, alto: 60, paneles: 3, nombre: 'Tríptico de 60 × 60 cm', obra: 'Playa Os Castelos, Galicia', slug: 'playa-os-castelos' },
+];
+---
+<Base
+  titulo="Carmen del Río · Cuadros con textura y acuarelas por encargo en Madrid"
+  descripcion="Pinto a mano los lugares que te importan: cuadros con textura, marinas y acuarelas para bodas. Estudio en Madrid."
+>
+  <section class="contenedor portada">
+    <div class="portada-texto">
+      <h1>Cuadros con textura y acuarelas de los lugares que te importan</h1>
+      <p class="entradilla">Pintados a mano en Madrid. Me cuentas el lugar y por qué importa, y yo lo llevo al lienzo o al papel.</p>
+      <div class="botones">
+        <a class="boton" href={wa(MENSAJES.lugar)} rel="noopener" data-wa="portada">Cuéntame tu lugar</a>
+        <a class="boton linea" href="/obra/">Ver la obra</a>
+      </div>
+      <p class="nota">Encargos abiertos. El botón abre WhatsApp y te contesto yo.</p>
+    </div>
+    <figure class="portada-foto">
+      <Imagen src={heroe.src} alt={heroe.alt} sizes="(min-width: 60rem) 40vw, 66vw" prioridad />
+      <figcaption class="nota">
+        Con {existe('reflejos-del-atardecer') ? <a href="/obra/reflejos-del-atardecer/">«Reflejos del atardecer»</a> : '«Reflejos del atardecer»'}, 100 × 80 cm.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="contenedor seccion" aria-labelledby="t-puertas">
+    <h2 id="t-puertas" class="oculto-visual">Qué puedo pintarte</h2>
+    <ul class="puertas" role="list">
+      {puertas.map((p) => (
+        <li class="puerta">
+          <div class="puerta-foto"><Imagen src={p.foto.src} alt="" sizes="(min-width: 68rem) 22vw, (min-width: 40rem) 46vw, 66vw" maximo={960} /></div>
+          <h3><a href={p.href}>{p.titulo}</a></h3>
+          <p>{p.texto}</p>
+          <p class="puerta-enlace" aria-hidden="true">{p.enlace}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {recientes.length > 0 && (
+  <section class="contenedor seccion-s" aria-labelledby="t-recientes">
+    <div class="cabecera-seccion">
+      <h2 id="t-recientes">Últimos cuadros</h2>
+      <a class="enlace-fuerte" href="/obra/">Ver toda la obra</a>
+    </div>
+    <div class="rejilla">
+      {recientes.map((o) => <ObraTarjeta obra={o} />)}
+    </div>
+  </section>
+  )}
+
+  <section class="materia" aria-labelledby="t-materia">
+    <div class="materia-foto"><Imagen src={textura.src} alt={textura.alt} sizes="(min-width: 60rem) 100vw, 90vw" maximo={1440} /></div>
+    <div class="contenedor">
+      <div class="materia-texto">
+        <h2 id="t-materia">Harina, azúcar, sal y arena</h2>
+        <p>El relieve de mis cuadros es pintura acrílica mezclada con lo que hay en una cocina. Harina y azúcar para la espuma. Sal gorda para el grano. A veces arena, a veces escayola.</p>
+        <p>Lo pongo por capas hasta que la ola tiene borde y la orilla raspa. En cada ficha escribo los materiales, como en una receta.</p>
+        <p><a class="enlace-fuerte" href="/cuadros-con-textura/">Ver cuadros con textura</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="banda seccion" aria-labelledby="t-escala">
+    <div class="contenedor">
+      <div class="escala-cabeza">
+        <h2 id="t-escala">Cuánto ocupa un cuadro</h2>
+        <p>Cuatro medidas que ya he pintado, dibujadas a escala sobre un sofá de 200 cm. Si dudas con la tuya, mándame una foto de la pared.</p>
+      </div>
+      <ul class="formatos" role="list">
+        {formatos.map((f) => (
+          <li>
+            <Escala ancho={f.ancho} alto={f.alto} paneles={f.paneles} titulo={f.obra} compacto />
+            <p class="formato-nombre cifras">{f.nombre}</p>
+            <p class="nota">{existe(f.slug) ? <a href={`/obra/${f.slug}/`}>{f.obra}</a> : f.obra}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="contenedor seccion" aria-labelledby="t-proceso">
+    <div class="proceso">
+      <div>
+        <h2 id="t-proceso">Cómo es un encargo</h2>
+        <p class="proceso-intro">Casi todo lo que ves en esta web empezó con un mensaje.</p>
+        <Pasos />
+        <Pendiente titulo="Por confirmar en el proceso">
+          <p>Señal y forma de pago, plazo habitual, envío o entrega en mano, y si enseñas fotos mientras pintas. También, que sigues con los encargos abiertos: lo digo arriba, en la portada.</p>
+        </Pendiente>
+        <p class="proceso-mas"><a class="enlace-fuerte" href="/encargos/">Todo sobre los encargos</a></p>
+      </div>
+      <figure class="video">
+        <video controls preload="none" playsinline poster={posterVideo.src} width="404" height="714" aria-label="Vídeo: Carmen pintando en su estudio">
+          <source src="/video/carmen-pintando.mp4" type="video/mp4" />
+        </video>
+        <figcaption class="nota">Pintando en el estudio. El vídeo no tiene voz.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="seccion quien-franja" aria-labelledby="t-carmen">
+    <div class="contenedor quien">
+      <div class="quien-foto"><Imagen src={retrato} alt="Carmen del Río en su estudio, con la paleta en la mano, delante de un lienzo en el caballete" sizes="(min-width: 56rem) 30vw, 60vw" maximo={960} /></div>
+      <div class="quien-texto">
+        <h2 id="t-carmen" class="oculto-visual">Quién pinta</h2>
+        <blockquote>
+          <p>Pinto los lugares que me han habitado. No los que he visto: los que recuerdo.</p>
+        </blockquote>
+        <p>Soy Carmen del Río. Pinto por encargo desde 2022 y firmo como C.delri. Estudié Arquitectura, y de ahí vienen el cuaderno de viajes y las acuarelas de iglesias.</p>
+        <p><a class="enlace-fuerte" href="/sobre-carmen/">Sobre Carmen</a></p>
+        <Pendiente titulo="Por confirmar">
+          <p>Que la cita es tuya tal cual, y que puedo decir que estudiaste Arquitectura.</p>
+        </Pendiente>
+      </div>
+    </div>
+  </section>
+
+  <Cierre
+    titulo="¿Qué lugar te gustaría tener en casa?"
+    texto="Cuéntamelo como se lo contarías a una amiga. Con eso empezamos."
+    boton="Cuéntame tu lugar"
+    href={wa(MENSAJES.lugar)}
+    origen="portada-cierre"
+    segundo={{ texto: 'Cómo funciona', href: '/encargos/' }}
+  />
+</Base>
+
+<style>
+  /* ---------- portada ---------- */
+  .portada { display: grid; gap: clamp(2rem, 1rem + 4vw, 4rem); padding-top: clamp(2rem, 1rem + 4vw, 4.5rem); align-items: end; }
+  @media (min-width: 60rem) { .portada { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+  .portada-texto { display: grid; gap: 1.5rem; padding-bottom: clamp(0rem, 2vw, 2rem); }
+  .portada h1 { font-size: clamp(2.6rem, 1.1rem + 5.4vw, 5rem); line-height: 1.02; letter-spacing: -0.018em; }
+  .portada .entradilla { max-width: 34rem; }
+  .portada-foto :global(img) { width: 100%; height: auto; }
+  .portada-foto figcaption { margin-top: 0.6rem; }
+
+  /* ---------- tres puertas ---------- */
+  .puertas { display: grid; gap: clamp(2rem, 1rem + 3vw, 3rem); }
+  @media (min-width: 40rem) { .puertas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 68rem) { .puertas { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; } }
+  .puerta { position: relative; display: grid; gap: 0.6rem; align-content: start; }
+  .puerta-foto { aspect-ratio: 4 / 5; overflow: hidden; background: var(--niebla-2); margin-bottom: 0.6rem; }
+  .puerta-foto :global(picture), .puerta-foto :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .puerta h3 { font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem); font-variation-settings: 'opsz' 72; font-weight: 380; line-height: 1.1; letter-spacing: -0.01em; }
+  .puerta h3 a { color: var(--noche); text-decoration: none; }
+  .puerta h3 a::after { content: ''; position: absolute; inset: 0; }
+  .puerta h3 a:focus-visible { outline: none; }
+  .puerta:has(a:focus-visible) { outline: 2px solid var(--poso); outline-offset: 6px; }
+  .puerta p { max-width: 24rem; }
+  .puerta-enlace { font-weight: 520; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; margin-top: 0.2rem; }
+  .puerta:hover .puerta-enlace, .puerta:hover h3 a { color: var(--poso); }
+  @media (max-width: 39.99rem) {
+    .puertas { gap: 0; }
+    .puerta { grid-template-columns: 6.75rem minmax(0, 1fr); column-gap: 1rem; row-gap: 0.2rem; padding-block: 1.1rem; border-top: 1px solid var(--linea); }
+    .puerta:last-child { border-bottom: 1px solid var(--linea); }
+    .puerta-foto { grid-row: 1 / span 3; margin: 0; align-self: start; }
+    .puerta h3 { font-size: 1.35rem; }
+    .puerta p { font-size: var(--t-15); line-height: 1.45; }
+  }
+
+  /* ---------- obra reciente ---------- */
+  .cabecera-seccion { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.75rem 2rem; margin-bottom: 2.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--noche); }
+
+  /* ---------- materia ---------- */
+  .materia { position: relative; margin-top: var(--aire-s); padding-block: clamp(3rem, 2rem + 8vw, 9rem); display: grid; }
+  .materia-foto { position: absolute; inset: 0; overflow: hidden; }
+  .materia-foto :global(picture), .materia-foto :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .materia .contenedor { position: relative; }
+  .materia-texto { background: var(--niebla); padding: clamp(1.5rem, 1rem + 3vw, 3.25rem); max-width: 34rem; display: grid; gap: 1rem; }
+  .materia-texto h2 { margin-bottom: 0.25rem; }
+  .materia-texto p + p { margin-top: 0; }
+
+  /* ---------- a escala ---------- */
+  .escala-cabeza { display: grid; gap: 1rem; margin-bottom: 3rem; }
+  @media (min-width: 56rem) { .escala-cabeza { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; align-items: end; } }
+  .escala-cabeza p { max-width: 30rem; }
+  .formatos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1.5rem; align-items: start; }
+  @media (min-width: 56rem) { .formatos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem; } }
+  .formato-nombre { font-family: var(--serif); font-variation-settings: 'opsz' 30; font-size: var(--t-20); margin-top: 0.9rem; }
+  .formatos .nota a { color: var(--tenue); }
+  .formatos .nota a:hover { color: var(--poso); }
+
+  /* ---------- proceso ---------- */
+  .proceso { display: grid; gap: 3rem; align-items: start; }
+  @media (min-width: 56rem) { .proceso { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(3rem, 6vw, 6rem); } }
+  .proceso-intro { font-size: var(--t-20); margin: 1rem 0 2rem; max-width: 30rem; }
+  .proceso :global(.pendiente) { margin-top: 1.5rem; }
+  .proceso-mas { margin-top: 2rem; }
+  .video { max-width: 22rem; justify-self: center; width: 100%; }
+  .video video { width: 100%; height: auto; background: var(--noche); }
+  .video figcaption { margin-top: 0.6rem; }
+
+  /* ---------- quien ---------- */
+  .quien { display: grid; gap: 2.5rem; align-items: center; }
+  @media (min-width: 56rem) { .quien { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(3rem, 7vw, 7rem); } }
+  .quien-foto { max-width: 26rem; }
+  .quien-foto :global(img) { width: 100%; height: auto; }
+  .quien-texto { display: grid; gap: 1.5rem; }
+  blockquote p { font-family: var(--serif); font-variation-settings: 'opsz' 144; font-weight: 340; font-size: var(--t-64); line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance; }
+  .quien-texto > p { max-width: 34rem; font-size: var(--t-20); line-height: 1.5; }
+  .quien-texto > p + p { margin-top: 0; }
+  .quien-franja { border-top: 1px solid var(--linea); }
+  .quien :global(.pendiente) { max-width: 34rem; }
+</style>

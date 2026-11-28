@@ -1,0 +1,42 @@
+{
+  "titulo": "Biblioteca y Ayuntamiento de Lovaina",
+  "provisional": false,
+  "referencia": "CDR-2025-09",
+  "fecha": "2025-10-03",
+  "anio": "2025",
+  "soporte": "papel",
+  "tecnica": "Acuarela",
+  "formato": "diptico",
+  "medidas": null,
+  "paneles": 1,
+  "medidasTexto": null,
+  "estado": "encargo-entregado",
+  "precio": null,
+  "ocasion": "Regalo de boda",
+  "lugar": "Lovaina",
+  "historia": "Acuarelas de la Biblioteca y el Ayuntamiento de Lovaina, enmarcadas para un regalo de boda.",
+  "colecciones": [
+    "acuarelas"
+  ],
+  "imagenes": [
+    {
+      "archivo": "biblioteca-y-ayuntamiento-de-lovaina-01.jpg",
+      "tipo": "obra",
+      "alt": "Acuarela enmarcada del Ayuntamiento de Lovaina, con sus torres góticas",
+      "pie": null
+    },
+    {
+      "archivo": "biblioteca-y-ayuntamiento-de-lovaina-02.jpg",
+      "tipo": "obra",
+      "alt": "Acuarela enmarcada de la Biblioteca de Lovaina, con su torre",
+      "pie": null
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "DPWcm8_jMkY",
+  "aprobada": true,
+  "pendiente": [
+    "¿Los marcos son reales o un montaje? Si es un montaje, lo etiqueto."
+  ]
+}

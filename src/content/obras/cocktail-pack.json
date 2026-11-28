@@ -1,0 +1,70 @@
+{
+  "titulo": "Cocktail pack",
+  "provisional": false,
+  "referencia": "CDR-2023-01",
+  "fecha": "2023-01-24",
+  "anio": "2023",
+  "soporte": "lienzo",
+  "tecnica": "Acrílico, azúcar y harina sobre lienzo",
+  "formato": "serie",
+  "medidas": {
+    "ancho": 20,
+    "alto": 20,
+    "paneles": 6
+  },
+  "paneles": 6,
+  "medidasTexto": null,
+  "estado": "por-confirmar",
+  "precio": null,
+  "ocasion": null,
+  "lugar": null,
+  "historia": "Seis lienzos pequeños, un cóctel en cada uno: Negroni & Orange, Margarita, Grapefruit Cocktail, Dark & Stormy, Strawberry Daikiri y Dry Martini.",
+  "colecciones": [
+    "cuadros-con-textura"
+  ],
+  "imagenes": [
+    {
+      "archivo": "cocktail-pack-01.jpg",
+      "tipo": "obra",
+      "alt": "Margarita con el borde de sal y una rodaja de lima, pintado con relieve sobre fondo claro",
+      "pie": "Margarita"
+    },
+    {
+      "archivo": "cocktail-pack-02.jpg",
+      "tipo": "obra",
+      "alt": "Negroni en vaso bajo con una rodaja de naranja",
+      "pie": "Negroni & Orange"
+    },
+    {
+      "archivo": "cocktail-pack-03.jpg",
+      "tipo": "obra",
+      "alt": "Cóctel de pomelo en vaso alto, con una rama de romero",
+      "pie": "Grapefruit Cocktail"
+    },
+    {
+      "archivo": "cocktail-pack-04.jpg",
+      "tipo": "obra",
+      "alt": "Dark & Stormy en vaso alto, con una rodaja de lima",
+      "pie": "Dark & Stormy"
+    },
+    {
+      "archivo": "cocktail-pack-05.jpg",
+      "tipo": "obra",
+      "alt": "Daiquiri de fresa en copa, con una fresa en el borde",
+      "pie": "Strawberry Daikiri"
+    },
+    {
+      "archivo": "cocktail-pack-06.jpg",
+      "tipo": "obra",
+      "alt": "Dry Martini en copa, con aceitunas",
+      "pie": "Dry Martini"
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "CnzLeN0o2zv",
+  "aprobada": true,
+  "pendiente": [
+    "¿Están disponibles o se vendieron?"
+  ]
+}

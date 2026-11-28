@@ -1,0 +1,42 @@
+{
+  "titulo": "Sin título (mar de fondo, díptico)",
+  "provisional": true,
+  "referencia": "CDR-2024-05",
+  "fecha": "2024-05-27",
+  "anio": "2024",
+  "soporte": "lienzo",
+  "tecnica": "Acrílico sobre lienzo",
+  "formato": "diptico",
+  "medidas": {
+    "ancho": 60,
+    "alto": 60,
+    "paneles": 2
+  },
+  "paneles": 2,
+  "medidasTexto": null,
+  "estado": "encargo-entregado",
+  "precio": null,
+  "ocasion": "Encargo",
+  "lugar": null,
+  "historia": null,
+  "colecciones": [
+    "marinas",
+    "abstractos"
+  ],
+  "imagenes": [
+    {
+      "archivo": "cdr-2024-05-01.jpg",
+      "tipo": "obra",
+      "alt": "Díptico: un cielo claro que baja hasta un mar azul casi negro",
+      "pie": null
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "C7dvK73iZX6",
+  "aprobada": true,
+  "pendiente": [
+    "No tiene título. El que ves entre paréntesis es una descripción mía.",
+    "La foto es pequeña. Si tienes otra mejor, la cambio."
+  ]
+}

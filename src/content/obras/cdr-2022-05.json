@@ -1,0 +1,47 @@
+{
+  "titulo": "Sin título (horizonte rosa, tríptico)",
+  "provisional": true,
+  "referencia": "CDR-2022-05",
+  "fecha": "2022-09-07",
+  "anio": "2022",
+  "soporte": "lienzo",
+  "tecnica": "Acrílico, harina, azúcar y sal gorda sobre lienzo",
+  "formato": "triptico",
+  "medidas": {
+    "ancho": 60,
+    "alto": 90,
+    "paneles": 3
+  },
+  "paneles": 3,
+  "medidasTexto": null,
+  "estado": "encargo-entregado",
+  "precio": null,
+  "ocasion": "Encargo",
+  "lugar": null,
+  "historia": null,
+  "colecciones": [
+    "abstractos",
+    "cuadros-con-textura"
+  ],
+  "imagenes": [
+    {
+      "archivo": "cdr-2022-05-01.jpg",
+      "tipo": "obra",
+      "alt": "Tríptico de horizonte rosa sobre verde azulado; una chica de espaldas lo mira",
+      "pie": null
+    },
+    {
+      "archivo": "cdr-2022-05-02.jpg",
+      "tipo": "detalle",
+      "alt": "Detalle de las texturas: rosas y malvas sobre verde azulado",
+      "pie": "Detalle de las texturas"
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "CiNv8DCMC9T",
+  "aprobada": true,
+  "pendiente": [
+    "No tiene título. El que ves entre paréntesis es una descripción mía."
+  ]
+}

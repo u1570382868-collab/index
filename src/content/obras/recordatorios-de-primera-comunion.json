@@ -1,0 +1,40 @@
+{
+  "titulo": "Recordatorios de Primera Comunión",
+  "provisional": false,
+  "referencia": "CDR-2025-15",
+  "fecha": "2025-09-25",
+  "anio": "2025",
+  "soporte": "papel",
+  "tecnica": "Acuarela",
+  "formato": "serie",
+  "medidas": null,
+  "paneles": 1,
+  "medidasTexto": null,
+  "estado": "encargo-entregado",
+  "precio": null,
+  "ocasion": "Primera Comunión",
+  "lugar": null,
+  "historia": "Recordatorios de Primera Comunión en acuarela. Por delante, el niño vestido de monaguillo, con su nombre, la parroquia y la fecha. Por detrás, la oración de la comunión espiritual y un cáliz.",
+  "colecciones": [
+    "bodas"
+  ],
+  "imagenes": [
+    {
+      "archivo": "recordatorios-de-primera-comunion-01.jpg",
+      "tipo": "obra",
+      "alt": "Unas manos sostienen los recordatorios: un niño vestido de monaguillo pintado en acuarela, con el nombre y la fecha debajo",
+      "pie": null
+    },
+    {
+      "archivo": "recordatorios-de-primera-comunion-02.jpg",
+      "tipo": "obra",
+      "alt": "El reverso del recordatorio: la oración de la comunión espiritual y un cáliz en acuarela",
+      "pie": "El reverso"
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "DPBYs5xjDdk",
+  "aprobada": true,
+  "pendiente": []
+}

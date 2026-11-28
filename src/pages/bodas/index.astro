@@ -1,0 +1,158 @@
+---
+import Base from '../../layouts/Base.astro';
+import Migas from '../../components/Migas.astro';
+import Imagen from '../../components/Imagen.astro';
+import Compositor, { type Campo } from '../../components/Compositor.astro';
+import Pendiente from '../../components/Pendiente.astro';
+import Cierre from '../../components/Cierre.astro';
+import { existe, fotoDe } from '../../lib/obras';
+import { MENSAJES, wa } from '../../lib/site';
+
+const migas = [{ nombre: 'Bodas', href: '/bodas/' }];
+const prioral = fotoDe('invitacion-iglesia-prioral', 1);
+const barbara = fotoDe('invitacion-santa-barbara-real-casino', 1);
+const casino = fotoDe('invitacion-santa-barbara-real-casino', 2);
+const proceso = fotoDe('invitacion-santa-barbara-real-casino', 3);
+const extremenos = fotoDe('meseros-de-tematica-extremena', 1);
+const extremenos2 = fotoDe('meseros-de-tematica-extremena', 2);
+const ciudades = fotoDe('meseros-y-recordatorios-de-ciudades', 1);
+const impresos = fotoDe('meseros-y-recordatorios-de-ciudades', 2);
+const flores = fotoDe('flores-en-acuarela', 2);
+const comunion = fotoDe('recordatorios-de-primera-comunion', 1);
+
+const campos: Campo[] = [
+  { id: 'fecha', etiqueta: 'Fecha', pregunta: '¿Cuándo os casáis?' },
+  { id: 'lugar', etiqueta: 'Iglesia y celebración', pregunta: '¿Dónde? La iglesia y el sitio de la celebración' },
+  { id: 'que', etiqueta: 'Nos interesa', pregunta: '¿Qué necesitáis?', opciones: ['Invitaciones', 'Meseros', 'Seating plan', 'Recordatorios', 'Otra papelería'] },
+  { id: 'cuantos', etiqueta: 'Invitados o mesas', pregunta: '¿Cuántos invitados o mesas, más o menos?' },
+];
+const enlace = (slug: string, texto: string) => (existe(slug) ? { href: `/obra/${slug}/`, texto } : null);
+const url = new URL('/bodas/', Astro.site).href;
+const jsonld = [{
+  '@type': 'Service', '@id': `${url}#servicio`, name: 'Papelería de boda en acuarela', serviceType: 'Ilustración en acuarela para bodas', url,
+  provider: { '@id': `${Astro.site!.href}#carmen` },
+  description: 'Acuarelas de la iglesia y los lugares de la boda para invitaciones, meseros, seating plan y recordatorios.',
+}];
+---
+<Base
+  titulo="Invitaciones de boda en acuarela y meseros · Carmen del Río"
+  descripcion="Pinto a mano la iglesia y los lugares de vuestra boda para la invitación, los meseros y los recordatorios. También recordatorios de comunión."
+  migas={migas}
+  jsonld={jsonld}
+>
+  <div class="contenedor titulo-pagina">
+    <Migas migas={migas} />
+    <h1>Bodas en acuarela</h1>
+    <p class="entradilla medio">Pinto a mano la iglesia y los lugares de vuestra boda. Con esas acuarelas se hacen la invitación, los meseros y los recordatorios.</p>
+    <nav aria-label="En esta página" class="indice">
+      <ul role="list">
+        <li><a href="#invitaciones">Invitaciones</a></li>
+        <li><a href="#meseros">Meseros y seating plan</a></li>
+        <li><a href="#recordatorios">Recordatorios</a></li>
+        <li><a href="#cuentame">Cuéntame vuestra boda</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <section class="contenedor seccion-s bloque" id="invitaciones" aria-labelledby="t-inv">
+    <div class="bloque-texto prosa">
+      <h2 id="t-inv">Invitaciones</h2>
+      <p>La acuarela de vuestra iglesia y, si queréis, la del sitio de la celebración.</p>
+      <p>Para una boda en Madrid pinté la parroquia de Santa Bárbara y la escalera del Real Casino. Para otra, en El Puerto de Santa María, la Iglesia Prioral: la invitación era un tríptico y, al cerrarla, las dos hojas formaban la fachada. Iba en sobre verde, con los nombres impresos.</p>
+      <ul class="fichas" role="list">
+        {[enlace('invitacion-iglesia-prioral', 'Ver la invitación de la Iglesia Prioral'), enlace('invitacion-santa-barbara-real-casino', 'Ver Santa Bárbara y el Real Casino')].filter(Boolean).map((e) => (
+          <li><a class="enlace-fuerte" href={e!.href}>{e!.texto}</a></li>
+        ))}
+      </ul>
+    </div>
+    <div class="bloque-fotos tres">
+      <figure class="grande"><Imagen src={prioral.src} alt={prioral.alt} sizes="(min-width: 60rem) 36vw, 66vw" maximo={1280} /></figure>
+      <figure><Imagen src={barbara.src} alt={barbara.alt} sizes="(min-width: 60rem) 18vw, 34vw" maximo={960} /></figure>
+      <figure><Imagen src={casino.src} alt={casino.alt} sizes="(min-width: 60rem) 18vw, 34vw" maximo={960} /></figure>
+    </div>
+  </section>
+
+  <section class="contenedor seccion-s bloque alreves" id="meseros" aria-labelledby="t-mes">
+    <div class="bloque-texto prosa">
+      <h2 id="t-mes">Meseros y seating plan</h2>
+      <p>Cada mesa, un lugar. Los he pintado de temática extremeña, con Cáceres, Zafra, las migas y el jamón ibérico. De ciudades y monumentos. Y de montañas.</p>
+      <p>Los de ciudades y los de montañas los hacemos entre dos: Almas de Norte y yo.</p>
+      <ul class="fichas" role="list">
+        {[enlace('meseros-de-tematica-extremena', 'Ver los meseros extremeños'), enlace('meseros-y-recordatorios-de-ciudades', 'Ver los meseros de ciudades')].filter(Boolean).map((e) => (
+          <li><a class="enlace-fuerte" href={e!.href}>{e!.texto}</a></li>
+        ))}
+      </ul>
+      <Pendiente titulo="Por confirmar"><p>Cómo quieres acreditar a Almas de Norte y si enlazamos su perfil.</p></Pendiente>
+    </div>
+    <div class="bloque-fotos tres">
+      <figure class="grande"><Imagen src={extremenos.src} alt={extremenos.alt} sizes="(min-width: 60rem) 36vw, 66vw" maximo={1280} /></figure>
+      <figure><Imagen src={extremenos2.src} alt={extremenos2.alt} sizes="(min-width: 60rem) 18vw, 34vw" maximo={960} /></figure>
+      <figure><Imagen src={ciudades.src} alt={ciudades.alt} sizes="(min-width: 60rem) 18vw, 34vw" maximo={960} /></figure>
+    </div>
+  </section>
+
+  <section class="contenedor seccion-s bloque" id="recordatorios" aria-labelledby="t-rec">
+    <div class="bloque-texto prosa">
+      <h2 id="t-rec">Recordatorios y más papelería</h2>
+      <p>Recordatorios de boda con ciudades, monumentos y paisajes.</p>
+      <p>Y de Primera Comunión: el niño pintado de monaguillo por delante, con su nombre y la fecha, y una oración por detrás.</p>
+      <p>Con las mismas acuarelas sale lo que haga falta: programas, menús, flores para decorar el papel.</p>
+      <ul class="fichas" role="list">
+        {[enlace('recordatorios-de-primera-comunion', 'Ver los recordatorios de Primera Comunión'), enlace('flores-en-acuarela', 'Ver las flores en acuarela')].filter(Boolean).map((e) => (
+          <li><a class="enlace-fuerte" href={e!.href}>{e!.texto}</a></li>
+        ))}
+      </ul>
+    </div>
+    <div class="bloque-fotos tres">
+      <figure class="grande"><Imagen src={comunion.src} alt={comunion.alt} sizes="(min-width: 60rem) 36vw, 66vw" maximo={1170} /></figure>
+      <figure><Imagen src={impresos.src} alt={impresos.alt} sizes="(min-width: 60rem) 18vw, 34vw" maximo={960} /></figure>
+      <figure><Imagen src={flores.src} alt={flores.alt} sizes="(min-width: 60rem) 18vw, 34vw" maximo={960} /></figure>
+    </div>
+  </section>
+
+  <section class="banda seccion" id="cuentame" aria-labelledby="t-cuentame">
+    <div class="contenedor dos">
+      <div>
+        <h2 id="t-cuentame">Cuéntame vuestra boda</h2>
+        <p class="intro">Fecha, lugares y qué necesitáis. Con eso os digo cómo lo haríamos.</p>
+        <figure class="proceso-foto">
+          <Imagen src={proceso.src} alt={proceso.alt} sizes="(min-width: 60rem) 30vw, 60vw" maximo={960} />
+          <figcaption class="nota">Santa Bárbara y el Real Casino, a medio pintar.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <Compositor saludo="Hola Carmen, nos casamos y nos gustaría la papelería en acuarela." campos={campos} origen="bodas-compositor" respaldo={MENSAJES.boda} />
+        <Pendiente titulo="Por confirmar">
+          <p>Con cuánta antelación hay que pedirlo, precios «desde», y si entregas el diseño listo para imprenta o ya impreso.</p>
+        </Pendiente>
+      </div>
+    </div>
+  </section>
+
+  <Cierre titulo="¿Os casáis?" texto="Decidme la fecha y la iglesia." boton="Cuéntame vuestra boda" href={wa(MENSAJES.boda)} origen="bodas-cierre" segundo={{ texto: 'Un cuadro como regalo de boda', href: '/encargos/regalo-de-boda/' }} />
+</Base>
+
+<style>
+  .indice ul { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .indice a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 1rem; border: 1px solid var(--bruma); color: var(--noche); text-decoration: none; font-size: var(--t-15); }
+  .indice a:hover { background: var(--noche); border-color: var(--noche); color: var(--niebla); }
+  .bloque { display: grid; gap: clamp(2rem, 1rem + 4vw, 5rem); align-items: start; scroll-margin-top: 1rem; }
+  @media (min-width: 60rem) {
+    .bloque { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    .bloque.alreves .bloque-texto { order: 2; }
+    .bloque.alreves { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+    .bloque-texto { position: sticky; top: 2rem; }
+  }
+  .bloque-texto h2 { margin-top: 0; font-size: var(--t-44); }
+  .fichas { list-style: none; padding: 0; display: grid; gap: 0.2rem; }
+  .fichas a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .bloque-fotos { display: grid; gap: 1rem; align-items: start; }
+  .tres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tres .grande { grid-column: 1 / -1; }
+  .dos-fotos { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .bloque-fotos figure { background: var(--niebla-2); }
+  .intro { font-size: var(--t-20); margin-top: 1rem; max-width: 26rem; }
+  .proceso-foto { margin-top: 2.5rem; max-width: 24rem; }
+  .banda :global(.pendiente) { margin-top: 2rem; }
+  #cuentame { scroll-margin-top: 1rem; }
+</style>

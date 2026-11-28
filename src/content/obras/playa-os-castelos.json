@@ -1,0 +1,60 @@
+{
+  "titulo": "Playa Os Castelos, Galicia",
+  "provisional": true,
+  "referencia": "CDR-2025-02",
+  "fecha": "2025-03-27",
+  "anio": "2025",
+  "soporte": "lienzo",
+  "tecnica": "Acrílico sobre lienzo",
+  "formato": "triptico",
+  "medidas": {
+    "ancho": 60,
+    "alto": 60,
+    "paneles": 3
+  },
+  "paneles": 3,
+  "medidasTexto": null,
+  "estado": "encargo-entregado",
+  "precio": null,
+  "ocasion": "Encargo",
+  "lugar": "Playa Os Castelos, Galicia",
+  "historia": null,
+  "colecciones": [
+    "marinas",
+    "cuadros-con-textura"
+  ],
+  "imagenes": [
+    {
+      "archivo": "playa-os-castelos-01.jpg",
+      "tipo": "obra",
+      "alt": "Dos de los tres lienzos: unas rocas doradas con un faro pequeño en un mar azul claro",
+      "pie": null
+    },
+    {
+      "archivo": "playa-os-castelos-02.jpg",
+      "tipo": "detalle",
+      "alt": "Detalle del islote dorado con el faro blanco",
+      "pie": "Detalle"
+    },
+    {
+      "archivo": "playa-os-castelos-03.jpg",
+      "tipo": "proceso",
+      "alt": "Carmen pinta las rocas con un pincel fino",
+      "pie": "Pintando las rocas"
+    },
+    {
+      "archivo": "playa-os-castelos-04.jpg",
+      "tipo": "carmen",
+      "alt": "Carmen del Río junto al tríptico, con la chaqueta manchada de pintura",
+      "pie": null
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "DHs4esaIY4v",
+  "aprobada": true,
+  "pendiente": [
+    "Faltan dos o tres frases tuyas sobre este encargo.",
+    "Falta una foto de los tres lienzos juntos con buena resolución."
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "titulo": "Covadonga",
+  "provisional": true,
+  "referencia": "CDR-2025-05",
+  "fecha": "2025-06-30",
+  "anio": "2025",
+  "soporte": "lienzo",
+  "tecnica": null,
+  "formato": "diptico",
+  "medidas": {
+    "ancho": 70,
+    "alto": 70,
+    "paneles": 2
+  },
+  "paneles": 2,
+  "medidasTexto": null,
+  "estado": "encargo-entregado",
+  "precio": null,
+  "ocasion": "Regalo de cumpleaños",
+  "lugar": "Covadonga, Asturias",
+  "historia": "El Santuario y la Gruta de la Virgen entre el verde de Asturias, de los mejores lugares de España.",
+  "colecciones": [
+    "paisajes",
+    "cuadros-con-textura"
+  ],
+  "imagenes": [
+    {
+      "archivo": "covadonga-01.jpg",
+      "tipo": "obra",
+      "alt": "Díptico: a la izquierda la gruta en la roca y a la derecha la basílica rosada, sobre un agua verde y bajo un cielo dorado",
+      "pie": null
+    },
+    {
+      "archivo": "covadonga-02.jpg",
+      "tipo": "detalle",
+      "alt": "Detalle de la basílica de Covadonga, rosada, con sus dos torres",
+      "pie": "Detalle"
+    },
+    {
+      "archivo": "covadonga-03.jpg",
+      "tipo": "detalle",
+      "alt": "Detalle de la gruta, con la capilla dentro de la roca",
+      "pie": "Detalle"
+    },
+    {
+      "archivo": "covadonga-04.jpg",
+      "tipo": "estudio",
+      "alt": "El díptico apoyado sobre un aparador, delante de un espejo",
+      "pie": "En el estudio"
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "DLhFmdnoiqy",
+  "aprobada": true,
+  "pendiente": [
+    "Falta la técnica: publicaste «lienzo».",
+    "El título es el nombre del lugar. Ponle el tuyo si tiene."
+  ]
+}

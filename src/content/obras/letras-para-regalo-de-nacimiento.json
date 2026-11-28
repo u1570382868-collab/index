@@ -1,0 +1,52 @@
+{
+  "titulo": "Letras para regalo de nacimiento",
+  "provisional": false,
+  "referencia": "CDR-2024-12",
+  "fecha": "2024-10-15",
+  "anio": "2024",
+  "soporte": "papel",
+  "tecnica": "Acuarela",
+  "formato": "serie",
+  "medidas": null,
+  "paneles": 1,
+  "medidasTexto": null,
+  "estado": "encargo-entregado",
+  "precio": null,
+  "ocasion": "Regalo de nacimiento",
+  "lugar": null,
+  "historia": "Encargos personalizados en acuarela para regalo de nacimiento: letras, oraciones, abecedarios.",
+  "colecciones": [
+    "acuarelas"
+  ],
+  "imagenes": [
+    {
+      "archivo": "letras-para-regalo-de-nacimiento-01.jpg",
+      "tipo": "obra",
+      "alt": "Letra B en acuarela azul con una jirafa, un tucán y un perezoso entre hojas",
+      "pie": null
+    },
+    {
+      "archivo": "letras-para-regalo-de-nacimiento-02.jpg",
+      "tipo": "obra",
+      "alt": "Dos cuadros enmarcados con paspartú rosa: las iniciales con el nombre y la fecha de nacimiento, y una oración ilustrada con una cuna",
+      "pie": "Enmarcados, con el nombre y la fecha"
+    },
+    {
+      "archivo": "letras-para-regalo-de-nacimiento-03.jpg",
+      "tipo": "obra",
+      "alt": "Unas manos sostienen la letra B ya enmarcada, con paspartú azul y marco de madera",
+      "pie": "La letra, enmarcada"
+    },
+    {
+      "archivo": "letras-para-regalo-de-nacimiento-04.jpg",
+      "tipo": "obra",
+      "alt": "Las iniciales M y V en blanco, rodeadas de flores y hojas en acuarela",
+      "pie": null
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "DBJlngYIWfw",
+  "aprobada": true,
+  "pendiente": []
+}

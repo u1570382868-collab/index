@@ -1,0 +1,36 @@
+{
+  "titulo": "Pinturas del otoño",
+  "provisional": false,
+  "referencia": "CDR-2024-13",
+  "fecha": "2024-11-17",
+  "anio": "2024",
+  "soporte": "papel",
+  "tecnica": "Acrílico sobre papel",
+  "formato": "serie",
+  "medidas": null,
+  "paneles": 1,
+  "medidasTexto": "A5 cada una",
+  "estado": "por-confirmar",
+  "precio": null,
+  "ocasion": null,
+  "lugar": null,
+  "historia": null,
+  "colecciones": [
+    "abstractos"
+  ],
+  "imagenes": [
+    {
+      "archivo": "pinturas-del-otono-01.jpg",
+      "tipo": "obra",
+      "alt": "Cuatro pinturas pequeñas en rojos, ocres y verdes de otoño, sujetas a la pared con chinchetas",
+      "pie": null
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "DCeuDkqgCTN",
+  "aprobada": true,
+  "pendiente": [
+    "¿Están disponibles?"
+  ]
+}

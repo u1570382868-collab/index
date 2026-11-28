@@ -1,0 +1,56 @@
+{
+  "titulo": "Santuario de Santo André de Teixido",
+  "provisional": true,
+  "referencia": "CDR-2025-13",
+  "fecha": "2025-12-20",
+  "anio": "2025",
+  "soporte": "lienzo",
+  "tecnica": null,
+  "formato": "diptico",
+  "medidas": null,
+  "paneles": 2,
+  "medidasTexto": null,
+  "estado": "encargo-entregado",
+  "precio": null,
+  "ocasion": "Regalo de boda",
+  "lugar": "Santo André de Teixido, Galicia",
+  "historia": "Unos novios se prometieron en este lugar y, como regalo de boda, sus hermanos quisieron transformar ese momento en pintura.",
+  "colecciones": [
+    "marinas",
+    "cuadros-con-textura"
+  ],
+  "imagenes": [
+    {
+      "archivo": "santuario-de-santo-andre-de-teixido-01.jpg",
+      "tipo": "obra",
+      "alt": "Díptico: un santuario pequeño y blanco sobre un mar azul verdoso con oleaje, bajo un cielo de niebla",
+      "pie": null
+    },
+    {
+      "archivo": "santuario-de-santo-andre-de-teixido-02.jpg",
+      "tipo": "detalle",
+      "alt": "Detalle del santuario blanco, con su espadaña, en la línea del horizonte",
+      "pie": "Detalle"
+    },
+    {
+      "archivo": "santuario-de-santo-andre-de-teixido-03.jpg",
+      "tipo": "carmen",
+      "alt": "Carmen del Río sostiene uno de los dos lienzos delante de una puerta de acero oxidado",
+      "pie": null
+    },
+    {
+      "archivo": "santuario-de-santo-andre-de-teixido-04.jpg",
+      "tipo": "estudio",
+      "alt": "El díptico apoyado en un mueble bajo, en una sala de piedra y madera con una escalera",
+      "pie": "En el estudio"
+    }
+  ],
+  "tarjeta": 0,
+  "portada": 3,
+  "instagram": "DSe2DS7AOao",
+  "aprobada": true,
+  "pendiente": [
+    "Faltan las medidas de cada lienzo y la técnica.",
+    "El título es el nombre del lugar. Ponle el tuyo si tiene."
+  ]
+}

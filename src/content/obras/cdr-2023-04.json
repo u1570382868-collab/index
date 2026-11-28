@@ -1,0 +1,47 @@
+{
+  "titulo": "Sin título (horizonte rosa, díptico)",
+  "provisional": true,
+  "referencia": "CDR-2023-04",
+  "fecha": "2023-06-15",
+  "anio": "2023",
+  "soporte": "lienzo",
+  "tecnica": "Acrílico, harina y azúcar sobre lienzo",
+  "formato": "diptico",
+  "medidas": {
+    "ancho": 60,
+    "alto": 60,
+    "paneles": 2
+  },
+  "paneles": 2,
+  "medidasTexto": null,
+  "estado": "vendida",
+  "precio": null,
+  "ocasion": "Regalo de boda",
+  "lugar": null,
+  "historia": null,
+  "colecciones": [
+    "abstractos",
+    "cuadros-con-textura"
+  ],
+  "imagenes": [
+    {
+      "archivo": "cdr-2023-04-01.jpg",
+      "tipo": "obra",
+      "alt": "Díptico: un cielo rosa pálido sobre un horizonte oscuro con relieve",
+      "pie": null
+    },
+    {
+      "archivo": "cdr-2023-04-02.jpg",
+      "tipo": "pared",
+      "alt": "El díptico colgado en una pared clara, junto a un jarrón con flores",
+      "pie": "Colgado"
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "CthYo4RNzpp",
+  "aprobada": true,
+  "pendiente": [
+    "No tiene título. El que ves entre paréntesis es una descripción mía."
+  ]
+}

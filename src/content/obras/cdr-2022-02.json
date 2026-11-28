@@ -1,0 +1,42 @@
+{
+  "titulo": "Sin título (mar y cielo amarillo)",
+  "provisional": true,
+  "referencia": "CDR-2022-02",
+  "fecha": "2022-06-04",
+  "anio": "2022",
+  "soporte": "lienzo",
+  "tecnica": "Acrílico, harina y azúcar sobre lienzo",
+  "formato": "unica",
+  "medidas": {
+    "ancho": 60,
+    "alto": 50,
+    "paneles": 1
+  },
+  "paneles": 1,
+  "medidasTexto": null,
+  "estado": "encargo-entregado",
+  "precio": null,
+  "ocasion": "Encargo",
+  "lugar": null,
+  "historia": null,
+  "colecciones": [
+    "abstractos",
+    "marinas",
+    "cuadros-con-textura"
+  ],
+  "imagenes": [
+    {
+      "archivo": "cdr-2022-02-01.jpg",
+      "tipo": "obra",
+      "alt": "Un cielo amarillo pálido sobre un mar turquesa y azul, con relieve en el horizonte",
+      "pie": null
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "CeYOQf9NLOJ",
+  "aprobada": true,
+  "pendiente": [
+    "No tiene título. El que ves entre paréntesis es una descripción mía."
+  ]
+}
