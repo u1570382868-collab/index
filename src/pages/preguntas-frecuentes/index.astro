@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import Migas from '../../components/Migas.astro';
+import Dudas from '../../components/Dudas.astro';
+import Pendiente from '../../components/Pendiente.astro';
+import Cierre from '../../components/Cierre.astro';
+import { TEMAS } from '../../content/preguntas';
+import { MENSAJES, faq, wa } from '../../lib/site';
+
+const migas = [{ nombre: 'Preguntas frecuentes', href: '/preguntas-frecuentes/' }];
+const url = new URL('/preguntas-frecuentes/', Astro.site).href;
+const todas = TEMAS.flatMap((t) => t.preguntas);
+// Dos temas repiten «¿Cuánto cuesta?»: en los datos estructurados cada pregunta lleva su tema para que no se confundan.
+const jsonld = [faq(url, TEMAS.flatMap((t) => t.preguntas.map((d) => ({ p: `${t.titulo}: ${d.p}`, r: d.r }))))];
+---
+<Base
+  titulo="Preguntas frecuentes: encargos, bodas y talleres · Carmen del Río"
+  descripcion="Cómo se encarga un cuadro, qué pinto para una boda, cómo es un taller en casa y cómo se puja en una subasta. Las respuestas, en corto."
+  migas={migas}
+  jsonld={jsonld}
+>
+  <div class="contenedor titulo-pagina">
+    <Migas migas={migas} />
+    <h1>Preguntas frecuentes</h1>
+  </div>
+
+  <section class="contenedor entrada">
+    <p class="entradilla estrecho">{todas.length} preguntas que me hacen, o que me harías, contestadas en corto. Si la tuya no está, escríbeme.</p>
+    <nav class="temas" aria-label="Temas">
+      <ul role="list">
+        {TEMAS.map((t) => <li><a href={`#${t.id}`}>{t.titulo}</a></li>)}
+      </ul>
+    </nav>
+    <Pendiente titulo="Respuestas por confirmar">
+      <p>Solo he puesto lo que ya sabía. En precio, plazo y envíos la respuesta manda a WhatsApp, sin dar cifras. Cuando me digas precios «desde», cuánto tardas, cómo se paga y si envías fuera de Madrid, las completo.</p>
+    </Pendiente>
+  </section>
+
+  {TEMAS.map((t) => (
+    <section class="contenedor tema" id={t.id} aria-labelledby={`t-${t.id}`}>
+      <div class="dos">
+        <div>
+          <h2 id={`t-${t.id}`}>{t.titulo}</h2>
+          <p class="ir"><a class="enlace-fuerte" href={t.pagina.href}>{t.pagina.texto}</a></p>
+        </div>
+        <Dudas preguntas={t.preguntas} />
+      </div>
+    </section>
+  ))}
+
+  <Cierre titulo="¿Tu pregunta no está?" texto="Escríbemela. Te contesto yo." boton="Preguntar por WhatsApp" href={wa(MENSAJES.general)} origen="preguntas-cierre" segundo={{ texto: 'Ver la obra', href: '/obra/' }} />
+</Base>
+
+<style>
+  .entrada { padding-top: clamp(1.5rem, 1rem + 2vw, 2.5rem); padding-bottom: var(--aire-s); display: grid; gap: 1.5rem; }
+  .temas ul { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .temas a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 1rem; border: 1px solid var(--bruma); color: var(--noche); text-decoration: none; font-size: var(--t-15); }
+  .temas a:hover { background: var(--noche); border-color: var(--noche); color: var(--niebla); }
+  .entrada :global(.pendiente) { max-width: 42rem; }
+  .tema { scroll-margin-top: 1rem; }
+  .tema .dos { padding-block: var(--aire-s); border-top: 1px solid var(--linea); }
+  .tema h2 { font-size: var(--t-44); }
+  .ir { margin-top: 1rem; }
+  .tema:last-of-type { padding-bottom: var(--aire-s); }
+</style>

@@ -8,7 +8,9 @@ import Compositor, { type Campo } from '../../components/Compositor.astro';
 import Pendiente from '../../components/Pendiente.astro';
 import Cierre from '../../components/Cierre.astro';
 import { existe, fotoDe, obras } from '../../lib/obras';
-import { MENSAJES, faq, wa } from '../../lib/site';
+import { MENSAJES, wa } from '../../lib/site';
+import Dudas from '../../components/Dudas.astro';
+import { ENCARGOS } from '../../content/preguntas';
 
 const migas = [{ nombre: 'Encargos', href: '/encargos/' }];
 const pintando = fotoDe('playa-os-castelos', 3);
@@ -73,13 +75,6 @@ const campos: Campo[] = [
   { id: 'presupuesto', etiqueta: 'Presupuesto aproximado', pregunta: '¿Qué presupuesto aproximado tienes?', ayuda: 'Me ayuda a proponerte medida y formato.' },
 ];
 
-const dudas = [
-  { p: '¿Pintas a partir de fotos?', r: 'Sí. Mándame las que tengas del lugar y dime qué es lo que no puede faltar.' },
-  { p: '¿Cuánto cuesta?', r: 'Depende de la medida y del formato. Te lo digo por mensaje, antes de empezar.' },
-  { p: '¿Va enmarcado?', r: 'No hace falta. Pinto los cantos del lienzo para que se pueda colgar tal cual.' },
-  { p: '¿Va firmado?', r: 'Sí, con mi firma: C.delri.' },
-  { p: '¿Puede ser más de un lienzo?', r: 'Sí. He pintado dípticos, trípticos y una serie de seis lienzos pequeños.' },
-];
 
 const url = new URL('/encargos/', Astro.site).href;
 const jsonld = [{
@@ -94,7 +89,7 @@ const jsonld = [{
   imagen="/compartir-encargos.jpg"
   imagenAlt="Carmen del Río pintando un tríptico de mar. Un cuadro de tu lugar."
   migas={migas}
-  jsonld={[...jsonld, faq(url, dudas)]}
+  jsonld={jsonld}
 >
   <div class="contenedor titulo-pagina">
     <Migas migas={migas} />
@@ -184,13 +179,7 @@ const jsonld = [{
 
   <section class="contenedor seccion-s" aria-labelledby="t-dudas">
     <h2 id="t-dudas" class="titulo-seccion">Dudas</h2>
-    <dl class="dudas">
-      {dudas.map((d) => (<><dt>{d.p}</dt><dd>{d.r}</dd></>))}
-      <dt>¿Y si lo quiero en acuarela?</dt>
-      <dd>También. Mira las <a href="/acuarelas/">acuarelas</a> y, si es para una boda, <a href="/bodas/">bodas en acuarela</a>.</dd>
-      <dt>¿Haces talleres?</dt>
-      <dd>Sí, y voy a tu casa: para cumpleaños, celebraciones y planes con amigos en Madrid. Mira los <a href="/talleres/">talleres de pintura a domicilio</a>.</dd>
-    </dl>
+    <Dudas preguntas={ENCARGOS} todas="/preguntas-frecuentes/" />
     <Pendiente titulo="Dudas que aún no puedo contestar por ti">
       <p>Cuánto tarda un encargo, si envías fuera de Madrid y qué pasa si alguien quiere cambios a mitad.</p>
     </Pendiente>

@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro';
+import Migas from '../../components/Migas.astro';
+import Imagen from '../../components/Imagen.astro';
+import Pendiente from '../../components/Pendiente.astro';
+import Cierre from '../../components/Cierre.astro';
+import { fechaNota, notas } from '../../lib/diario';
+import { MENSAJES, wa } from '../../lib/site';
+
+const migas = [{ nombre: 'Diario', href: '/diario/' }];
+const url = new URL('/diario/', Astro.site).href;
+const jsonld = [{
+  '@type': 'Blog', '@id': `${url}#diario`, name: 'Diario de Carmen del Río', url, inLanguage: 'es',
+  author: { '@id': `${Astro.site!.href}#carmen` },
+  blogPost: notas.map((n) => ({ '@type': 'BlogPosting', headline: n.titulo, url: new URL(`/diario/${n.slug}/`, Astro.site).href, datePublished: n.fecha })),
+}];
+---
+<Base
+  titulo="Diario: encargos, técnica y guías · Carmen del Río"
+  descripcion="Notas del estudio de Carmen del Río: encargos contados, de qué está hecha la textura de cada cuadro y guías para elegir medida y formato."
+  migas={migas}
+  jsonld={jsonld}
+>
+  <div class="contenedor titulo-pagina">
+    <Migas migas={migas} />
+    <h1>Diario</h1>
+  </div>
+
+  <section class="contenedor entrada">
+    <p class="entradilla estrecho">Notas del estudio. Encargos contados, de qué está hecho cada cuadro y guías para elegir el tuyo.</p>
+    <Pendiente titulo="Notas escritas por mí, por confirmar">
+      <p>Las tres primeras salen solo de tus fichas y de lo que escribiste en Instagram. Léelas y dime qué cambiarías. Para las siguientes me basta un audio de dos minutos por nota: las ideas están en <code>src/content/diario/_LEEME.md</code>.</p>
+    </Pendiente>
+  </section>
+
+  <section class="contenedor lista" aria-label="Notas">
+    {notas.map((n, i) => (
+      <article class="nota-fila">
+        <a class="foto" href={`/diario/${n.slug}/`} tabindex="-1" aria-hidden="true">
+          <Imagen src={n.portada.src} alt="" sizes="(min-width: 52rem) 34vw, 66vw" prioridad={i === 0} maximo={1280} />
+        </a>
+        <div class="texto">
+          <p class="nota">{n.categoria}. {fechaNota(n.fecha)}{!n.publicada && '. Borrador'}</p>
+          <h2><a href={`/diario/${n.slug}/`}>{n.titulo}</a></h2>
+          <p class="resumen">{n.resumen}</p>
+          <p><a class="enlace-fuerte" href={`/diario/${n.slug}/`} aria-hidden="true" tabindex="-1">Leer la nota</a></p>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="contenedor seccion-s">
+    <p class="rss nota">¿Usas un lector de noticias? El diario tiene <a href="/diario/rss.xml">canal RSS</a>.</p>
+  </section>
+
+  <Cierre titulo="¿Hay algo que quieras que cuente?" texto="Dime qué te gustaría saber de un cuadro, de la técnica o de un encargo." boton="Escríbeme" href={wa(MENSAJES.general)} origen="diario-cierre" segundo={{ texto: 'Ver la obra', href: '/obra/' }} />
+</Base>
+
+<style>
+  .entrada { padding-top: clamp(1.5rem, 1rem + 2vw, 2.5rem); padding-bottom: var(--aire-s); display: grid; gap: 1.5rem; }
+  .entrada :global(.pendiente) { max-width: 42rem; }
+  .lista { display: grid; }
+  .nota-fila { display: grid; gap: 1.5rem; align-items: center; padding-block: clamp(1.75rem, 1rem + 2.5vw, 3rem); border-top: 1px solid var(--linea); }
+  .nota-fila:first-child { border-top-color: var(--noche); }
+  .nota-fila:last-child { border-bottom: 1px solid var(--linea); }
+  @media (min-width: 52rem) { .nota-fila { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 1rem + 4vw, 4.5rem); } }
+  .foto { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--niebla-2); }
+  .foto :global(picture), .foto :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .texto { display: grid; gap: 0.75rem; align-content: start; }
+  .texto p + p { margin-top: 0; }
+  h2 { font-size: var(--t-44); line-height: 1.08; }
+  h2 a { color: var(--noche); text-decoration: none; }
+  h2 a:hover { color: var(--poso); }
+  .resumen { font-size: var(--t-20); line-height: 1.5; max-width: 34rem; }
+</style>

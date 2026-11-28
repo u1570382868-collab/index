@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { COLECCIONES, medidasCortas, obras, obrasDe, textoTecnica } from '../lib/obras';
 import { dia, vivas } from '../lib/subastas';
 import { SITE } from '../lib/site';
+import { notas } from '../lib/diario';
 
 // Guía en texto para asistentes y buscadores con IA: qué hace Carmen, dónde está cada cosa y cómo se contacta.
 // Se genera sola a partir de las fichas, así que no hay que mantenerla a mano.
@@ -36,6 +37,12 @@ export const GET: APIRoute = ({ site }) => {
     `- [Sobre Carmen](${u('/sobre-carmen/')}): quién es y cómo trabaja.`,
     `- [Contacto](${u('/contacto/')}): WhatsApp e Instagram.`,
     `- [Privacidad](${u('/privacidad/')}): la web no usa cookies ni guarda lo que se escribe.`,
+    '',
+    '## Diario y preguntas',
+    '',
+    `- [Preguntas frecuentes](${u('/preguntas-frecuentes/')}): respuestas cortas sobre encargos, bodas, talleres, subastas y la obra.`,
+    `- [Diario](${u('/diario/')}): notas del estudio.`,
+    ...notas.map((n) => `- [${n.titulo}](${u(`/diario/${n.slug}/`)}): ${n.resumen}`),
     '',
     '## Fichas de obra',
     '',
