@@ -141,7 +141,8 @@ a:hover { color: var(--poso); }
 .migas ol { display: flex; flex-wrap: wrap; gap: 0.4rem 0.6rem; list-style: none; }
 .migas li + li::before { content: '/'; margin-right: 0.6rem; color: var(--bruma); }
 .migas a { color: var(--tenue); display: inline-block; padding-block: 0.6rem; }
-.migas span { display: inline-block; padding-block: 0.6rem; }
+.migas li { display: flex; align-items: center; min-width: 0; max-width: 100%; }
+.migas span { display: inline-block; padding-block: 0.6rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .migas a:hover { color: var(--poso); }
 
 /* ---------- formularios ---------- */

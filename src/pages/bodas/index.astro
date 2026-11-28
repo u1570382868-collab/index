@@ -7,6 +7,8 @@ import Pendiente from '../../components/Pendiente.astro';
 import Cierre from '../../components/Cierre.astro';
 import { existe, fotoDe } from '../../lib/obras';
 import { MENSAJES, wa } from '../../lib/site';
+import Dudas from '../../components/Dudas.astro';
+import { BODAS } from '../../content/preguntas';
 
 const migas = [{ nombre: 'Bodas', href: '/bodas/' }];
 const prioral = fotoDe('invitacion-iglesia-prioral', 1);
@@ -129,6 +131,11 @@ const jsonld = [{
         </Pendiente>
       </div>
     </div>
+  </section>
+
+  <section class="contenedor seccion-s" aria-labelledby="t-dudas">
+    <h2 id="t-dudas" class="titulo-seccion">Dudas</h2>
+    <Dudas preguntas={BODAS} todas="/preguntas-frecuentes/" />
   </section>
 
   <Cierre titulo="¿Os casáis?" texto="Decidme la fecha y la iglesia." boton="Cuéntame vuestra boda" href={wa(MENSAJES.boda)} origen="bodas-cierre" segundo={{ texto: 'Un cuadro como regalo de boda', href: '/encargos/regalo-de-boda/' }} />

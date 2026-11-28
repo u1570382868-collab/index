@@ -14,6 +14,8 @@ Es un sitio estático hecho con [Astro](https://astro.build). Cada obra es un ar
 | Cambiar un título, una medida o la historia | Editar su archivo en `src/content/obras/` |
 | Ver qué falta por confirmar | Abrir `PENDIENTE.md` (se regenera con `npm run pendientes`) |
 | Añadir una obra | Copiar un archivo de `src/content/obras/`, cambiar los datos y poner las fotos en `src/assets/obras/` |
+| Escribir una nota del diario | Seguir `src/content/diario/_LEEME.md` |
+| Cambiar o añadir una pregunta frecuente | Editar `src/content/preguntas.ts`: sale sola en su apartado y en la página de preguntas |
 | Abrir una subasta, apuntar una puja o cerrarla | `npm run subasta -- ver` enseña las órdenes. Detalle en `src/content/subastas/LEEME.md` |
 
 ## Vista previa y web publicada
@@ -29,6 +31,8 @@ En local, `npm run dev` enseña la vista previa. Para ver la versión publicada:
 src/content/obras/        Una ficha por obra (datos)
 src/content/colecciones.ts  Textos de las cinco colecciones
 src/content/subastas/     Una subasta por archivo, con sus pujas (ver LEEME.md)
+src/content/diario/       Una nota por archivo, en Markdown (ver _LEEME.md)
+src/content/preguntas.ts  Las preguntas frecuentes, por tema
 src/assets/obras/         Fotos de las obras, en su tamaño original
 src/assets/carmen/        Fotos de Carmen y del estudio
 src/pages/                Las páginas

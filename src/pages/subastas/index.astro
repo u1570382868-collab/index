@@ -7,7 +7,9 @@ import Pendiente from '../../components/Pendiente.astro';
 import Cierre from '../../components/Cierre.astro';
 import SubastaTarjeta from '../../components/SubastaTarjeta.astro';
 import { cerradas, dia, euros, masAlta, vivas } from '../../lib/subastas';
-import { MENSAJES, faq, wa } from '../../lib/site';
+import { MENSAJES, wa } from '../../lib/site';
+import Dudas from '../../components/Dudas.astro';
+import { SUBASTAS } from '../../content/preguntas';
 import estudio from '../../assets/carmen/estudio-lienzos.jpg';
 
 const migas = [{ nombre: 'Subastas', href: '/subastas/' }];
@@ -28,12 +30,6 @@ const normas = [
   { titulo: 'Tu nombre no sale.', texto: 'En la web se ven el importe, la hora y un número de paleta. Nada más.' },
 ];
 
-const dudas = [
-  { p: '¿Hay que registrarse?', r: 'No. Pujas con un mensaje de WhatsApp y te contesto yo.' },
-  { p: '¿Cómo sé si voy ganando?', r: 'Al confirmarte la puja te digo cómo va. El marcador de la web lo pongo al día a mano, así que puede ir unos minutos por detrás.' },
-  { p: '¿Puedo ver mejor el cuadro antes de pujar?', r: 'Sí. Cada foto se abre a tamaño completo. Si quieres más fotos o un vídeo, pídemelos por WhatsApp.' },
-  { p: '¿Qué pasa si gano?', r: 'Te escribo al cierre para acordar el pago y la entrega, como diga esa subasta.' },
-];
 
 const resultado = (s: (typeof cerradas)[number]) => {
   const alta = masAlta(s);
@@ -47,7 +43,6 @@ const resultado = (s: (typeof cerradas)[number]) => {
   imagen="/compartir-subastas.jpg"
   imagenAlt="Lienzos de Carmen del Río en su estudio. Subastas de cuadros originales."
   migas={migas}
-  jsonld={[faq(new URL('/subastas/', Astro.site).href, dudas)]}
 >
   <div class="contenedor titulo-pagina">
     <Migas migas={migas} />
@@ -131,11 +126,7 @@ const resultado = (s: (typeof cerradas)[number]) => {
 
   <section class="contenedor seccion-s" aria-labelledby="t-dudas">
     <h2 id="t-dudas" class="titulo-seccion">Dudas</h2>
-    <dl class="dudas">
-      {dudas.map((d) => (<><dt>{d.p}</dt><dd>{d.r}</dd></>))}
-      <dt>¿Y si me gusta un cuadro que no está en subasta?</dt>
-      <dd>Escríbeme. Y si lo que quieres es uno pintado para ti, eso es un <a href="/encargos/">encargo</a>.</dd>
-    </dl>
+    <Dudas preguntas={SUBASTAS} todas="/preguntas-frecuentes/" />
   </section>
 
   <Cierre titulo="¿Te aviso de la próxima subasta?" texto="Un mensaje y te escribo el día que abra." boton="Avísame" href={wa(MENSAJES.subasta)} origen="subastas-cierre" segundo={{ texto: 'Ver la obra', href: '/obra/' }} />

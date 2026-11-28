@@ -7,7 +7,9 @@ import Compositor, { type Campo } from '../../components/Compositor.astro';
 import Pendiente from '../../components/Pendiente.astro';
 import Cierre from '../../components/Cierre.astro';
 import { fotoDe } from '../../lib/obras';
-import { MENSAJES, faq, wa } from '../../lib/site';
+import { MENSAJES, wa } from '../../lib/site';
+import Dudas from '../../components/Dudas.astro';
+import { TALLERES } from '../../content/preguntas';
 import retrato from '../../assets/carmen/carmen-paleta-selfi.jpg';
 import paleta from '../../assets/carmen/paleta.jpg';
 import pinceles from '../../assets/carmen/pinceles-al-sol.jpg';
@@ -38,14 +40,6 @@ const campos: Campo[] = [
   { id: 'zona', etiqueta: 'Zona', pregunta: '¿En qué zona de Madrid?', ayuda: 'El barrio o el municipio.' },
 ];
 
-const dudas = [
-  { p: '¿Hace falta saber pintar?', r: 'No. Es un plan para pasarlo bien. Yo os voy guiando.' },
-  { p: '¿Dónde se hace?', r: 'En tu casa, en Madrid. Si tienes otro sitio en mente, cuéntamelo.' },
-  { p: '¿Cuánto cuesta?', r: 'Depende de cuántos seáis y de lo que pintemos. Te lo digo por mensaje, antes de cerrar la fecha.' },
-  { p: '¿Qué hay que tener en casa?', r: 'Sitio para sentar al grupo. Lo demás te lo cuento al concretar.' },
-  { p: '¿Buscabas clases de pintura en Madrid?', r: 'Esto es una clase de una tarde, en grupo y en casa. Si lo que quieres es aprender poco a poco, escríbeme y vemos si encaja.' },
-  { p: '¿Se puede regalar?', r: 'Sí. Dime para quién es y qué celebra, y lo organizamos.' },
-];
 
 const url = new URL('/talleres/', Astro.site).href;
 const jsonld = [{
@@ -61,7 +55,7 @@ const jsonld = [{
   imagen="/compartir-talleres.jpg"
   imagenAlt="Carmen del Río en su estudio, con la paleta llena de pintura. Talleres de pintura en casa."
   migas={migas}
-  jsonld={[...jsonld, faq(url, dudas)]}
+  jsonld={jsonld}
 >
   <div class="contenedor titulo-pagina">
     <Migas migas={migas} />
@@ -167,11 +161,7 @@ const jsonld = [{
 
   <section class="contenedor seccion-s" aria-labelledby="t-dudas">
     <h2 id="t-dudas" class="titulo-seccion">Dudas</h2>
-    <dl class="dudas">
-      {dudas.map((d) => (<><dt>{d.p}</dt><dd>{d.r}</dd></>))}
-      <dt>¿Y si prefiero un cuadro hecho por ti?</dt>
-      <dd>Eso es un encargo. Mira <a href="/encargos/">cómo funcionan</a>.</dd>
-    </dl>
+    <Dudas preguntas={TALLERES} todas="/preguntas-frecuentes/" />
   </section>
 
   <Cierre titulo="¿Montamos el plan?" texto="Dime qué celebráis y cuántos sois." boton="Cuéntame el plan" href={wa(MENSAJES.taller)} origen="talleres-cierre" />

@@ -1,0 +1,19 @@
+---
+// Lista de preguntas y respuestas. Las preguntas se escriben en src/content/preguntas.ts.
+import type { Pregunta } from '../content/preguntas';
+interface Props { preguntas: Pregunta[]; todas?: string }
+const { preguntas, todas } = Astro.props;
+---
+<dl class="dudas">
+  {preguntas.map((d) => (
+    <>
+      <dt>{d.p}</dt>
+      <dd>{d.r}{d.enlace && <>{' '}<a href={d.enlace.href}>{d.enlace.texto}</a>.</>}</dd>
+    </>
+  ))}
+</dl>
+{todas && <p class="todas-dudas"><a class="enlace-fuerte" href={todas}>Todas las preguntas frecuentes</a></p>}
+
+<style>
+  .todas-dudas { margin-top: 2rem; }
+</style>
