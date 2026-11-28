@@ -5,7 +5,8 @@ import Imagen from '../../components/Imagen.astro';
 import Pendiente from '../../components/Pendiente.astro';
 import Cierre from '../../components/Cierre.astro';
 import { fotoDe, obras } from '../../lib/obras';
-import { MENSAJES, SITE, wa } from '../../lib/site';
+import { MENSAJES, SITE, enumera, wa } from '../../lib/site';
+import { LUGARES, ZONAS } from '../../content/lugares';
 import selfi from '../../assets/carmen/carmen-paleta-selfi.jpg';
 import estudio from '../../assets/carmen/estudio-lienzos.jpg';
 import pinceles from '../../assets/carmen/pinceles-al-sol.jpg';
@@ -17,6 +18,8 @@ const retrato = fotoDe('reflejos-del-atardecer', 3);
 const conLienzo = fotoDe('santuario-de-santo-andre-de-teixido', 3);
 const mesa = fotoDe('orilla-viva', 4);
 const encargos = obras.filter((o) => o.estado === 'encargo-entregado').length;
+// Las zonas de España donde ha pintado un lugar con nombre, en el mismo orden que la página de lugares.
+const zonasPintadas = ZONAS.filter((z) => z !== 'Fuera de España' && obras.some((o) => o.lugar && LUGARES[o.lugar]?.zona === z));
 const url = new URL('/sobre-carmen/', Astro.site).href;
 const jsonld = [{ '@type': 'ProfilePage', '@id': `${url}#perfil`, url, name: 'Sobre Carmen del Río', inLanguage: 'es', mainEntity: { '@id': `${Astro.site!.href}#carmen` } }];
 ---
@@ -111,6 +114,7 @@ const jsonld = [{ '@type': 'ProfilePage', '@id': `${url}#perfil`, url, name: 'So
         <dt>Técnicas</dt><dd>Acrílico con textura sobre lienzo y acuarela sobre papel</dd>
         <dt>Qué hago</dt><dd><a href="/encargos/">Cuadros por encargo</a>, <a href="/bodas/">papelería de boda en acuarela</a> y <a href="/talleres/">talleres de pintura a domicilio en Madrid</a></dd>
         <dt>En esta web</dt><dd><a href="/obra/">{obras.length} obras, cada una con su ficha</a></dd>
+        {zonasPintadas.length > 0 && <><dt>Lugares pintados</dt><dd><a href="/lugares/">{enumera(zonasPintadas)}</a></dd></>}
         <dt>Contacto</dt><dd><a href={wa(MENSAJES.general)} rel="noopener" data-wa="sobre-datos">WhatsApp, {SITE.telefono}</a>. <a href={SITE.instagram} rel="noopener">Instagram, @c.delri</a></dd>
       </dl>
     </div>
