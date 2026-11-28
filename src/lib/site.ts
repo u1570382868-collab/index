@@ -19,6 +19,9 @@ export function wa(mensaje: string): string {
   return `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(mensaje)}`;
 }
 
+/** Enlace para reenviar algo a quien se quiera: abre WhatsApp y deja elegir el contacto. */
+export const enviar = (texto: string) => `https://wa.me/?text=${encodeURIComponent(texto)}`;
+
 export const MENSAJES = {
   lugar: 'Hola Carmen, quiero encargarte un cuadro. Lugar o motivo: … Para cuándo: … Dónde irá: … Presupuesto aproximado: …',
   boda: 'Hola Carmen, nos casamos el … en … Nos interesan: invitaciones, meseros, recordatorios.',

@@ -8,6 +8,7 @@ import Cierre from '../../components/Cierre.astro';
 import { existe, fotoDe } from '../../lib/obras';
 import { MENSAJES, wa } from '../../lib/site';
 import Dudas from '../../components/Dudas.astro';
+import NotasRelacionadas from '../../components/NotasRelacionadas.astro';
 import { BODAS } from '../../content/preguntas';
 
 const migas = [{ nombre: 'Bodas', href: '/bodas/' }];
@@ -132,6 +133,8 @@ const jsonld = [{
       </div>
     </div>
   </section>
+
+  <NotasRelacionadas categorias={['Bodas']} />
 
   <section class="contenedor seccion-s" aria-labelledby="t-dudas">
     <h2 id="t-dudas" class="titulo-seccion">Dudas</h2>
