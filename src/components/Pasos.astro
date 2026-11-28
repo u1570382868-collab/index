@@ -1,0 +1,38 @@
+---
+// Los cuatro pasos de un encargo. Van numerados porque son una secuencia real.
+interface Paso { titulo: string; texto: string }
+interface Props { pasos?: Paso[] }
+const porDefecto: Paso[] = [
+  { titulo: 'Me cuentas el lugar', texto: 'Por WhatsApp. Una playa, una casa, una montaña, una frase. Si tienes fotos, mándamelas, y dime qué es lo importante.' },
+  { titulo: 'Elegimos medida y formato', texto: 'Una pieza, un díptico o un tríptico, según la pared. Te digo el precio por mensaje, antes de empezar.' },
+  { titulo: 'Lo pinto por capas', texto: 'Primero la base, luego la textura, luego el detalle. Entre capa y capa, el cuadro seca.' },
+  { titulo: 'Te lo entrego firmado', texto: 'Con mi firma, C.delri, y el canto pintado, para colgarlo sin marco.' },
+];
+const { pasos = porDefecto } = Astro.props;
+---
+<ol class="pasos" role="list">
+  {pasos.map((p, i) => (
+    <li>
+      <span class="numero cifras" aria-hidden="true">{i + 1}</span>
+      <div>
+        <h3>{p.titulo}</h3>
+        <p>{p.texto}</p>
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .pasos { display: grid; gap: 0; counter-reset: paso; }
+  li { display: grid; grid-template-columns: 3.25rem 1fr; gap: 0.5rem 1rem; padding: 1.4rem 0; border-top: 1px solid var(--linea); align-items: start; }
+  li:first-child { border-top-color: var(--noche); }
+  li:last-child { border-bottom: 1px solid var(--linea); }
+  .numero { font-family: var(--serif); font-variation-settings: 'opsz' 72; font-size: var(--t-44); line-height: 0.95; color: var(--poso); font-weight: 340; }
+  h3 { margin-bottom: 0.3rem; }
+  p { color: var(--noche); max-width: 34rem; }
+  :global(.sobre-noche) li { border-top-color: color-mix(in srgb, var(--niebla) 25%, transparent); }
+  :global(.sobre-noche) li:first-child { border-top-color: var(--niebla); }
+  :global(.sobre-noche) li:last-child { border-bottom-color: color-mix(in srgb, var(--niebla) 25%, transparent); }
+  :global(.sobre-noche) .numero { color: var(--arena-clara); }
+  :global(.sobre-noche) p { color: var(--niebla); }
+</style>

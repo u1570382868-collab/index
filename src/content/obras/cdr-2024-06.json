@@ -1,0 +1,41 @@
+{
+  "titulo": "Sin título (ola en diagonal)",
+  "provisional": true,
+  "referencia": "CDR-2024-06",
+  "fecha": "2024-06-07",
+  "anio": "2024",
+  "soporte": "lienzo",
+  "tecnica": "Acrílico, harina y sal sobre lienzo",
+  "formato": "unica",
+  "medidas": {
+    "ancho": 90,
+    "alto": 50,
+    "paneles": 1
+  },
+  "paneles": 1,
+  "medidasTexto": null,
+  "estado": "vendida",
+  "precio": null,
+  "ocasion": "Regalo de boda",
+  "lugar": null,
+  "historia": null,
+  "colecciones": [
+    "marinas",
+    "cuadros-con-textura"
+  ],
+  "imagenes": [
+    {
+      "archivo": "cdr-2024-06-01.jpg",
+      "tipo": "obra",
+      "alt": "Cuadro apaisado con una ola que cruza en diagonal, del blanco al azul verdoso, apoyado sobre una mesa",
+      "pie": null
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "C77CZ4vif4W",
+  "aprobada": false,
+  "pendiente": [
+    "No tiene título. El que ves entre paréntesis es una descripción mía."
+  ]
+}

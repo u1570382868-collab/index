@@ -1,0 +1,47 @@
+{
+  "titulo": "Horizonte rojizo",
+  "provisional": false,
+  "referencia": "CDR-2025-07",
+  "fecha": "2025-07-23",
+  "anio": "2025",
+  "soporte": "lienzo",
+  "tecnica": "Acrílico sobre lienzo",
+  "formato": "unica",
+  "medidas": {
+    "ancho": 100,
+    "alto": 40,
+    "paneles": 1
+  },
+  "paneles": 1,
+  "medidasTexto": null,
+  "estado": "por-confirmar",
+  "precio": null,
+  "ocasion": null,
+  "lugar": null,
+  "historia": "Un paisaje cálido, teñido de tierra. Tonos intensos, texturas y figuras pequeñas que avanzan entre polvo y horizonte.\nInspirado en la fuerza serena de los paisajes africanos.",
+  "colecciones": [
+    "abstractos",
+    "cuadros-con-textura"
+  ],
+  "imagenes": [
+    {
+      "archivo": "horizonte-rojizo-01.jpg",
+      "tipo": "obra",
+      "alt": "Cuadro apaisado con una franja roja intensa entre grises, sobre un caballete junto a una escalera",
+      "pie": null
+    },
+    {
+      "archivo": "horizonte-rojizo-02.jpg",
+      "tipo": "detalle",
+      "alt": "Detalle: figuras diminutas caminan sobre la franja roja del horizonte",
+      "pie": "Detalle"
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "DMcnxLyoQVs",
+  "aprobada": false,
+  "pendiente": [
+    "En julio de 2025 lo publicaste como disponible. ¿Lo sigue estando? Falta el precio."
+  ]
+}

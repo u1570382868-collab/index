@@ -1,0 +1,41 @@
+{
+  "titulo": "Flores en acuarela",
+  "provisional": false,
+  "referencia": "CDR-2024-02",
+  "fecha": "2024-02-27",
+  "anio": "2024",
+  "soporte": "papel",
+  "tecnica": "Acuarela sobre papel",
+  "formato": "serie",
+  "medidas": null,
+  "paneles": 1,
+  "medidasTexto": null,
+  "estado": "obra-de-estudio",
+  "precio": null,
+  "ocasion": null,
+  "lugar": null,
+  "historia": "Flores en acuarela, para diseños de invitaciones, meseros, programas y menús.",
+  "colecciones": [
+    "acuarelas",
+    "bodas"
+  ],
+  "imagenes": [
+    {
+      "archivo": "flores-en-acuarela-01.jpg",
+      "tipo": "obra",
+      "alt": "Una mano sostiene una tarjeta con una rama de flores rosas en acuarela",
+      "pie": null
+    },
+    {
+      "archivo": "flores-en-acuarela-02.jpg",
+      "tipo": "obra",
+      "alt": "Ocho tarjetas con flores en acuarela: lavanda, amapolas, tulipanes y margaritas",
+      "pie": null
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "C32eDH9iT41",
+  "aprobada": false,
+  "pendiente": []
+}

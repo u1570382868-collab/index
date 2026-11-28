@@ -1,0 +1,47 @@
+{
+  "titulo": "Inspirado en la calma del mar",
+  "provisional": true,
+  "referencia": "CDR-2022-04",
+  "fecha": "2022-06-24",
+  "anio": "2022",
+  "soporte": "lienzo",
+  "tecnica": "Acrílico sobre lienzo",
+  "formato": "diptico",
+  "medidas": {
+    "ancho": 60,
+    "alto": 60,
+    "paneles": 2
+  },
+  "paneles": 2,
+  "medidasTexto": null,
+  "estado": "encargo-entregado",
+  "precio": null,
+  "ocasion": "Encargo para una familia",
+  "lugar": null,
+  "historia": "Me gusta mucho pintar los bordes de los lienzos.",
+  "colecciones": [
+    "marinas",
+    "abstractos"
+  ],
+  "imagenes": [
+    {
+      "archivo": "inspirado-en-la-calma-del-mar-01.jpg",
+      "tipo": "obra",
+      "alt": "Díptico: un mar en calma, del gris azulado al azul oscuro",
+      "pie": null
+    },
+    {
+      "archivo": "inspirado-en-la-calma-del-mar-02.jpg",
+      "tipo": "canto",
+      "alt": "El canto del lienzo, pintado, junto a una cortina",
+      "pie": "El canto, pintado"
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "CfLmU9GMbOM",
+  "aprobada": false,
+  "pendiente": [
+    "El título son tus palabras del pie de foto. Cámbialo si quieres."
+  ]
+}

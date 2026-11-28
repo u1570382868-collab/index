@@ -1,0 +1,58 @@
+{
+  "titulo": "Orilla viva",
+  "provisional": false,
+  "referencia": "CDR-2025-06",
+  "fecha": "2025-07-23",
+  "anio": "2025",
+  "soporte": "lienzo",
+  "tecnica": "Acrílico sobre lienzo",
+  "formato": "unica",
+  "medidas": {
+    "ancho": 150,
+    "alto": 50,
+    "paneles": 1
+  },
+  "paneles": 1,
+  "medidasTexto": null,
+  "estado": "vendida",
+  "precio": null,
+  "ocasion": null,
+  "lugar": null,
+  "historia": "Barcas, voces, mercado y ciudad al fondo. La orilla africana despierta con luz, color y movimiento.\nEs de mis favoritos. Los colores, el movimiento, tiene algo que casi parece vida. A veces cuesta entregar los cuadros, les cojo cariño. Este se fue a la casa nueva de mi mejor amiga, recién casada, y así es mucho más fácil.",
+  "colecciones": [
+    "marinas"
+  ],
+  "imagenes": [
+    {
+      "archivo": "orilla-viva-01.jpg",
+      "tipo": "obra",
+      "alt": "Cuadro panorámico de una orilla con barcas y figuras de colores, apoyado en una puerta de acero oxidado",
+      "pie": null
+    },
+    {
+      "archivo": "orilla-viva-02.jpg",
+      "tipo": "detalle",
+      "alt": "Detalle: una barca varada, tres figuras en la orilla y la ciudad en ocres al fondo",
+      "pie": "Detalle"
+    },
+    {
+      "archivo": "orilla-viva-03.jpg",
+      "tipo": "detalle",
+      "alt": "Detalle: un velero pequeño con la vela blanca y, abajo, la firma «C.delri»",
+      "pie": "La firma"
+    },
+    {
+      "archivo": "orilla-viva-04.jpg",
+      "tipo": "estudio",
+      "alt": "El cuadro sobre la mesa del estudio, entre botes de pintura, pinceles y la paleta",
+      "pie": "En el estudio"
+    }
+  ],
+  "tarjeta": 0,
+  "portada": 5,
+  "instagram": "DMcmTBfIjuy",
+  "aprobada": false,
+  "pendiente": [
+    "Confirma que ya no está disponible."
+  ]
+}

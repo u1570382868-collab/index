@@ -1,0 +1,43 @@
+{
+  "titulo": "Primeros cuadros de montañas",
+  "provisional": true,
+  "referencia": "CDR-2023-07",
+  "fecha": "2023-12-02",
+  "anio": "2023",
+  "soporte": "lienzo",
+  "tecnica": null,
+  "formato": "triptico",
+  "medidas": null,
+  "paneles": 3,
+  "medidasTexto": null,
+  "estado": "encargo-entregado",
+  "precio": null,
+  "ocasion": "Regalo de boda",
+  "lugar": null,
+  "historia": "Y después de tanto mar, primeros cuadros de montañas.",
+  "colecciones": [
+    "paisajes"
+  ],
+  "imagenes": [
+    {
+      "archivo": "primeros-cuadros-de-montanas-01.jpg",
+      "tipo": "obra",
+      "alt": "Montañas en tonos tierra y siena bajo un cielo blanco",
+      "pie": null
+    },
+    {
+      "archivo": "primeros-cuadros-de-montanas-02.jpg",
+      "tipo": "obra",
+      "alt": "Los tres lienzos juntos: una cordillera en tonos tierra que continúa de uno a otro",
+      "pie": "Los tres lienzos"
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "C0XQWh2CDNr",
+  "aprobada": false,
+  "pendiente": [
+    "Faltan las medidas y la técnica.",
+    "El título son tus palabras del pie de foto. Cámbialo si quieres."
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "titulo": "Sin título (orilla desde arriba)",
+  "provisional": true,
+  "referencia": "CDR-2024-01",
+  "fecha": "2024-01-26",
+  "anio": "2024",
+  "soporte": "lienzo",
+  "tecnica": "Acrílico, harina y azúcar sobre lienzo",
+  "formato": "unica",
+  "medidas": {
+    "ancho": 135,
+    "alto": 70,
+    "paneles": 1
+  },
+  "paneles": 1,
+  "medidasTexto": null,
+  "estado": "vendida",
+  "precio": null,
+  "ocasion": null,
+  "lugar": null,
+  "historia": null,
+  "colecciones": [
+    "marinas",
+    "cuadros-con-textura"
+  ],
+  "imagenes": [
+    {
+      "archivo": "cdr-2024-01-01.jpg",
+      "tipo": "obra",
+      "alt": "Una orilla vista desde arriba: mar azul oscuro, espuma blanca en relieve y arena tostada",
+      "pie": null
+    },
+    {
+      "archivo": "cdr-2024-01-02.jpg",
+      "tipo": "detalle",
+      "alt": "Detalle: las líneas de espuma en relieve entre el azul y la arena",
+      "pie": "Detalle"
+    },
+    {
+      "archivo": "cdr-2024-01-03.jpg",
+      "tipo": "detalle",
+      "alt": "Detalle muy de cerca de la espuma, hecha con harina y azúcar",
+      "pie": "Detalle"
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "C2kWxJwCnvA",
+  "aprobada": false,
+  "pendiente": [
+    "No tiene título. El que ves entre paréntesis es una descripción mía."
+  ]
+}

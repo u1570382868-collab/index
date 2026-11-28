@@ -1,0 +1,86 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Migas from '../../../components/Migas.astro';
+import Imagen from '../../../components/Imagen.astro';
+import ObraTarjeta from '../../../components/ObraTarjeta.astro';
+import Compositor, { type Campo } from '../../../components/Compositor.astro';
+import Pendiente from '../../../components/Pendiente.astro';
+import Cierre from '../../../components/Cierre.astro';
+import { fotoDe, obras } from '../../../lib/obras';
+import { MENSAJES, wa } from '../../../lib/site';
+
+const migas = [{ nombre: 'Encargos', href: '/encargos/' }, { nombre: 'Regalo de boda', href: '/encargos/regalo-de-boda/' }];
+const portada = fotoDe('santuario-de-santo-andre-de-teixido', 1);
+const deBoda = obras.filter((o) => o.ocasion === 'Regalo de boda');
+const campos: Campo[] = [
+  { id: 'lugar', etiqueta: 'Lugar', pregunta: '¿Qué lugar quieres regalar?', ayuda: 'Donde se prometieron, la iglesia, una playa, una ciudad.' },
+  { id: 'fecha', etiqueta: 'Fecha de la boda', pregunta: '¿Cuándo es la boda?' },
+  { id: 'tipo', etiqueta: 'Formato', pregunta: '¿Qué te imaginas?', opciones: ['Cuadro con textura', 'Acuarela enmarcada', 'No lo sé, aconséjame'] },
+  { id: 'presupuesto', etiqueta: 'Presupuesto aproximado', pregunta: '¿Qué presupuesto tenéis?', ayuda: 'Si es entre varios, el total.' },
+];
+---
+<Base
+  titulo="Cuadro personalizado como regalo de boda · Carmen del Río"
+  descripcion="Regala el lugar donde se prometieron o donde se casan, pintado a mano en lienzo o en acuarela. Ejemplos reales y cómo encargarlo."
+  migas={migas}
+>
+  <div class="contenedor titulo-pagina">
+    <Migas migas={migas} />
+    <h1>Un cuadro como regalo de boda</h1>
+  </div>
+
+  <section class="contenedor dos ancho-foto entrada">
+    <figure>
+      <Imagen src={portada.src} alt={portada.alt} sizes="(min-width: 60rem) 42vw, 66vw" prioridad />
+      <figcaption class="nota">Santuario de Santo André de Teixido, en dos lienzos.</figcaption>
+    </figure>
+    <div class="prosa">
+      <p class="entradilla">Unos novios se prometieron en Santo André de Teixido. Como regalo de boda, sus hermanos quisieron transformar ese momento en pintura.</p>
+      <p>Así empiezan casi todos los regalos de boda que pinto: con un lugar que solo significa algo para ellos.</p>
+      <p>Hasta ahora han sido ese santuario gallego; «Cielo abierto», con escayola; una orilla de 90 × 50 cm hecha con harina y sal; un horizonte rosa en dos lienzos; mis primeras montañas, en tres; y, en acuarela, la Biblioteca y el Ayuntamiento de Lovaina y la playa de Covas, en Viveiro.</p>
+
+      <h2>Qué lugar elegir</h2>
+      <ul>
+        <li>Donde se prometieron.</li>
+        <li>La iglesia o el sitio de la celebración.</li>
+        <li>La playa o el pueblo de sus veranos.</li>
+        <li>La ciudad donde se conocieron.</li>
+      </ul>
+
+      <h2>Lienzo o acuarela</h2>
+      <p>El lienzo con textura es para una pared: un salón, una entrada. La acuarela es más pequeña, va enmarcada y encuentra sitio en cualquier casa recién estrenada.</p>
+      <p>Si lo regaláis entre varios, como aquellos hermanos, decidme el presupuesto total y os propongo medida.</p>
+      <Pendiente titulo="Por confirmar">
+        <p>Con cuánta antelación hay que pedirlo para que llegue a la boda, y los precios «desde» de cada formato.</p>
+      </Pendiente>
+    </div>
+  </section>
+
+  {deBoda.length > 0 && (
+    <section class="contenedor seccion-s" aria-labelledby="t-reales">
+      <h2 id="t-reales" class="titulo-seccion">Regalos de boda que he pintado</h2>
+      <div class="rejilla">
+        {deBoda.map((o) => <ObraTarjeta obra={o} />)}
+      </div>
+    </section>
+  )}
+
+  <section class="contenedor seccion" aria-labelledby="t-cuentame">
+    <div class="dos">
+      <div>
+        <h2 id="t-cuentame">Cuéntame el regalo</h2>
+        <p class="intro">Contesta lo que sepas. El mensaje se escribe solo y lo mandas tú por WhatsApp.</p>
+        <p class="intro"><a href="/bodas/">¿Sois vosotros los que os casáis? Mirad la papelería en acuarela.</a></p>
+      </div>
+      <Compositor saludo="Hola Carmen, quiero regalar un cuadro por una boda." campos={campos} origen="regalo-boda-compositor" respaldo={MENSAJES.regaloBoda} />
+    </div>
+  </section>
+
+  <Cierre titulo="Regala un lugar" texto="Dime cuál es y cuándo es la boda." boton="Escríbeme" href={wa(MENSAJES.regaloBoda)} origen="regalo-boda-cierre" segundo={{ texto: 'Cómo funciona un encargo', href: '/encargos/' }} />
+</Base>
+
+<style>
+  .entrada { padding-top: clamp(2rem, 1rem + 3vw, 3.5rem); padding-bottom: var(--aire-s); }
+  .intro { font-size: var(--t-20); margin-top: 1rem; max-width: 26rem; }
+  .intro + .intro { font-size: var(--t-17); }
+</style>

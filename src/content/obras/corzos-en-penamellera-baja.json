@@ -1,0 +1,50 @@
+{
+  "titulo": "Corzos en Peñamellera Baja, Asturias",
+  "provisional": false,
+  "referencia": "CDR-2025-03",
+  "fecha": "2025-04-21",
+  "anio": "2025",
+  "soporte": "lienzo",
+  "tecnica": "Acrílico sobre lienzo",
+  "formato": "unica",
+  "medidas": {
+    "ancho": 60,
+    "alto": 40,
+    "paneles": 1
+  },
+  "paneles": 1,
+  "medidasTexto": null,
+  "estado": "encargo-entregado",
+  "precio": null,
+  "ocasion": "Regalo de cumpleaños",
+  "lugar": "Peñamellera Baja, Asturias",
+  "historia": "Regalo de cumpleaños para un amante del campo. Una de mis obras favoritas hasta el momento.",
+  "colecciones": [
+    "paisajes"
+  ],
+  "imagenes": [
+    {
+      "archivo": "corzos-en-penamellera-baja-01.jpg",
+      "tipo": "carmen",
+      "alt": "Carmen del Río sonríe junto al cuadro colgado: un valle verde entre montañas pardas",
+      "pie": null
+    },
+    {
+      "archivo": "corzos-en-penamellera-baja-02.jpg",
+      "tipo": "detalle",
+      "alt": "Detalle: laderas verdes, un pueblo en el valle y varios corzos en primer plano",
+      "pie": "Detalle"
+    },
+    {
+      "archivo": "corzos-en-penamellera-baja-03.jpg",
+      "tipo": "carmen",
+      "alt": "Carmen mira el cuadro colgado en la pared",
+      "pie": null
+    }
+  ],
+  "tarjeta": 1,
+  "portada": null,
+  "instagram": "DItjhj0glZs",
+  "aprobada": false,
+  "pendiente": []
+}

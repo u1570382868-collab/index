@@ -1,0 +1,61 @@
+{
+  "titulo": "Que grande Tu mar, que pequeña mi barca",
+  "provisional": false,
+  "referencia": "CDR-2026-02",
+  "fecha": "2026-02-23",
+  "anio": "2026",
+  "soporte": "lienzo",
+  "tecnica": "Acrílico sobre lienzo",
+  "formato": "diptico",
+  "medidas": {
+    "ancho": 60,
+    "alto": 80,
+    "paneles": 2
+  },
+  "paneles": 2,
+  "medidasTexto": null,
+  "estado": "encargo-entregado",
+  "precio": null,
+  "ocasion": "Encargo",
+  "lugar": null,
+  "historia": "Una barca varada frente a un mar abierto. Trabajé la escala, el horizonte y la textura como protagonistas.\nEl título va escrito a mano en el canto del lienzo.",
+  "colecciones": [
+    "marinas",
+    "cuadros-con-textura"
+  ],
+  "imagenes": [
+    {
+      "archivo": "que-grande-tu-mar-que-pequena-mi-barca-01.jpg",
+      "tipo": "obra",
+      "alt": "Díptico: una barca roja varada en la arena frente a un mar gris y abierto, bajo un cielo de nubes",
+      "pie": null
+    },
+    {
+      "archivo": "que-grande-tu-mar-que-pequena-mi-barca-02.jpg",
+      "tipo": "detalle",
+      "alt": "Detalle de la barca roja varada en la orilla, con el mar al fondo",
+      "pie": "Detalle"
+    },
+    {
+      "archivo": "que-grande-tu-mar-que-pequena-mi-barca-03.jpg",
+      "tipo": "canto",
+      "alt": "Canto del lienzo con el título escrito a mano en mayúsculas",
+      "pie": "El título, escrito en el canto"
+    },
+    {
+      "archivo": "que-grande-tu-mar-que-pequena-mi-barca-04.jpg",
+      "tipo": "obra",
+      "alt": "Uno de los dos lienzos apoyado contra una puerta de acero oxidado, junto a una hiedra",
+      "pie": "El lienzo de la barca"
+    }
+  ],
+  "tarjeta": 0,
+  "portada": 1,
+  "instagram": "DVGbX9rjH9k",
+  "aprobada": false,
+  "pendiente": [
+    "Confirma que 60 × 80 cm es la medida de cada lienzo.",
+    "En el canto lo escribiste sin tildes. ¿En la web lo quieres igual o «Qué grande Tu mar, qué pequeña mi barca»?",
+    "Si quien lo encargó te deja, cuenta por qué eligió esa frase."
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "titulo": "Mar del norte",
+  "provisional": false,
+  "referencia": "CDR-2024-09",
+  "fecha": "2024-08-19",
+  "anio": "2024",
+  "soporte": "lienzo",
+  "tecnica": "Acrílico sobre lienzo",
+  "formato": "triptico",
+  "medidas": {
+    "ancho": 60,
+    "alto": 60,
+    "paneles": 3
+  },
+  "paneles": 3,
+  "medidasTexto": null,
+  "estado": "encargo-entregado",
+  "precio": null,
+  "ocasion": "Encargo",
+  "lugar": null,
+  "historia": null,
+  "colecciones": [
+    "marinas",
+    "cuadros-con-textura"
+  ],
+  "imagenes": [
+    {
+      "archivo": "mar-del-norte-01.jpg",
+      "tipo": "obra",
+      "alt": "Tríptico de mar sobre una balda blanca: cielo claro arriba y azul muy oscuro abajo",
+      "pie": null
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "C-26sRIiCUX",
+  "aprobada": false,
+  "pendiente": [
+    "Faltan dos o tres frases tuyas y una foto de frente."
+  ]
+}

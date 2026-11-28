@@ -1,0 +1,53 @@
+{
+  "titulo": "Cielo abierto",
+  "provisional": false,
+  "referencia": "CDR-2025-01",
+  "fecha": "2025-01-30",
+  "anio": "2025",
+  "soporte": "lienzo",
+  "tecnica": "Acrílico y escayola sobre lienzo",
+  "formato": "unica",
+  "medidas": {
+    "ancho": 100,
+    "alto": 75,
+    "paneles": 1
+  },
+  "paneles": 1,
+  "medidasTexto": null,
+  "estado": "encargo-entregado",
+  "precio": null,
+  "ocasion": "Regalo de boda",
+  "lugar": null,
+  "historia": null,
+  "colecciones": [
+    "abstractos",
+    "cuadros-con-textura"
+  ],
+  "imagenes": [
+    {
+      "archivo": "cielo-abierto-01.jpg",
+      "tipo": "obra",
+      "alt": "El cuadro tumbado al sol sobre un suelo de travertino: azules y blancos con relieve",
+      "pie": null
+    },
+    {
+      "archivo": "cielo-abierto-02.jpg",
+      "tipo": "detalle",
+      "alt": "Detalle del relieve de escayola, como espuma, en blancos, azules y un toque dorado",
+      "pie": "Detalle"
+    },
+    {
+      "archivo": "cielo-abierto-03.jpg",
+      "tipo": "pared",
+      "alt": "El cuadro colgado en una pared clara, junto a una estantería",
+      "pie": "Colgado"
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "DFdNVrkAcbL",
+  "aprobada": false,
+  "pendiente": [
+    "Faltan dos o tres frases tuyas: por qué «Cielo abierto»."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "titulo": "Sin título (atardecer malva)",
+  "provisional": true,
+  "referencia": "CDR-2024-04",
+  "fecha": "2024-04-12",
+  "anio": "2024",
+  "soporte": "lienzo",
+  "tecnica": "Acrílico, harina y arena sobre lienzo",
+  "formato": "unica",
+  "medidas": {
+    "ancho": 40,
+    "alto": 40,
+    "paneles": 1
+  },
+  "paneles": 1,
+  "medidasTexto": null,
+  "estado": "por-confirmar",
+  "precio": null,
+  "ocasion": null,
+  "lugar": null,
+  "historia": null,
+  "colecciones": [
+    "abstractos",
+    "cuadros-con-textura"
+  ],
+  "imagenes": [
+    {
+      "archivo": "cdr-2024-04-01.jpg",
+      "tipo": "obra",
+      "alt": "Lienzo pequeño sobre un caballete: cielo rosa y malva sobre una franja oscura, junto a un bote de pinceles",
+      "pie": null
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "C5px_NtC26e",
+  "aprobada": false,
+  "pendiente": [
+    "No tiene título. El que ves entre paréntesis es una descripción mía.",
+    "¿Está disponible?"
+  ]
+}

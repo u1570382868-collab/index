@@ -1,0 +1,42 @@
+{
+  "titulo": "Inspirado en los paisajes del desierto",
+  "provisional": true,
+  "referencia": "CDR-2022-03",
+  "fecha": "2022-06-14",
+  "anio": "2022",
+  "soporte": "lienzo",
+  "tecnica": "Acrílico, harina, azúcar y sal gorda sobre lienzo",
+  "formato": "triptico",
+  "medidas": {
+    "ancho": 60,
+    "alto": 90,
+    "paneles": 3
+  },
+  "paneles": 3,
+  "medidasTexto": null,
+  "estado": "encargo-entregado",
+  "precio": null,
+  "ocasion": "Encargo",
+  "lugar": null,
+  "historia": null,
+  "colecciones": [
+    "abstractos",
+    "paisajes",
+    "cuadros-con-textura"
+  ],
+  "imagenes": [
+    {
+      "archivo": "inspirado-en-los-paisajes-del-desierto-01.jpg",
+      "tipo": "obra",
+      "alt": "Tríptico en tonos tierra y óxido, del cielo claro a la arena oscura",
+      "pie": null
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "Cex8oUBNLKD",
+  "aprobada": false,
+  "pendiente": [
+    "El título son tus palabras del pie de foto. Cámbialo si quieres."
+  ]
+}

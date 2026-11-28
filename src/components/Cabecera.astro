@@ -1,0 +1,63 @@
+---
+import { MENU, MENSAJES, wa } from '../lib/site';
+const ruta = Astro.url.pathname;
+const activo = (href: string) => (ruta === href || (href !== '/' && ruta.startsWith(href)) ? 'page' : undefined);
+---
+<header class="cabecera">
+  <div class="contenedor cab">
+    <a class="marca" href="/" aria-label="Carmen del Río, inicio">Carmen del Río</a>
+    <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+    <nav id="menu" class="menu" aria-label="Principal">
+      <ul role="list">
+        {MENU.map((m) => (
+          <li><a href={m.href} aria-current={activo(m.href)}>{m.texto}</a></li>
+        ))}
+        <li class="menu-wa"><a class="boton" href={wa(MENSAJES.general)} rel="noopener">Escríbeme</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    var b = document.querySelector('.menu-boton');
+    var m = document.getElementById('menu');
+    if (!b || !m) return;
+    b.addEventListener('click', function () {
+      var abierto = b.getAttribute('aria-expanded') === 'true';
+      b.setAttribute('aria-expanded', String(!abierto));
+      m.classList.toggle('abierto', !abierto);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { b.click(); b.focus(); }
+    });
+  })();
+</script>
+
+<style>
+  .cabecera { border-bottom: 1px solid var(--linea); background: var(--niebla); }
+  .cab { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.5rem; flex-wrap: wrap; }
+  .marca { font-family: var(--serif); font-variation-settings: 'opsz' 36; font-size: 1.45rem; font-weight: 420; letter-spacing: -0.01em; color: var(--noche); text-decoration: none; padding-block: 0.6rem; }
+  .marca:hover { color: var(--poso); }
+  .menu ul { display: flex; align-items: center; gap: clamp(0.5rem, 2vw, 1.75rem); }
+  .menu a:not(.boton) { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: 0.25rem; color: var(--noche); text-decoration: none; font-size: var(--t-17); }
+  .menu a:not(.boton):hover { color: var(--poso); text-decoration: underline; text-underline-offset: 0.35em; }
+  .menu a[aria-current='page'] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; text-decoration-color: var(--poso); }
+  .menu .boton { min-height: 2.75rem; padding-block: 0.5rem; }
+  .menu-boton { display: none; }
+
+  @media (max-width: 52rem) {
+    :global(.js) .menu-boton {
+      display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.5rem 1rem; font: inherit; font-weight: 520;
+      background: transparent; color: var(--noche); border: 1px solid var(--noche); border-radius: 0; cursor: pointer;
+    }
+    .menu { flex-basis: 100%; }
+    :global(.js) .menu { display: none; }
+    :global(.js) .menu.abierto { display: block; }
+    .menu ul { flex-direction: column; align-items: stretch; gap: 0; padding-bottom: 1rem; }
+    .menu li { border-top: 1px solid var(--linea); }
+    .menu a:not(.boton) { min-height: 3.25rem; width: 100%; font-size: var(--t-20); }
+    .menu-wa { border-top: 0 !important; padding-top: 1rem; }
+    .menu .boton { width: 100%; min-height: 3rem; }
+  }
+</style>

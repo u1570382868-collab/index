@@ -1,0 +1,201 @@
+---
+import { getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Migas from '../../components/Migas.astro';
+import Imagen from '../../components/Imagen.astro';
+import Escala from '../../components/Escala.astro';
+import Pendiente from '../../components/Pendiente.astro';
+import ObraTarjeta from '../../components/ObraTarjeta.astro';
+import {
+  COLECCIONES, HUECO, anchoTotal, botonDe, imagenTarjeta, medidasCortas, obras, textoEstado, textoFormato, textoMedidas, textoTecnica, type Obra,
+} from '../../lib/obras';
+import { MENSAJES, fechaLarga, wa } from '../../lib/site';
+
+export function getStaticPaths() {
+  return obras.map((obra) => ({ params: { slug: obra.slug }, props: { obra } }));
+}
+interface Props { obra: Obra }
+const { obra } = Astro.props;
+
+const medidas = textoMedidas(obra);
+const estado = textoEstado(obra);
+const boton = botonDe(obra);
+const esBoda = obra.colecciones.includes('bodas');
+const esLienzo = obra.soporte === 'lienzo';
+// La primera colección de la ficha es la principal: marca las migas y el enlace de vuelta.
+const coleccion = COLECCIONES.find((c) => c.slug === obra.colecciones.find((x) => x !== 'bodas'));
+const relacionadas = obras
+  .filter((o) => o.slug !== obra.slug && o.soporte === obra.soporte && o.colecciones.some((c) => obra.colecciones.includes(c)))
+  .slice(0, 3);
+
+// Cada foto enlaza al archivo original, sin recomprimir, para ver la textura de cerca.
+const [principal, ...resto] = obra.imagenes;
+
+const hechos = [textoTecnica(obra), medidasCortas(obra), obra.anio].filter(Boolean).join(', ');
+const titulo = `${obra.titulo} · Carmen del Río`;
+// Descripción para buscadores: hechos primero, sin repetir el lugar si ya va en el título, y por debajo de 160 caracteres.
+const min = (t: string) => t.toLowerCase();
+const lugarNuevo = obra.lugar && !min(obra.titulo).includes(min(obra.lugar.split(',')[0])) && !min(obra.lugar).includes(min(obra.titulo));
+const autora = esLienzo ? 'Cuadro pintado a mano por Carmen del Río' : 'Pintado a mano por Carmen del Río';
+const monta = (conLugar: boolean, conCiudad: boolean) => [
+  `${obra.titulo}: ${hechos.charAt(0).toLowerCase()}${hechos.slice(1)}.`,
+  conLugar && lugarNuevo ? `${obra.lugar}.` : '',
+  obra.ocasion ? `${obra.ocasion}.` : '',
+  `${autora}${conCiudad ? ' en Madrid' : ''}.`,
+].filter(Boolean).join(' ');
+const descripcion = [monta(true, true), monta(true, false), monta(false, false)].find((d) => d.length <= 160) ?? monta(false, false);
+
+const deTarjeta = imagenTarjeta(obra);
+const compartir = await getImage({ src: deTarjeta.src, width: Math.min(deTarjeta.src.width, 1200), format: 'jpg', quality: 86 });
+const migas = [
+  { nombre: 'Obra', href: '/obra/' },
+  ...(coleccion ? [{ nombre: coleccion.nombre, href: `/${coleccion.slug}/` }] : esBoda ? [{ nombre: 'Bodas', href: '/bodas/' }] : []),
+  { nombre: obra.titulo, href: `/obra/${obra.slug}/` },
+];
+
+const url = new URL(`/obra/${obra.slug}/`, Astro.site).href;
+const artwork: Record<string, unknown> = {
+  '@type': 'VisualArtwork',
+  '@id': `${url}#obra`,
+  name: obra.titulo,
+  identifier: obra.referencia,
+  url,
+  image: new URL(compartir.src, Astro.site).href,
+  creator: { '@id': `${Astro.site!.href}#carmen` },
+  artform: esLienzo ? 'Pintura' : 'Obra sobre papel',
+  dateCreated: obra.anio,
+  ...(obra.tecnica ? { artMedium: obra.tecnica.replace(/ sobre lienzo| sobre papel| en cuaderno/, '') } : {}),
+  artworkSurface: esLienzo ? 'Lienzo' : 'Papel',
+  ...(obra.medidas ? {
+    width: { '@type': 'QuantitativeValue', value: obra.medidas.ancho, unitCode: 'CMT' },
+    height: { '@type': 'QuantitativeValue', value: obra.medidas.alto, unitCode: 'CMT' },
+  } : {}),
+  ...(obra.estado === 'disponible' && obra.precio ? {
+    offers: { '@type': 'Offer', price: obra.precio, priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url },
+  } : {}),
+};
+const pendientes = [...obra.pendiente, ...(obra.aprobada ? [] : ['Cuando la des por buena, la marco como aprobada y sale en la web publicada.'])];
+---
+<Base titulo={titulo} descripcion={descripcion} imagen={compartir.src} imagenAlt={deTarjeta.alt} migas={migas} jsonld={[artwork]}>
+  <div class="contenedor cabeza">
+    <Migas migas={migas} />
+  </div>
+
+  <article class="contenedor ficha">
+    <header class="titulo">
+      <p class="nota cifras ref">{obra.referencia}</p>
+      <h1>{obra.titulo}</h1>
+    </header>
+
+    <figure class="principal">
+      <a href={principal.src.src} class="ampliar">
+        <Imagen src={principal.src} alt={principal.alt} sizes="(min-width: 60rem) 52vw, 66vw" prioridad />
+        <span class="oculto-visual">Ver más grande</span>
+      </a>
+      {principal.pie && <figcaption class="nota">{principal.pie}</figcaption>}
+    </figure>
+
+    <div class="info">
+      {obra.historia && <div class="historia">{obra.historia.split('\n').map((p) => <p>{p}</p>)}</div>}
+
+      <dl class="datos">
+        <dt>Año</dt><dd>{obra.anio}</dd>
+        <dt>Técnica</dt><dd>{textoTecnica(obra)}</dd>
+        {medidas && <><dt>Medidas</dt><dd>{medidas}</dd></>}
+        {esLienzo && <><dt>Formato</dt><dd>{textoFormato(obra)}</dd></>}
+        {obra.lugar && <><dt>Lugar</dt><dd>{obra.lugar}</dd></>}
+        {obra.ocasion && <><dt>Ocasión</dt><dd>{obra.ocasion}</dd></>}
+        {estado && <><dt>Estado</dt><dd>{estado}</dd></>}
+        {obra.estado === 'disponible' && obra.precio && <><dt>Precio</dt><dd>{obra.precio.toLocaleString('es-ES')} €, IVA incluido</dd></>}
+      </dl>
+
+      <div class="botones">
+        <a class="boton" href={boton.href} rel="noopener" data-wa="ficha">{boton.texto}</a>
+        {boton.texto !== 'Quiero algo parecido' && !esBoda && (
+          <a class="boton linea" href={wa(MENSAJES.parecido(`${obra.titulo} (${obra.referencia})`))} rel="noopener" data-wa="ficha-parecido">Quiero algo parecido</a>
+        )}
+      </div>
+      <p class="nota">El botón abre WhatsApp con el nombre de la obra ya escrito. Te contesto yo.</p>
+      {obra.instagram && (
+        <p class="nota">Publicado en {fechaLarga(obra.fecha)}. <a href={`https://www.instagram.com/p/${obra.instagram}/`} rel="noopener">Ver la publicación en Instagram</a></p>
+      )}
+
+      <Pendiente titulo="Por confirmar en esta ficha" puntos={pendientes} />
+    </div>
+
+    {resto.length > 0 && (
+      <div class:list={['mas', { impar: resto.length % 2 === 1 }]}>
+        {resto.map((i) => (
+          <figure>
+            <a href={i.src.src} class="ampliar">
+              <Imagen src={i.src} alt={i.alt} sizes="(min-width: 60rem) 26vw, 66vw" maximo={1280} />
+              <span class="oculto-visual">Ver más grande</span>
+            </a>
+            {i.pie && <figcaption class="nota">{i.pie}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    )}
+  </article>
+
+  {obra.medidas && esLienzo && (
+    <section class="banda seccion-s">
+      <div class="contenedor escala-rej">
+        <div>
+          <h2>Cuánto ocupa</h2>
+          <p class="espacio">
+            {obra.medidas.paneles > 1
+              ? `Son ${obra.medidas.paneles} lienzos de ${obra.medidas.ancho} × ${obra.medidas.alto} cm. Colgados en fila, con ${HUECO} cm entre ellos, ocupan ${anchoTotal(obra.medidas)} cm de pared.`
+              : `Mide ${obra.medidas.ancho} cm de ancho por ${obra.medidas.alto} cm de alto.`}
+            {' '}Si dudas con el tamaño para tu casa, mándame una foto de la pared y lo vemos.
+          </p>
+        </div>
+        <Escala ancho={obra.medidas.ancho} alto={obra.medidas.alto} paneles={obra.medidas.paneles} titulo={obra.titulo} />
+      </div>
+    </section>
+  )}
+
+  {relacionadas.length > 0 && (
+    <section class="contenedor seccion-s">
+      <h2 class="otras">{esBoda ? 'Más papelería de boda' : esLienzo ? 'Otros cuadros' : 'Más acuarela y papel'}</h2>
+      <div class="rejilla">
+        {relacionadas.map((o) => <ObraTarjeta obra={o} />)}
+      </div>
+      <p class="volver">
+        {coleccion && <a class="enlace-fuerte" href={`/${coleccion.slug}/`}>Ver {coleccion.h1.toLowerCase()}</a>}
+        {esBoda && <a class="enlace-fuerte" href="/bodas/">Ver bodas en acuarela</a>}
+        <a class="enlace-fuerte" href="/obra/">Ver toda la obra</a>
+      </p>
+    </section>
+  )}
+</Base>
+
+<style>
+  .cabeza { padding-top: 1.5rem; }
+  /* En móvil: título, foto principal, datos y botón, y después el resto de fotos. En escritorio: fotos a la izquierda y datos fijos a la derecha. */
+  .ficha { display: grid; gap: 1.5rem; padding-top: clamp(1.25rem, 1rem + 2vw, 3rem); padding-bottom: var(--aire-s); grid-template-areas: 'titulo' 'principal' 'info' 'mas'; }
+  .titulo { grid-area: titulo; }
+  .principal { grid-area: principal; }
+  .info { grid-area: info; display: grid; gap: 1.5rem; align-content: start; }
+  .mas { grid-area: mas; }
+  @media (min-width: 60rem) {
+    .ficha {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: clamp(2.5rem, 1rem + 4vw, 5rem); row-gap: 1.5rem;
+      grid-template-areas: 'principal titulo' 'principal info' 'mas info'; grid-template-rows: auto auto 1fr; align-items: start;
+    }
+    .info { position: sticky; top: 2rem; }
+  }
+  .ampliar { display: block; cursor: zoom-in; background: var(--niebla-2); }
+  .ampliar :global(img) { width: 100%; height: auto; }
+  .mas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; align-items: start; }
+  .mas.impar figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  @media (max-width: 30rem) { .mas { grid-template-columns: 1fr; } }
+  .ref { letter-spacing: 0.04em; margin-bottom: 0.5rem; }
+  h1 { font-size: var(--t-64); }
+  .historia { font-size: var(--t-20); line-height: 1.5; max-width: 34rem; }
+  .escala-rej { display: grid; gap: 2rem; align-items: center; }
+  @media (min-width: 56rem) { .escala-rej { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 4rem; } }
+  .espacio { margin-top: 1rem; max-width: 30rem; }
+  .otras { margin-bottom: 2rem; }
+  .volver { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin-top: 2.5rem; }
+</style>

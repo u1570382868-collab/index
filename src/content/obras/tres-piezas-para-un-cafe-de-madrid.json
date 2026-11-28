@@ -1,0 +1,67 @@
+{
+  "titulo": "Tres piezas para un café de Madrid",
+  "provisional": true,
+  "referencia": "CDR-2026-05",
+  "fecha": "2026-11-07",
+  "anio": "2026",
+  "soporte": "lienzo",
+  "tecnica": "Acrílico sobre lienzo",
+  "formato": "triptico",
+  "medidas": {
+    "ancho": 60,
+    "alto": 75,
+    "paneles": 3
+  },
+  "paneles": 3,
+  "medidasTexto": null,
+  "estado": "encargo-entregado",
+  "precio": null,
+  "ocasion": "Encargo para una cafetería",
+  "lugar": "Madrid",
+  "historia": "Tres piezas creadas para formar parte de una cafetería nueva de Madrid, un espacio que apuesta por volver a lo esencial, a lo natural y a las cosas hechas desde el origen.\nTonos tierra, formas primitivas y referencias al arte rupestre.",
+  "colecciones": [
+    "cuadros-con-textura",
+    "abstractos"
+  ],
+  "imagenes": [
+    {
+      "archivo": "tres-piezas-para-un-cafe-de-madrid-01.jpg",
+      "tipo": "obra",
+      "alt": "Tres lienzos en tonos tierra, ocre y negro apoyados sobre un mostrador de madera, delante de una cristalera",
+      "pie": null
+    },
+    {
+      "archivo": "tres-piezas-para-un-cafe-de-madrid-02.jpg",
+      "tipo": "pared",
+      "alt": "Las tres piezas colgadas en fila sobre una pared clara",
+      "pie": "Colgadas en el café"
+    },
+    {
+      "archivo": "tres-piezas-para-un-cafe-de-madrid-03.jpg",
+      "tipo": "detalle",
+      "alt": "Detalle: una cabra pintada en ocre claro sube por una ladera de tierra y negro, con mucho relieve",
+      "pie": "Detalle"
+    },
+    {
+      "archivo": "tres-piezas-para-un-cafe-de-madrid-04.jpg",
+      "tipo": "detalle",
+      "alt": "Detalle: una cabra blanca sobre tierra roja, con la pintura en relieve",
+      "pie": "Detalle"
+    },
+    {
+      "archivo": "tres-piezas-para-un-cafe-de-madrid-05.jpg",
+      "tipo": "detalle",
+      "alt": "Detalle de la textura: blancos, ocres y óxidos en capas gruesas",
+      "pie": "Detalle"
+    }
+  ],
+  "tarjeta": 0,
+  "portada": 6,
+  "instagram": "Dfcarv4AFpb",
+  "aprobada": false,
+  "pendiente": [
+    "¿Podemos nombrar la cafetería (Anzest) y enlazar su perfil? Es un buen aval.",
+    "Confirma que cada pieza mide 60 cm de ancho por 75 de alto.",
+    "¿Las piezas tienen título?"
+  ]
+}

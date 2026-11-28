@@ -1,0 +1,36 @@
+{
+  "titulo": "Invitación con la Iglesia Prioral de El Puerto de Santa María",
+  "provisional": false,
+  "referencia": "CDR-2026-04",
+  "fecha": "2026-06-15",
+  "anio": "2026",
+  "soporte": "papel",
+  "tecnica": "Acuarela",
+  "formato": "unica",
+  "medidas": null,
+  "paneles": 1,
+  "medidasTexto": null,
+  "estado": "encargo-entregado",
+  "precio": null,
+  "ocasion": "Invitación de boda",
+  "lugar": "El Puerto de Santa María",
+  "historia": "Acuarela de la Iglesia Prioral de El Puerto de Santa María para una invitación de boda. La invitación es un tríptico: al cerrarla, las dos hojas forman la fachada. Va en sobre verde con los nombres impresos.",
+  "colecciones": [
+    "bodas"
+  ],
+  "imagenes": [
+    {
+      "archivo": "invitacion-iglesia-prioral-01.webp",
+      "tipo": "obra",
+      "alt": "Dos manos sostienen las dos hojas de la invitación, que juntas forman la fachada de la iglesia en acuarela",
+      "pie": null
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "DZnFYZjAMH1",
+  "aprobada": false,
+  "pendiente": [
+    "Solo uso la foto en la que no se leen nombres ni teléfonos. Si los novios dan permiso, se añaden las demás."
+  ]
+}

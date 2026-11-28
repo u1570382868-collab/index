@@ -1,0 +1,80 @@
+---
+import Base from '../../layouts/Base.astro';
+import Migas from '../../components/Migas.astro';
+import Imagen from '../../components/Imagen.astro';
+import ObraTarjeta from '../../components/ObraTarjeta.astro';
+import Pendiente from '../../components/Pendiente.astro';
+import Cierre from '../../components/Cierre.astro';
+import { COLECCIONES, fotoDe, obrasDe, type Coleccion } from '../../lib/obras';
+import { TEXTOS } from '../../content/colecciones';
+import { wa } from '../../lib/site';
+
+export function getStaticPaths() {
+  return COLECCIONES.map((coleccion) => ({ params: { coleccion: coleccion.slug }, props: { coleccion } }));
+}
+interface Props { coleccion: Coleccion }
+const { coleccion } = Astro.props;
+const texto = TEXTOS[coleccion.slug];
+const lista = obrasDe(coleccion.slug);
+const portada = fotoDe(texto.portada.slug, texto.portada.n);
+const migas = [{ nombre: 'Obra', href: '/obra/' }, { nombre: coleccion.h1, href: `/${coleccion.slug}/` }];
+const otras = COLECCIONES.filter((c) => c.slug !== coleccion.slug);
+const url = new URL(`/${coleccion.slug}/`, Astro.site).href;
+const jsonld = lista.length ? [{
+  '@type': 'CollectionPage', '@id': `${url}#coleccion`, url, name: coleccion.h1, inLanguage: 'es',
+  about: { '@id': `${Astro.site!.href}#carmen` },
+  mainEntity: {
+    '@type': 'ItemList', numberOfItems: lista.length,
+    itemListElement: lista.map((o, i) => ({ '@type': 'ListItem', position: i + 1, name: o.titulo, url: new URL(`/obra/${o.slug}/`, Astro.site).href })),
+  },
+}] : [];
+---
+<Base titulo={coleccion.titulo} descripcion={coleccion.descripcion} migas={migas} jsonld={jsonld}>
+  <div class="contenedor titulo-pagina">
+    <Migas migas={migas} />
+    <h1>{coleccion.h1}</h1>
+  </div>
+
+  <section class="contenedor dos ancho-foto entrada">
+    <figure>
+      <Imagen src={portada.src} alt={portada.alt} sizes="(min-width: 60rem) 42vw, 66vw" prioridad />
+    </figure>
+    <div class="prosa">
+      <p class="entradilla">{texto.entradilla}</p>
+      {texto.parrafos.map((p) => <p>{p}</p>)}
+      {coleccion.slug === 'acuarelas' && (
+        <p>Si lo que buscas es la invitación, los meseros o los recordatorios de una boda, eso tiene su página: <a href="/bodas/">bodas en acuarela</a>.</p>
+      )}
+      {texto.pendiente && <Pendiente titulo="Por escribir"><p>{texto.pendiente}</p></Pendiente>}
+    </div>
+  </section>
+
+  {lista.length > 0 && (
+    <section class="contenedor seccion-s" aria-labelledby="t-obras">
+      <h2 id="t-obras" class="titulo-seccion">{coleccion.slug === 'acuarelas' ? 'Acuarelas y papel' : `${lista.length} cuadros`}</h2>
+      <div class="rejilla">
+        {lista.map((o) => <ObraTarjeta obra={o} />)}
+      </div>
+    </section>
+  )}
+
+  <nav class="contenedor otras" aria-label="Más obra">
+    <p class="nota">Más obra</p>
+    <ul role="list">
+      {otras.map((c) => <li><a href={`/${c.slug}/`}>{c.h1}</a></li>)}
+      <li><a href="/obra/">Toda la obra</a></li>
+    </ul>
+  </nav>
+
+  <Cierre titulo={texto.cierre.titulo} texto={texto.cierre.texto} boton={texto.cierre.boton} href={wa(texto.cierre.mensaje)} origen={`coleccion-${coleccion.slug}`} segundo={{ texto: 'Cómo funciona un encargo', href: '/encargos/' }} />
+</Base>
+
+<style>
+  .entrada { padding-top: clamp(2rem, 1rem + 3vw, 3.5rem); padding-bottom: var(--aire-s); }
+  .entrada figure { position: sticky; top: 2rem; }
+  @media (max-width: 59.99rem) { .entrada figure { position: static; } }
+  .otras { padding-block: 0 var(--aire); display: grid; gap: 0.5rem; }
+  .otras ul { display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; }
+  .otras a { display: inline-flex; align-items: center; min-height: 2.75rem; font-family: var(--serif); font-variation-settings: 'opsz' 30; font-size: var(--t-24); color: var(--noche); text-decoration: none; }
+  .otras a:hover { color: var(--poso); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+</style>

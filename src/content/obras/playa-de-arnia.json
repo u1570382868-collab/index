@@ -1,0 +1,47 @@
+{
+  "titulo": "Playa de Arnía, Cantabria",
+  "provisional": true,
+  "referencia": "CDR-2025-04",
+  "fecha": "2025-06-25",
+  "anio": "2025",
+  "soporte": "lienzo",
+  "tecnica": null,
+  "formato": "unica",
+  "medidas": {
+    "ancho": 130,
+    "alto": 73,
+    "paneles": 1
+  },
+  "paneles": 1,
+  "medidasTexto": null,
+  "estado": "encargo-entregado",
+  "precio": null,
+  "ocasion": "Encargo",
+  "lugar": "Playa de Arnía, Cantabria",
+  "historia": "Cantabria, un cuadro como una ventana al mar.",
+  "colecciones": [
+    "marinas"
+  ],
+  "imagenes": [
+    {
+      "archivo": "playa-de-arnia-01.webp",
+      "tipo": "obra",
+      "alt": "Acantilado oscuro a la izquierda, islotes de roca y un mar azul con rompientes, bajo una franja de luz amarilla",
+      "pie": null
+    },
+    {
+      "archivo": "playa-de-arnia-02.jpg",
+      "tipo": "simulacion",
+      "alt": "El cuadro sobre un sofá claro, en un salón",
+      "pie": "Simulación en un salón: no es una foto real"
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "DLU0Tnao3XS",
+  "aprobada": false,
+  "pendiente": [
+    "Falta una foto real del cuadro. La única que hay es un montaje en un salón.",
+    "Falta la técnica."
+  ]
+}

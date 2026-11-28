@@ -1,0 +1,42 @@
+{
+  "titulo": "Playa de Berria, Cantabria",
+  "provisional": true,
+  "referencia": "CDR-2022-01",
+  "fecha": "2022-05-22",
+  "anio": "2022",
+  "soporte": "lienzo",
+  "tecnica": null,
+  "formato": "unica",
+  "medidas": null,
+  "paneles": 1,
+  "medidasTexto": null,
+  "estado": "por-confirmar",
+  "precio": null,
+  "ocasion": null,
+  "lugar": "Playa de Berria, Cantabria",
+  "historia": null,
+  "colecciones": [
+    "marinas"
+  ],
+  "imagenes": [
+    {
+      "archivo": "playa-de-berria-01.jpg",
+      "tipo": "detalle",
+      "alt": "Detalle: un monte verde con un acantilado ocre que entra en un mar azul",
+      "pie": "Detalle"
+    },
+    {
+      "archivo": "playa-de-berria-02.jpg",
+      "tipo": "detalle",
+      "alt": "Detalle: unos montes oscuros al fondo y el mar azul con espuma",
+      "pie": "Detalle"
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "Cd2ye78snxr",
+  "aprobada": false,
+  "pendiente": [
+    "Faltan la técnica, la medida y una foto del cuadro entero."
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "titulo": "Invitación con Santa Bárbara y el Real Casino de Madrid",
+  "provisional": false,
+  "referencia": "CDR-2025-12",
+  "fecha": "2025-12-08",
+  "anio": "2025",
+  "soporte": "papel",
+  "tecnica": "Acuarela",
+  "formato": "serie",
+  "medidas": null,
+  "paneles": 1,
+  "medidasTexto": null,
+  "estado": "encargo-entregado",
+  "precio": null,
+  "ocasion": "Invitación de boda",
+  "lugar": "Madrid",
+  "historia": "Acuarelas para una invitación de boda muy especial: la parroquia de Santa Bárbara y el Real Casino de Madrid, la iglesia y el lugar de la celebración.",
+  "colecciones": [
+    "bodas"
+  ],
+  "imagenes": [
+    {
+      "archivo": "invitacion-santa-barbara-real-casino-01.jpg",
+      "tipo": "obra",
+      "alt": "Acuarela de la fachada de la parroquia de Santa Bárbara, en Madrid, con su escalinata",
+      "pie": null
+    },
+    {
+      "archivo": "invitacion-santa-barbara-real-casino-02.jpg",
+      "tipo": "obra",
+      "alt": "Acuarela de la escalera del Real Casino de Madrid, con la alfombra roja",
+      "pie": null
+    },
+    {
+      "archivo": "invitacion-santa-barbara-real-casino-03.jpg",
+      "tipo": "proceso",
+      "alt": "Las dos acuarelas a medio pintar, junto a la caja de acuarelas y los pinceles",
+      "pie": "En proceso"
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "DR_vGDogHPJ",
+  "aprobada": false,
+  "pendiente": [
+    "No uso la foto de la invitación montada porque se leen los nombres y la fecha."
+  ]
+}

@@ -1,0 +1,91 @@
+# Web de Carmen del Río
+
+Código de [cdelri.art](https://cdelri.art): cuadros con textura, acuarelas y papelería de boda de Carmen del Río.
+
+Es un sitio estático hecho con [Astro](https://astro.build). Cada obra es un archivo de datos y sus fotos. Vercel lo publica solo al subir cambios a GitHub.
+
+## Lo esencial
+
+| Quiero… | Hago… |
+| --- | --- |
+| Ver la web en mi ordenador | `npm install` una vez y después `npm run dev` |
+| Aprobar una ficha | En `src/content/obras/<obra>.json`, cambiar `"aprobada": false` por `"aprobada": true` |
+| Marcar una obra como disponible | En su archivo: `"estado": "disponible"` y `"precio": 450` |
+| Cambiar un título, una medida o la historia | Editar su archivo en `src/content/obras/` |
+| Ver qué falta por confirmar | Abrir `PENDIENTE.md` (se regenera con `npm run pendientes`) |
+| Añadir una obra | Copiar un archivo de `src/content/obras/`, cambiar los datos y poner las fotos en `src/assets/obras/` |
+
+## Vista previa y web publicada
+
+- **Vista previa** (cualquier rama que no sea la principal): salen todas las fichas, con una franja arriba y notas «Por confirmar» para Carmen. Los buscadores no entran.
+- **Web publicada** (rama principal): solo salen las fichas con `"aprobada": true`, sin notas. Lo que no está confirmado no se enseña.
+
+En local, `npm run dev` enseña la vista previa. Para ver la versión publicada: `VISTA_PREVIA=0 npm run build && npm run preview`.
+
+## Dónde está cada cosa
+
+```
+src/content/obras/        Una ficha por obra (datos)
+src/content/colecciones.ts  Textos de las cinco colecciones
+src/assets/obras/         Fotos de las obras, en su tamaño original
+src/assets/carmen/        Fotos de Carmen y del estudio
+src/pages/                Las páginas
+src/components/           Piezas que se repiten: tarjeta, dibujo a escala, preguntas de WhatsApp
+src/lib/site.ts           Teléfono, enlaces y mensajes de WhatsApp
+src/lib/obras.ts          Cómo se leen y ordenan las fichas
+src/styles/base.css       Colores, tipografías y espacios
+public/                   Icono, imagen para compartir y vídeo
+```
+
+## Una ficha, campo a campo
+
+```json
+{
+  "titulo": "Orilla viva",
+  "provisional": false,            // true si el título lo he puesto yo y Carmen debe confirmarlo
+  "referencia": "CDR-2025-06",     // año y orden. No se reutiliza ni se renumera
+  "fecha": "2025-07-23",           // sirve para ordenar: lo último sale primero
+  "soporte": "lienzo",             // lienzo o papel
+  "tecnica": "Acrílico sobre lienzo",
+  "formato": "unica",              // unica, diptico, triptico o serie
+  "medidas": { "ancho": 150, "alto": 50, "paneles": 1 },   // en centímetros, de cada lienzo
+  "estado": "vendida",             // disponible, reservada, vendida, encargo-entregado, obra-de-estudio o por-confirmar
+  "precio": null,                  // solo si está disponible, con IVA
+  "ocasion": null,                 // «Regalo de boda», «Encargo»…
+  "lugar": null,
+  "historia": "Dos a cuatro frases de Carmen. Un salto de línea separa párrafos.",
+  "colecciones": ["marinas"],      // la primera es la principal
+  "imagenes": [{ "archivo": "orilla-viva-01.jpg", "tipo": "obra", "alt": "Descripción para quien no ve la foto", "pie": null }],
+  "tarjeta": 0,                    // qué foto sale en el catálogo (0 es la primera)
+  "portada": 5,                    // orden en «Últimos cuadros» de la portada, o null
+  "instagram": "DMcmTBfIjuy",      // código de la publicación
+  "aprobada": false,
+  "pendiente": ["Dudas para Carmen. Solo se ven en la vista previa"]
+}
+```
+
+El botón de cada ficha cambia solo según el estado: «Me interesa esta obra», «Avísame si se libera» o «Quiero algo parecido». Todos abren WhatsApp con el título y la referencia ya escritos.
+
+## Las fotos
+
+Las fotos de `src/assets/obras/` son los originales de Instagram, sin recomprimir. Al construir la web se generan versiones AVIF y WebP en varios anchos, y cada foto de una ficha enlaza al original para verlo grande.
+
+Dos imágenes son recortes guardados sin pérdida: la invitación de la Iglesia Prioral, sin el sobre con apellidos, y el cuadro de la playa de Arnía, sin el salón simulado.
+
+Cuando Carmen tenga los archivos del móvil o fotos nuevas, se sustituyen con el mismo nombre.
+
+## Normas de la casa
+
+1. Ningún dato entra en una ficha si Carmen no lo ha escrito o confirmado. Lo que falta se deja vacío.
+2. El nombre o la casa de un cliente solo aparecen con su permiso.
+3. Primera persona, de tú, frases cortas. Sin rayas largas.
+4. Esquinas rectas. Nada por debajo de 13 px.
+5. Sin cookies ni analítica mientras no se decida lo contrario. Si se añade, se actualiza `/privacidad/`.
+
+## Lo que aún no está
+
+- Aviso legal y condiciones de venta: necesitan los datos de la titular y la revisión de una asesoría.
+- Precios «desde», plazos y forma de pago.
+- Páginas de talleres y diario.
+- Panel para que Carmen publique sin tocar archivos.
+- Medición de visitas y de clics en WhatsApp.

@@ -1,0 +1,53 @@
+{
+  "titulo": "Verso l’alto",
+  "provisional": false,
+  "referencia": "CDR-2025-14",
+  "fecha": "2025-12-26",
+  "anio": "2025",
+  "soporte": "lienzo",
+  "tecnica": null,
+  "formato": "unica",
+  "medidas": {
+    "ancho": 40,
+    "alto": 40,
+    "paneles": 1
+  },
+  "paneles": 1,
+  "medidasTexto": null,
+  "estado": "encargo-entregado",
+  "precio": null,
+  "ocasion": "Encargo",
+  "lugar": null,
+  "historia": null,
+  "colecciones": [
+    "paisajes"
+  ],
+  "imagenes": [
+    {
+      "archivo": "verso-l-alto-01.jpg",
+      "tipo": "obra",
+      "alt": "Valle verde entre paredes de roca y cumbres nevadas, con un caminante pequeño en primer plano",
+      "pie": null
+    },
+    {
+      "archivo": "verso-l-alto-02.jpg",
+      "tipo": "detalle",
+      "alt": "Detalle de las cumbres con nieve y el bosque a sus pies",
+      "pie": "Detalle"
+    },
+    {
+      "archivo": "verso-l-alto-03.jpg",
+      "tipo": "simulacion",
+      "alt": "El cuadro en una pared clara, sobre un aparador con una lámpara",
+      "pie": "Simulación en una pared: no es una foto real"
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "DSuWhvJALaF",
+  "aprobada": false,
+  "pendiente": [
+    "Falta la técnica: publicaste solo la medida.",
+    "Faltan dos o tres frases tuyas: qué montaña es y por qué «Verso l’alto»."
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "titulo": "Playa de Covas, Viveiro",
+  "provisional": false,
+  "referencia": "CDR-2026-06",
+  "fecha": "2026-11-21",
+  "anio": "2026",
+  "soporte": "papel",
+  "tecnica": "Acuarela sobre papel",
+  "formato": "unica",
+  "medidas": null,
+  "paneles": 1,
+  "medidasTexto": "A3, enmarcada con paspartú marrón",
+  "estado": "encargo-entregado",
+  "precio": null,
+  "ocasion": "Regalo de boda",
+  "lugar": "Playa de Covas, Viveiro, Galicia",
+  "historia": "Una acuarela en formato A3, enmarcada con paspartú en tono marrón. Un encargo muy especial para un regalo de boda.",
+  "colecciones": [
+    "acuarelas"
+  ],
+  "imagenes": [
+    {
+      "archivo": "playa-de-covas-viveiro-01.jpg",
+      "tipo": "obra",
+      "alt": "Acuarela enmarcada de una playa con islotes de roca, apoyada en el suelo junto a una librería",
+      "pie": null
+    },
+    {
+      "archivo": "playa-de-covas-viveiro-02.jpg",
+      "tipo": "proceso",
+      "alt": "La acuarela de la playa sobre la mesa, con un pincel y el bote de agua al lado",
+      "pie": "Recién pintada"
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "DgAMawsADA3",
+  "aprobada": false,
+  "pendiente": []
+}

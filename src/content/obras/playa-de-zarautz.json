@@ -1,0 +1,53 @@
+{
+  "titulo": "Playa de Zarautz",
+  "provisional": true,
+  "referencia": "CDR-2024-11",
+  "fecha": "2024-10-02",
+  "anio": "2024",
+  "soporte": "lienzo",
+  "tecnica": null,
+  "formato": "unica",
+  "medidas": {
+    "ancho": 50,
+    "alto": 60,
+    "paneles": 1
+  },
+  "paneles": 1,
+  "medidasTexto": null,
+  "estado": "encargo-entregado",
+  "precio": null,
+  "ocasion": "Regalo de cumpleaños",
+  "lugar": "Playa de Zarautz",
+  "historia": null,
+  "colecciones": [
+    "marinas",
+    "cuadros-con-textura"
+  ],
+  "imagenes": [
+    {
+      "archivo": "playa-de-zarautz-01.jpg",
+      "tipo": "obra",
+      "alt": "Playa en tonos arena y tostado, con la espuma blanca en relieve y un monte al fondo, junto a un ramo de plumeros",
+      "pie": null
+    },
+    {
+      "archivo": "playa-de-zarautz-02.jpg",
+      "tipo": "detalle",
+      "alt": "El mismo cuadro visto de lado: se aprecia el relieve de la espuma",
+      "pie": "De lado, para ver el relieve"
+    },
+    {
+      "archivo": "playa-de-zarautz-03.jpg",
+      "tipo": "pared",
+      "alt": "El cuadro colgado sobre una balda blanca",
+      "pie": "Colgado"
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "DAoKdJRiqjT",
+  "aprobada": false,
+  "pendiente": [
+    "Falta la técnica: se ve relieve, pero no la escribiste."
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "titulo": "Playa de Andrín, Asturias",
+  "provisional": false,
+  "referencia": "CDR-2024-08",
+  "fecha": "2024-06-24",
+  "anio": "2024",
+  "soporte": "papel",
+  "tecnica": "Acuarela sobre papel",
+  "formato": "serie",
+  "medidas": null,
+  "paneles": 1,
+  "medidasTexto": null,
+  "estado": "obra-de-estudio",
+  "precio": null,
+  "ocasion": null,
+  "lugar": "Playa de Andrín, Asturias",
+  "historia": "Llevo las acuarelas a todas partes.",
+  "colecciones": [
+    "acuarelas"
+  ],
+  "imagenes": [
+    {
+      "archivo": "playa-de-andrin-01.jpg",
+      "tipo": "obra",
+      "alt": "Acuarela de un acantilado ocre sobre agua turquesa, en una mesa de madera con lápices y acuarelas",
+      "pie": null
+    },
+    {
+      "archivo": "playa-de-andrin-02.jpg",
+      "tipo": "obra",
+      "alt": "Cuatro apuntes de mar y cielo en franjas rosas, verdes y doradas",
+      "pie": null
+    },
+    {
+      "archivo": "playa-de-andrin-03.jpg",
+      "tipo": "lugar",
+      "alt": "La playa de Andrín con su islote, y las acuarelas abiertas en primer plano",
+      "pie": "Pintando en la playa"
+    }
+  ],
+  "tarjeta": 0,
+  "portada": null,
+  "instagram": "C8mvVq0ivb9",
+  "aprobada": false,
+  "pendiente": []
+}

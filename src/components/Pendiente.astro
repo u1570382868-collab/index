@@ -1,0 +1,13 @@
+---
+// Nota de lo que falta por confirmar. Solo existe en la vista previa: en la web publicada no se genera.
+import { VISTA_PREVIA } from '../lib/site';
+interface Props { titulo?: string; puntos?: string[] }
+const { titulo = 'Por confirmar', puntos = [] } = Astro.props;
+---
+{VISTA_PREVIA && (
+  <div class="pendiente" role="note">
+    <strong>{titulo}</strong>
+    {puntos.length > 0 && <ul>{puntos.map((p) => <li>{p}</li>)}</ul>}
+    <slot />
+  </div>
+)}

@@ -1,0 +1,51 @@
+---
+import Imagen from './Imagen.astro';
+import type { Obra } from '../lib/obras';
+import { HUECO, anchoTotal, estadoCorto, imagenTarjeta, medidasCortas, textoTecnica } from '../lib/obras';
+import { VISTA_PREVIA } from '../lib/site';
+
+interface Props { obra: Obra; sizes?: string; prioridad?: boolean; nivel?: 'h2' | 'h3' }
+const { obra, sizes = '(min-width: 72rem) 24rem, (min-width: 40rem) 46vw, 92vw', prioridad = false, nivel = 'h3' } = Astro.props;
+const img = imagenTarjeta(obra);
+const medidas = medidasCortas(obra);
+const estado = estadoCorto(obra);
+const Titulo = nivel;
+const m = obra.soporte === 'lienzo' ? obra.medidas : null;
+const total = m ? anchoTotal(m) : 0;
+// El icono es el cuadro a escala sobre un sofá de 200 cm (la línea de abajo mide lo que el sofá).
+const lienzo = 200;
+---
+<article class="tarjeta">
+  <a class="foto" href={`/obra/${obra.slug}/`} tabindex="-1" aria-hidden="true">
+    <Imagen src={img.src} alt="" sizes={sizes} prioridad={prioridad} maximo={960} />
+  </a>
+  <div class="texto">
+    <div>
+      <Titulo class="titulo"><a href={`/obra/${obra.slug}/`}>{obra.titulo}</a></Titulo>
+      <p class="nota cifras">{[textoTecnica(obra), medidas].filter(Boolean).join(', ')}</p>
+      <p class="nota">{[obra.anio, estado].filter(Boolean).join('. ')}</p>
+      {VISTA_PREVIA && obra.provisional && <p class="nota provisional">Título provisional</p>}
+    </div>
+    {m && (
+      <svg class="mini" viewBox={`0 0 ${lienzo} 100`} width="52" height="26" aria-hidden="true" focusable="false">
+        <line x1="0" y1="99" x2={lienzo} y2="99" />
+        {Array.from({ length: m.paneles }, (_, i) => (
+          <rect x={(lienzo - total) / 2 + i * (m.ancho + HUECO)} y={92 - m.alto} width={m.ancho} height={m.alto} />
+        ))}
+      </svg>
+    )}
+  </div>
+</article>
+
+<style>
+  .foto { display: block; background: var(--niebla-2); align-self: end; }
+  .foto :global(img) { width: 100%; height: auto; }
+  .texto { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+  .titulo { font-size: var(--t-20); font-variation-settings: 'opsz' 24; font-weight: 440; line-height: 1.25; letter-spacing: 0; margin-bottom: 0.25rem; }
+  .titulo a { color: var(--noche); text-decoration: none; }
+  .titulo a:hover { color: var(--poso); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  .provisional { color: var(--poso); }
+  .mini { flex: none; margin-top: 0.35rem; overflow: visible; }
+  .mini rect { fill: var(--pizarra); }
+  .mini line { stroke: var(--bruma); stroke-width: 3; }
+</style>

@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import Migas from '../../components/Migas.astro';
+import Pendiente from '../../components/Pendiente.astro';
+const migas = [{ nombre: 'Privacidad', href: '/privacidad/' }];
+---
+<Base titulo="Privacidad · Carmen del Río" descripcion="Qué datos usa esta web: ninguna cookie, ninguna analítica y ningún formulario que guarde lo que escribes." migas={migas}>
+  <div class="contenedor titulo-pagina">
+    <Migas migas={migas} />
+    <h1>Privacidad</h1>
+  </div>
+  <section class="contenedor entrada">
+    <div class="prosa">
+      <p class="entradilla">Esta web no usa cookies, no mide las visitas y no guarda nada de lo que escribes.</p>
+      <h2>Los botones de WhatsApp</h2>
+      <p>Los botones abren WhatsApp con un mensaje empezado. Las preguntas que ayudan a escribirlo funcionan en tu propio dispositivo: lo que pones no sale de él hasta que tú pulsas enviar en WhatsApp. A partir de ahí, la conversación está en WhatsApp, con sus propias condiciones.</p>
+      <h2>Qué carga la página</h2>
+      <p>Las tipografías, las fotos y el vídeo están alojados en esta misma web. Al visitarla no se conecta con otros servicios. Los enlaces a Instagram solo se abren si los pulsas.</p>
+      <p>La web está alojada en Vercel, que, como cualquier alojamiento, registra datos técnicos de acceso, entre ellos la dirección IP.</p>
+      <h2>Las obras</h2>
+      <p>Todas las obras y las fotos son de Carmen del Río. Pregúntame antes de usarlas.</p>
+      <Pendiente titulo="Falta el aviso legal">
+        <p>Para vender desde una web hacen falta los datos de la titular (nombre, NIF, domicilio y un contacto) y las condiciones de encargo y venta. No los invento: los tienes que dar tú, y conviene que los revise una asesoría. Si más adelante se mide el uso de la web, esta página se actualiza.</p>
+      </Pendiente>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .entrada { padding-top: clamp(2rem, 1rem + 3vw, 3.5rem); }
+</style>
