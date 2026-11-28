@@ -9,6 +9,7 @@ import Cierre from '../../components/Cierre.astro';
 import { fotoDe } from '../../lib/obras';
 import { MENSAJES, wa } from '../../lib/site';
 import Dudas from '../../components/Dudas.astro';
+import NotasRelacionadas from '../../components/NotasRelacionadas.astro';
 import { TALLERES } from '../../content/preguntas';
 import retrato from '../../assets/carmen/carmen-paleta-selfi.jpg';
 import paleta from '../../assets/carmen/paleta.jpg';
@@ -158,6 +159,8 @@ const jsonld = [{
       <Compositor saludo="Hola Carmen, quiero organizar un taller de pintura en casa." campos={campos} origen="talleres-compositor" respaldo={MENSAJES.taller} />
     </div>
   </section>
+
+  <NotasRelacionadas categorias={['Talleres']} />
 
   <section class="contenedor seccion-s" aria-labelledby="t-dudas">
     <h2 id="t-dudas" class="titulo-seccion">Dudas</h2>

@@ -9,7 +9,8 @@ import ObraTarjeta from '../../components/ObraTarjeta.astro';
 import {
   COLECCIONES, HUECO, anchoTotal, botonDe, imagenTarjeta, medidasCortas, obras, textoEstado, textoFormato, textoMedidas, textoTecnica, type Obra,
 } from '../../lib/obras';
-import { MENSAJES, fechaLarga, wa } from '../../lib/site';
+import { MENSAJES, enviar, fechaLarga, wa } from '../../lib/site';
+import { notasDe } from '../../lib/diario';
 import { cuando, euros, faseDe, subastaViva } from '../../lib/subastas';
 
 export function getStaticPaths() {
@@ -76,6 +77,7 @@ const artwork: Record<string, unknown> = {
   } : {}),
 };
 const subasta = subastaViva(obra.slug);
+const enDiario = notasDe(obra.slug);
 const pendientes = [...obra.pendiente, ...(obra.aprobada ? [] : ['Cuando la des por buena, la marco como aprobada y sale en la web publicada.'])];
 ---
 <Base titulo={titulo} descripcion={descripcion} imagen={compartir.src} imagenAlt={deTarjeta.alt} migas={migas} jsonld={[artwork]}>
@@ -127,6 +129,15 @@ const pendientes = [...obra.pendiente, ...(obra.aprobada ? [] : ['Cuando la des 
         )}
       </div>
       <p class="nota">El botón abre WhatsApp con el nombre de la obra ya escrito. Te contesto yo.</p>
+      <p class="nota"><a href={enviar(`«${obra.titulo}», de Carmen del Río: ${url}`)} rel="noopener" data-wa="ficha-enviar">Enviar esta ficha a alguien por WhatsApp</a></p>
+      {enDiario.length > 0 && (
+        <div class="en-diario">
+          <p class="nota">En el diario</p>
+          <ul role="list">
+            {enDiario.map((n) => <li><a href={`/diario/${n.slug}/`}>{n.titulo}</a></li>)}
+          </ul>
+        </div>
+      )}
       {obra.instagram && (
         <p class="nota">Publicado en {fechaLarga(obra.fecha)}. <a href={`https://www.instagram.com/p/${obra.instagram}/`} rel="noopener">Ver la publicación en Instagram</a></p>
       )}
@@ -205,6 +216,9 @@ const pendientes = [...obra.pendiente, ...(obra.aprobada ? [] : ['Cuando la des 
   .ref { letter-spacing: 0.04em; margin-bottom: 0.5rem; }
   h1 { font-size: var(--t-64); }
   .historia { font-size: var(--t-20); line-height: 1.5; max-width: 34rem; }
+  .en-diario { border-top: 1px solid var(--linea); padding-top: 0.9rem; display: grid; gap: 0.2rem; }
+  .en-diario a { display: inline-block; padding-block: 0.35rem; color: var(--noche); font-family: var(--serif); font-variation-settings: 'opsz' 30; font-size: var(--t-20); line-height: 1.25; }
+  .en-diario a:hover { color: var(--poso); }
   .en-subasta { display: grid; gap: 0.9rem; padding-block: 1.1rem; border-top: 1px solid var(--noche); border-bottom: 1px solid var(--noche); }
   .en-subasta p + p { margin-top: 0; }
   .escala-rej { display: grid; gap: 2rem; align-items: center; }

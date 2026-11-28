@@ -7,7 +7,7 @@ import ObraTarjeta from '../../components/ObraTarjeta.astro';
 import Pendiente from '../../components/Pendiente.astro';
 import Cierre from '../../components/Cierre.astro';
 import { fechaNota, notas, type Nota } from '../../lib/diario';
-import { MENSAJES, wa } from '../../lib/site';
+import { MENSAJES, enviar, wa } from '../../lib/site';
 
 export function getStaticPaths() {
   return notas.map((nota, i) => ({ params: { slug: nota.slug }, props: { nota, anterior: notas[i + 1] ?? null, siguiente: notas[i - 1] ?? null } }));
@@ -57,6 +57,7 @@ const tituloPagina = `${n.titulo} · Carmen del Río`.length <= 70 ? `${n.titulo
       <div class="prosa cuerpo">
         <Content />
       </div>
+      <p class="reenviar nota"><a href={enviar(`${n.titulo}. Del diario de Carmen del Río: ${url}`)} rel="noopener" data-wa="nota-enviar">Enviar esta nota a alguien por WhatsApp</a></p>
       <Pendiente titulo="Nota por confirmar">
         <p>Está escrita con lo que cuentan tus fichas y tus publicaciones. Si algo no es así, o lo dirías de otra manera, dímelo y lo cambio.</p>
       </Pendiente>
@@ -105,7 +106,8 @@ const tituloPagina = `${n.titulo} · Carmen del Río`.length <= 70 ? `${n.titulo
   .cuerpo :global(li) { font-size: var(--t-17); line-height: 1.5; }
   .cuerpo :global(a) { color: var(--noche); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
   .cuerpo :global(a:hover) { color: var(--poso); }
-  .cuerpo + :global(.pendiente) { max-width: 40rem; margin: 2rem auto 0; }
+  .reenviar { max-width: 40rem; margin: 2rem auto 0; padding-top: 1rem; border-top: 1px solid var(--linea); }
+  .reenviar + :global(.pendiente) { max-width: 40rem; margin: 2rem auto 0; }
   .fotos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; align-items: start; margin-top: clamp(2.5rem, 1rem + 4vw, 4.5rem); max-width: calc(60rem + 2 * var(--margen)); }
   .fotos.una { grid-template-columns: minmax(0, 30rem); justify-content: center; }
   @media (max-width: 34rem) { .fotos { grid-template-columns: 1fr; } }

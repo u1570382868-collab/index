@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import { MENU, MENSAJES, wa } from '../lib/site';
+const salidas = [...MENU, { href: '/diario/', texto: 'Diario' }, { href: '/preguntas-frecuentes/', texto: 'Preguntas frecuentes' }];
 ---
 <Base titulo="Página no encontrada · Carmen del Río" descripcion="Esta página no existe o ha cambiado de sitio." noindex>
   <section class="contenedor titulo-pagina">
@@ -7,8 +9,21 @@ import Base from '../layouts/Base.astro';
     <p class="entradilla estrecho">Puede que la obra haya cambiado de dirección. Desde aquí llegas a todo.</p>
     <div class="botones">
       <a class="boton" href="/obra/">Ver la obra</a>
-      <a class="boton linea" href="/encargos/">Cuadros por encargo</a>
       <a class="boton linea" href="/">Ir al inicio</a>
     </div>
   </section>
+  <section class="contenedor seccion-s" aria-labelledby="t-salidas">
+    <h2 id="t-salidas" class="titulo-seccion">Por dónde seguir</h2>
+    <ul class="salidas" role="list">
+      {salidas.map((s) => <li><a href={s.href}>{s.texto}</a></li>)}
+    </ul>
+    <p class="ayuda">¿Buscabas algo concreto? <a class="enlace-fuerte" href={wa(MENSAJES.general)} rel="noopener" data-wa="error">Pregúntame por WhatsApp</a></p>
+  </section>
 </Base>
+
+<style>
+  .salidas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 0 2rem; }
+  .salidas a { display: flex; align-items: center; min-height: 3.25rem; border-bottom: 1px solid var(--linea); font-family: var(--serif); font-variation-settings: 'opsz' 30; font-size: var(--t-24); color: var(--noche); text-decoration: none; }
+  .salidas a:hover { color: var(--poso); }
+  .ayuda { margin-top: 2rem; }
+</style>

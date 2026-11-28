@@ -5,6 +5,6 @@ import { VISTA_PREVIA } from '../lib/site';
 export const GET: APIRoute = ({ site }) => {
   const cuerpo = VISTA_PREVIA
     ? 'User-agent: *\nDisallow: /\n'
-    : `User-agent: *\nAllow: /\n\nSitemap: ${new URL('sitemap-index.xml', site).href}\n`;
+    : `User-agent: *\nAllow: /\n\nSitemap: ${new URL('sitemap-index.xml', site).href}\nSitemap: ${new URL('sitemap-imagenes.xml', site).href}\n`;
   return new Response(cuerpo, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

@@ -18,6 +18,8 @@ export interface Nota {
   llamada: Llamada;
   publicada: boolean;
   minutos: number;
+  /** Fichas de las que habla la nota: las de «obras» y las enlazadas en el texto. */
+  menciona: string[];
   Content: MarkdownInstance<Record<string, any>>['Content'];
 }
 
@@ -31,18 +33,23 @@ const todas: Nota[] = Object.entries(archivos)
     const slug = ruta.split('/').pop()!.replace('.md', '');
     const d = m.frontmatter;
     for (const campo of ['titulo', 'descripcion', 'resumen', 'fecha', 'categoria', 'portada']) if (!d[campo]) falta(slug, `falta «${campo}» en la cabecera`);
-    const palabras = m.rawContent().split(/\s+/).filter(Boolean).length;
+    const crudo = m.rawContent();
+    const palabras = crudo.split(/\s+/).filter(Boolean).length;
+    const menciona = [...new Set([...(d.obras ?? []), ...[...crudo.matchAll(/\]\(\/obra\/([a-z0-9-]+)\/\)/g)].map((x) => x[1])])] as string[];
     return {
       slug, titulo: d.titulo, descripcion: d.descripcion, resumen: d.resumen, fecha: String(d.fecha).slice(0, 10), orden: d.orden ?? 0, categoria: d.categoria,
       portada: foto(slug, d.portada), fotos: (d.fotos ?? []).map((f: any) => foto(slug, f)),
       obras: (d.obras ?? []).map((s: string) => obraPorSlug(s)).filter(Boolean) as Obra[],
-      llamada: d.llamada ?? 'encargo', publicada: d.publicada !== false, minutos: Math.max(1, Math.round(palabras / 200)), Content: m.Content,
+      llamada: d.llamada ?? 'encargo', publicada: d.publicada !== false, minutos: Math.max(1, Math.round(palabras / 200)), menciona, Content: m.Content,
     };
   })
   .sort((a, b) => (a.fecha < b.fecha ? 1 : a.fecha > b.fecha ? -1 : a.orden - b.orden));
 
 /** En la web publicada no salen las notas con "publicada: false". */
 export const notas = todas.filter((n) => VISTA_PREVIA || n.publicada);
+
+/** Notas que hablan de una obra. */
+export const notasDe = (obraSlug: string) => notas.filter((n) => n.menciona.includes(obraSlug));
 
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 /** «28 de noviembre de 2026» a partir de 2026-11-28. */

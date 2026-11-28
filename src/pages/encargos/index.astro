@@ -10,6 +10,7 @@ import Cierre from '../../components/Cierre.astro';
 import { existe, fotoDe, obras } from '../../lib/obras';
 import { MENSAJES, wa } from '../../lib/site';
 import Dudas from '../../components/Dudas.astro';
+import NotasRelacionadas from '../../components/NotasRelacionadas.astro';
 import { ENCARGOS } from '../../content/preguntas';
 
 const migas = [{ nombre: 'Encargos', href: '/encargos/' }];
@@ -176,6 +177,8 @@ const jsonld = [{
       <Compositor saludo="Hola Carmen, quiero encargarte un cuadro." campos={campos} origen="encargos-compositor" respaldo={MENSAJES.lugar} />
     </div>
   </section>
+
+  <NotasRelacionadas categorias={['Encargos', 'Guías', 'Técnica']} />
 
   <section class="contenedor seccion-s" aria-labelledby="t-dudas">
     <h2 id="t-dudas" class="titulo-seccion">Dudas</h2>

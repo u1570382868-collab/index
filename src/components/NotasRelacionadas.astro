@@ -1,0 +1,28 @@
+---
+// Notas del diario que tienen que ver con un apartado. Si no hay ninguna, no se genera nada.
+import { notas } from '../lib/diario';
+interface Props { categorias: string[] }
+const { categorias } = Astro.props;
+const lista = notas.filter((n) => categorias.includes(n.categoria)).slice(0, 4);
+---
+{lista.length > 0 && (
+  <section class="contenedor seccion-s" aria-labelledby="t-notas-rel">
+    <h2 id="t-notas-rel" class="titulo-seccion">Del diario</h2>
+    <ul class="rel" role="list">
+      {lista.map((n) => (
+        <li>
+          <h3><a href={`/diario/${n.slug}/`}>{n.titulo}</a></h3>
+          <p>{n.resumen}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<style>
+  .rel { display: grid; gap: 2rem clamp(1.5rem, 1rem + 3vw, 3.5rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+  .rel li { display: grid; gap: 0.5rem; align-content: start; max-width: 30rem; }
+  h3 { font-size: var(--t-24); line-height: 1.2; }
+  h3 a { color: var(--noche); text-decoration: none; }
+  h3 a:hover { color: var(--poso); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+</style>
