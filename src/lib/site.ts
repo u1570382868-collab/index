@@ -27,6 +27,7 @@ export const MENSAJES = {
   taller: 'Hola Carmen, quiero organizar un taller de pintura en casa. Somos … personas, sería hacia el … y celebramos …',
   subasta: 'Hola Carmen, avísame cuando abras la próxima subasta.',
   obraNueva: 'Hola Carmen, avísame cuando tengas cuadros disponibles.',
+  pared: 'Hola Carmen, te mando una foto de la pared para que me digas qué medida de cuadro le va. Mide … cm de ancho.',
   general: 'Hola Carmen, te escribo desde tu web.',
   parecido: (titulo: string) => `Hola Carmen, he visto ${entreComillas(titulo)} y me gustaría un encargo parecido. Te cuento:`,
   interesa: (titulo: string) => `Hola Carmen, me interesa ${entreComillas(titulo)}. ¿Sigue disponible?`,
@@ -48,6 +49,12 @@ export const MENU = [
   { href: '/subastas/', texto: 'Subastas' },
   { href: '/sobre-carmen/', texto: 'Sobre Carmen' },
 ];
+
+/** Preguntas y respuestas de una página, en datos estructurados. Solo las que se contestan con texto, sin enlaces. */
+export const faq = (url: string, dudas: { p: string; r: string }[]) => ({
+  '@type': 'FAQPage', '@id': `${url}#dudas`,
+  mainEntity: dudas.map((d) => ({ '@type': 'Question', name: d.p, acceptedAnswer: { '@type': 'Answer', text: d.r } })),
+});
 
 /** Fecha larga en español a partir de AAAA-MM-DD. */
 export function fechaLarga(iso: string): string {

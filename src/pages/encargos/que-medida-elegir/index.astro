@@ -1,0 +1,209 @@
+---
+// Qué medida de cuadro elegir: el visitante pone el ancho de su sofá y ve, a escala, las medidas que ya he pintado y que le encajan.
+import Base from '../../../layouts/Base.astro';
+import Migas from '../../../components/Migas.astro';
+import Pendiente from '../../../components/Pendiente.astro';
+import Cierre from '../../../components/Cierre.astro';
+import { HUECO, anchoTotal, lienzos } from '../../../lib/obras';
+import { MENSAJES, SITE, wa } from '../../../lib/site';
+
+const migas = [{ nombre: 'Encargos', href: '/encargos/' }, { nombre: 'Qué medida elegir', href: '/encargos/que-medida-elegir/' }];
+
+// Las medidas salen de las fichas: una por cada combinación de ancho, alto y número de lienzos (hasta tres), con su obra más reciente.
+interface Formato { ancho: number; alto: number; paneles: number; total: number; titulo: string; slug: string }
+const vistos = new Map<string, Formato>();
+for (const o of lienzos) {
+  const m = o.medidas;
+  if (!m || m.paneles > 3) continue;
+  const clave = `${m.ancho}x${m.alto}x${m.paneles}`;
+  if (!vistos.has(clave)) vistos.set(clave, { ancho: m.ancho, alto: m.alto, paneles: m.paneles, total: anchoTotal(m), titulo: o.titulo, slug: o.slug });
+}
+const formatos = [...vistos.values()].sort((a, b) => a.total - b.total || a.alto - b.alto);
+const nombre = (f: Formato) => `${f.paneles === 1 ? 'Una pieza' : f.paneles === 2 ? 'Díptico' : 'Tríptico'} de ${f.ancho} × ${f.alto} cm`;
+
+const reglas = [
+  { titulo: 'Dos tercios.', texto: 'El cuadro, o el conjunto, ocupa entre dos tercios y tres cuartos del ancho del mueble que tiene debajo. Con menos se queda perdido. Con más, se lo come.' },
+  { titulo: 'Un palmo de aire.', texto: 'Entre el respaldo y el cuadro, de 15 a 25 cm. Así el cuadro y el sofá se leen juntos.' },
+  { titulo: 'Los huecos cuentan.', texto: `En un díptico o un tríptico dejo ${HUECO} cm entre lienzos. Esos centímetros también ocupan pared.` },
+  { titulo: 'En una pared libre.', texto: 'El centro del cuadro va a la altura de los ojos, a unos 150 cm del suelo.' },
+];
+---
+<Base
+  titulo="Qué medida de cuadro elegir para encima del sofá · Carmen del Río"
+  descripcion="Pon el ancho de tu sofá y mira, dibujadas a escala, las medidas de cuadro que le van. Con la regla de los dos tercios y medidas que ya he pintado."
+  imagen="/compartir-encargos.jpg"
+  imagenAlt="Carmen del Río pintando un tríptico de mar. Un cuadro de tu lugar."
+  migas={migas}
+>
+  <div class="contenedor titulo-pagina">
+    <Migas migas={migas} />
+    <h1>Qué medida de cuadro elegir para encima del sofá</h1>
+  </div>
+
+  <section class="contenedor entrada">
+    <p class="entradilla estrecho">Dime cuánto mide tu sofá y te enseño, a escala, las medidas que le van. Sirve igual para un cabecero o un aparador.</p>
+  </section>
+
+  <section class="banda seccion-s herramienta" aria-labelledby="t-prueba" data-medidas data-formatos={JSON.stringify(formatos)} data-numero={SITE.whatsapp} data-hueco={HUECO}>
+    <div class="contenedor">
+      <div class="mando">
+        <h2 id="t-prueba">Prueba con el tuyo</h2>
+        <div class="campo">
+          <label for="ancho">Ancho del sofá o del mueble, en centímetros</label>
+          <div class="importe">
+            <button type="button" data-menos aria-label="Quitar 10 centímetros">−</button>
+            <input id="ancho" name="ancho" type="text" inputmode="numeric" autocomplete="off" value="200" aria-describedby="ancho-ayuda" />
+            <button type="button" data-mas aria-label="Añadir 10 centímetros">+</button>
+          </div>
+          <p class="ayuda" id="ancho-ayuda">Un sofá de tres plazas ronda los 200 cm.</p>
+        </div>
+        <p class="resumen" data-resumen aria-live="polite"></p>
+      </div>
+      <ul class="resultado" role="list" data-resultado></ul>
+      <p class="nota pie-dibujo">Dibujado a escala. Las medidas son de cuadros que ya he pintado: si la tuya no está, también se puede.</p>
+    </div>
+  </section>
+
+  <section class="contenedor seccion" aria-labelledby="t-reglas">
+    <div class="dos">
+      <div>
+        <h2 id="t-reglas">Cuatro reglas para acertar</h2>
+        <p class="intro">Son las que uso cuando alguien me manda la foto de su pared.</p>
+      </div>
+      <div>
+        <ul class="reglas" role="list">
+          {reglas.map((r) => <li><strong>{r.titulo}</strong> {r.texto}</li>)}
+        </ul>
+        <Pendiente titulo="Reglas por confirmar">
+          <p>Son las habituales en decoración y las que ya usa el dibujo a escala de esta web. Dime si tú trabajas con otras: el hueco entre lienzos, el aire sobre el sofá o la altura en una pared libre.</p>
+        </Pendiente>
+      </div>
+    </div>
+  </section>
+
+  <section class="contenedor seccion-s" aria-labelledby="t-pintadas">
+    <h2 id="t-pintadas" class="titulo-seccion">Medidas que ya he pintado</h2>
+    <table class="medidas cifras">
+      <thead><tr><th scope="col">Medida</th><th scope="col">Ocupa de ancho</th><th scope="col">Un ejemplo</th></tr></thead>
+      <tbody>
+        {formatos.map((f) => (
+          <tr>
+            <th scope="row">{nombre(f)}</th>
+            <td>{f.total} cm</td>
+            <td><a href={`/obra/${f.slug}/`}>{f.titulo}</a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="vuelta"><a class="enlace-fuerte" href="/encargos/">Cómo funciona un encargo</a></p>
+  </section>
+
+  <Cierre titulo="¿Dudas con tu pared?" texto="Mándame una foto y el ancho. Te digo qué medida le va." boton="Mandar la foto" href={wa(MENSAJES.pared)} origen="medidas-cierre" segundo={{ texto: 'Ver la obra', href: '/obra/' }} />
+</Base>
+
+<script is:inline>
+  (function () {
+    var raiz = document.querySelector('[data-medidas]');
+    if (!raiz) return;
+    var formatos = JSON.parse(raiz.getAttribute('data-formatos'));
+    var HUECO = Number(raiz.getAttribute('data-hueco')), numero = raiz.getAttribute('data-numero');
+    var campo = raiz.querySelector('#ancho'), lista = raiz.querySelector('[data-resultado]'), resumen = raiz.querySelector('[data-resumen]');
+    var SOFA = 82, ASIENTO = 42, BRAZO = 18, AIRE = 25;
+    function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function nombre(f) { return (f.paneles === 1 ? 'Una pieza' : f.paneles === 2 ? 'Díptico' : 'Tríptico') + ' de ' + f.ancho + ' × ' + f.alto + ' cm'; }
+    function conArticulo(f) { return (f.paneles === 1 ? 'una pieza' : f.paneles === 2 ? 'un díptico' : 'un tríptico') + ' de ' + f.ancho + ' × ' + f.alto + ' cm'; }
+    function enlace(texto) { return 'https://wa.me/' + numero + '?text=' + encodeURIComponent(texto); }
+    function dibujo(W, f, anchoLienzo, techo) {
+      var alto = SOFA + AIRE + techo, suelo = alto - 6, xs = (anchoLienzo - W) / 2, ys = suelo - SOFA, x0 = (anchoLienzo - f.total) / 2, y0 = ys - AIRE - f.alto, s;
+      s = '<svg viewBox="0 0 ' + anchoLienzo + ' ' + alto + '" role="img" aria-label="' + esc(nombre(f)) + ' a escala sobre un mueble de ' + W + ' cm de ancho">';
+      s += '<line class="m-suelo" x1="0" y1="' + suelo + '" x2="' + anchoLienzo + '" y2="' + suelo + '"/>';
+      for (var i = 0; i < f.paneles; i++) s += '<rect class="m-cuadro" x="' + (x0 + i * (f.ancho + HUECO)) + '" y="' + y0 + '" width="' + f.ancho + '" height="' + f.alto + '"/>';
+      s += '<g class="m-cota"><line x1="' + x0 + '" y1="' + (y0 - 9) + '" x2="' + (x0 + f.total) + '" y2="' + (y0 - 9) + '"/><line x1="' + x0 + '" y1="' + (y0 - 13) + '" x2="' + x0 + '" y2="' + (y0 - 5) + '"/><line x1="' + (x0 + f.total) + '" y1="' + (y0 - 13) + '" x2="' + (x0 + f.total) + '" y2="' + (y0 - 5) + '"/><text x="' + (x0 + f.total / 2) + '" y="' + (y0 - 14) + '" text-anchor="middle">' + f.total + ' cm</text></g>';
+      s += '<g class="m-sofa"><rect x="' + xs + '" y="' + ys + '" width="' + W + '" height="' + (SOFA - 8) + '"/><rect x="' + xs + '" y="' + (ys + ASIENTO - 8) + '" width="' + BRAZO + '" height="' + (SOFA - ASIENTO) + '"/><rect x="' + (xs + W - BRAZO) + '" y="' + (ys + ASIENTO - 8) + '" width="' + BRAZO + '" height="' + (SOFA - ASIENTO) + '"/>';
+      s += '<line x1="' + (xs + BRAZO) + '" y1="' + (ys + ASIENTO) + '" x2="' + (xs + W - BRAZO) + '" y2="' + (ys + ASIENTO) + '"/><line x1="' + (xs + 8) + '" y1="' + (ys + SOFA - 8) + '" x2="' + (xs + 8) + '" y2="' + suelo + '"/><line x1="' + (xs + W - 8) + '" y1="' + (ys + SOFA - 8) + '" x2="' + (xs + W - 8) + '" y2="' + suelo + '"/></g></svg>';
+      return s;
+    }
+    function ancho() { var v = String(campo.value).replace(/[^0-9]/g, ''); return v ? Number(v) : NaN; }
+    function pinta() {
+      var W = ancho();
+      if (!(W >= 60 && W <= 400)) { resumen.textContent = 'Pon un ancho entre 60 y 400 cm.'; lista.innerHTML = ''; return; }
+      var min = Math.round(W * 0.66 / 5) * 5, max = Math.round(W * 0.75 / 5) * 5, ideal = W * 0.7;
+      resumen.textContent = 'Para ' + W + ' cm, lo que mejor queda mide entre ' + min + ' y ' + max + ' cm de ancho.';
+      // Las que caben, de la más ajustada a la menos. Para que haya variedad: primero la mejor de cada tipo
+      // (una pieza, díptico, tríptico) y después el resto, saltando las que miden casi lo mismo que una ya elegida.
+      var orden = formatos.filter(function (f) { return f.total >= W * 0.5 && f.total <= W * 0.88; })
+        .sort(function (a, b) { return Math.abs(a.total - ideal) - Math.abs(b.total - ideal); });
+      var caben = [];
+      [1, 2, 3].forEach(function (n) { var mejor = orden.filter(function (f) { return f.paneles === n; })[0]; if (mejor) caben.push(mejor); });
+      orden.forEach(function (f) {
+        if (caben.length >= 3 || caben.indexOf(f) !== -1) return;
+        if (caben.some(function (c) { return c.paneles === f.paneles && Math.abs(c.total - f.total) <= 10; })) return;
+        caben.push(f);
+      });
+      caben = caben.slice(0, 3).sort(function (a, b) { return Math.abs(a.total - ideal) - Math.abs(b.total - ideal); });
+      if (!caben.length) {
+        lista.innerHTML = '<li class="m-sin"><p>Ninguna de las medidas que ya he pintado cae en ese ancho. Se hace a medida.</p><p><a class="boton" rel="noopener" data-wa="medidas-a-medida" href="' +
+          enlace('Hola Carmen, busco un cuadro para encima de un mueble de ' + W + ' cm de ancho. ¿Qué medida me propones?') + '">Preguntar por una medida</a></p></li>';
+        return;
+      }
+      var anchoLienzo = Math.max(W, Math.max.apply(null, caben.map(function (f) { return f.total; }))) + 30;
+      var techo = Math.max.apply(null, caben.map(function (f) { return f.alto; })) + 34;
+      lista.innerHTML = caben.map(function (f) {
+        var mensaje = 'Hola Carmen, busco un cuadro para encima de un mueble de ' + W + ' cm de ancho. Me encaja ' + conArticulo(f) + (f.paneles > 1 ? ', ' + f.total + ' cm en total' : '') + '.';
+        return '<li>' + dibujo(W, f, anchoLienzo, techo) + '<p class="m-nombre">' + esc(nombre(f)) + '</p><p class="nota">' + (f.paneles > 1 ? f.total + ' cm en total. ' : '') +
+          'Como <a href="/obra/' + esc(f.slug) + '/">«' + esc(f.titulo) + '»</a>.</p><p><a class="boton linea" rel="noopener" data-wa="medidas-pedir" href="' + enlace(mensaje) + '">Pedir esta medida</a></p></li>';
+      }).join('');
+    }
+    function mueve(n) { var W = ancho(); campo.value = Math.min(400, Math.max(60, (W >= 60 && W <= 400 ? W : 200) + n)); pinta(); }
+    raiz.querySelector('[data-mas]').addEventListener('click', function () { mueve(10); });
+    raiz.querySelector('[data-menos]').addEventListener('click', function () { mueve(-10); });
+    campo.addEventListener('input', pinta);
+    pinta();
+  })();
+</script>
+
+<style>
+  .entrada { padding-top: clamp(1.5rem, 1rem + 2vw, 2.5rem); padding-bottom: var(--aire-s); }
+  .mando { display: grid; gap: 1.25rem; max-width: 40rem; }
+  .importe { display: grid; grid-template-columns: 3rem minmax(0, 1fr) 3rem; max-width: 18rem; }
+  .importe input { text-align: center; font-family: var(--serif); font-variation-settings: 'opsz' 36; font-size: var(--t-24); font-variant-numeric: lining-nums tabular-nums; border-inline: 0; padding-block: 0.4rem; }
+  .importe button { font: inherit; font-size: var(--t-24); line-height: 1; min-height: 3rem; background: var(--papel); color: var(--noche); border: 1px solid var(--bruma); border-radius: 0; cursor: pointer; }
+  .importe button:hover { background: var(--noche); color: var(--niebla); border-color: var(--noche); }
+  .resumen { font-family: var(--serif); font-variation-settings: 'opsz' 36; font-size: var(--t-24); line-height: 1.3; min-height: 2.6em; }
+  .resultado { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2.5rem clamp(1.5rem, 1rem + 2vw, 3rem); margin-top: 2rem; align-items: start; }
+  .resultado :global(li) { display: grid; gap: 0.5rem; align-content: start; }
+  .resultado :global(svg) { width: 100%; height: auto; overflow: visible; margin-bottom: 0.4rem; }
+  .resultado :global(.m-suelo) { stroke: var(--bruma); stroke-width: 0.8; vector-effect: non-scaling-stroke; }
+  .resultado :global(.m-cuadro) { fill: var(--pizarra); }
+  .resultado :global(.m-sofa rect), .resultado :global(.m-sofa line) { fill: none; stroke: var(--noche); stroke-width: 1.1; vector-effect: non-scaling-stroke; }
+  .resultado :global(.m-sofa rect) { fill: var(--niebla-2); }
+  .resultado :global(.m-cota line) { stroke: var(--tenue); stroke-width: 0.6; vector-effect: non-scaling-stroke; }
+  .resultado :global(.m-cota text) { font-family: var(--sans); font-size: 9px; fill: var(--tenue); font-variant-numeric: tabular-nums; }
+  .resultado :global(.m-nombre) { font-family: var(--serif); font-variation-settings: 'opsz' 30; font-size: var(--t-20); }
+  .resultado :global(p + p) { margin-top: 0; }
+  .resultado :global(.nota a) { color: var(--tenue); }
+  .resultado :global(.boton) { margin-top: 0.4rem; }
+  .resultado :global(.m-sin) { max-width: 34rem; gap: 1rem; }
+  .pie-dibujo { margin-top: 2rem; }
+  :global(html:not(.js)) .herramienta { display: none; }
+  .intro { font-size: var(--t-20); margin-top: 1rem; max-width: 26rem; }
+  .reglas { display: grid; }
+  .reglas li { padding: 1.1rem 0; border-top: 1px solid var(--linea); max-width: 40rem; }
+  .reglas li:first-child { border-top-color: var(--noche); }
+  .reglas li:last-child { border-bottom: 1px solid var(--linea); }
+  .reglas strong { font-family: var(--serif); font-variation-settings: 'opsz' 30; font-size: var(--t-20); font-weight: 440; }
+  .dos :global(.pendiente) { margin-top: 1.5rem; }
+  .medidas { width: 100%; max-width: 54rem; border-collapse: collapse; }
+  .medidas th, .medidas td { text-align: left; padding: 0.7rem 1rem 0.7rem 0; border-bottom: 1px solid var(--linea); font-size: var(--t-17); font-weight: 400; vertical-align: baseline; }
+  .medidas thead th { font-size: var(--t-15); color: var(--tenue); }
+  .medidas tbody th { font-family: var(--serif); font-variation-settings: 'opsz' 30; font-size: var(--t-20); }
+  .medidas a { color: var(--noche); display: inline-block; padding-block: 0.3rem; }
+  .medidas a:hover { color: var(--poso); }
+  .vuelta { margin-top: 2rem; }
+  @media (max-width: 34rem) {
+    .medidas thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .medidas tr { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--linea); }
+    .medidas th, .medidas td { border: 0; padding: 0; }
+    .medidas td:last-child { grid-column: 1 / -1; }
+  }
+</style>

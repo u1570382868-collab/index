@@ -3,6 +3,24 @@
 Cada subasta es un archivo `.json` en esta carpeta. El nombre del archivo es su dirección:
 `horizonte-rojizo.json` se publica en `cdelri.art/subastas/horizonte-rojizo/`.
 
+## Lo rápido: con una orden
+
+Desde la carpeta del proyecto, sin abrir ningún archivo. Las fechas van en hora de Madrid.
+
+| Quiero… | Escribo… |
+| --- | --- |
+| Ver cómo van | `npm run subasta -- ver` |
+| Abrir una | `npm run subasta -- nueva horizonte-rojizo 150 10 "2026-12-01 10:00" "2026-12-08 21:00"` |
+| Apuntar una puja | `npm run subasta -- puja horizonte-rojizo 180 2` |
+| Publicarla | `npm run subasta -- publicar horizonte-rojizo` |
+| Cerrarla y adjudicar | `npm run subasta -- cerrar horizonte-rojizo` |
+
+En `nueva`, los números son el precio de salida y el incremento. En `puja`, el importe y la paleta; si el mensaje llegó antes,
+se añade su hora: `"2026-12-02 18:40"`. El guion avisa si la puja no llega al mínimo o cae fuera de plazo.
+Después de `nueva` hay que escribir en el archivo las frases de `entrega` y `pago`.
+
+Lo que sigue explica lo mismo a mano, campo a campo.
+
 ## Abrir una subasta
 
 1. Copia este bloque en un archivo nuevo, por ejemplo `horizonte-rojizo.json`.

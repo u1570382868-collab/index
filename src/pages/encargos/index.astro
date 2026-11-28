@@ -8,7 +8,7 @@ import Compositor, { type Campo } from '../../components/Compositor.astro';
 import Pendiente from '../../components/Pendiente.astro';
 import Cierre from '../../components/Cierre.astro';
 import { existe, fotoDe, obras } from '../../lib/obras';
-import { MENSAJES, wa } from '../../lib/site';
+import { MENSAJES, faq, wa } from '../../lib/site';
 
 const migas = [{ nombre: 'Encargos', href: '/encargos/' }];
 const pintando = fotoDe('playa-os-castelos', 3);
@@ -94,7 +94,7 @@ const jsonld = [{
   imagen="/compartir-encargos.jpg"
   imagenAlt="Carmen del Río pintando un tríptico de mar. Un cuadro de tu lugar."
   migas={migas}
-  jsonld={jsonld}
+  jsonld={[...jsonld, faq(url, dudas)]}
 >
   <div class="contenedor titulo-pagina">
     <Migas migas={migas} />
@@ -165,6 +165,7 @@ const jsonld = [{
           </li>
         ))}
       </ul>
+      <p class="prueba"><a class="enlace-fuerte" href="/encargos/que-medida-elegir/">Prueba con el ancho de tu sofá</a></p>
       <Pendiente titulo="Faltan los precios «desde»">
         <p>Un precio de partida por formato ayuda a que escriba quien no sabe si puede permitírselo. Cuando los tengas, los pongo bajo cada medida.</p>
       </Pendiente>
@@ -214,6 +215,7 @@ const jsonld = [{
   .medidas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1.5rem; align-items: start; }
   @media (min-width: 56rem) { .medidas { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3rem 2.5rem; } }
   .medida-nombre { font-family: var(--serif); font-variation-settings: 'opsz' 30; font-size: var(--t-20); margin-top: 0.9rem; }
+  .prueba { margin-top: 2.5rem; }
   .banda :global(.pendiente) { margin-top: 3rem; max-width: 40rem; }
   .dudas { display: grid; max-width: 46rem; }
   .dudas dt { font-family: var(--serif); font-variation-settings: 'opsz' 30; font-size: var(--t-24); line-height: 1.25; padding-top: 1.25rem; border-top: 1px solid var(--linea); }

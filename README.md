@@ -14,7 +14,7 @@ Es un sitio estático hecho con [Astro](https://astro.build). Cada obra es un ar
 | Cambiar un título, una medida o la historia | Editar su archivo en `src/content/obras/` |
 | Ver qué falta por confirmar | Abrir `PENDIENTE.md` (se regenera con `npm run pendientes`) |
 | Añadir una obra | Copiar un archivo de `src/content/obras/`, cambiar los datos y poner las fotos en `src/assets/obras/` |
-| Abrir una subasta, apuntar una puja o cerrarla | Seguir `src/content/subastas/LEEME.md` |
+| Abrir una subasta, apuntar una puja o cerrarla | `npm run subasta -- ver` enseña las órdenes. Detalle en `src/content/subastas/LEEME.md` |
 
 ## Vista previa y web publicada
 

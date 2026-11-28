@@ -20,6 +20,7 @@ export const GET: APIRoute = ({ site }) => {
     '## Qué ofrece',
     '',
     `- [Cuadros por encargo](${u('/encargos/')}): cómo se encarga un cuadro de un lugar, qué medidas pinta y qué conviene contarle.`,
+    `- [Qué medida de cuadro elegir](${u('/encargos/que-medida-elegir/')}): herramienta que dibuja a escala, sobre el ancho de un sofá, las medidas de cuadro que le van.`,
     `- [Cuadro como regalo de boda](${u('/encargos/regalo-de-boda/')}): un cuadro del lugar de los novios para regalar.`,
     `- [Bodas en acuarela](${u('/bodas/')}): invitaciones, meseros y recordatorios pintados a mano.`,
     `- [Talleres de pintura a domicilio en Madrid](${u('/talleres/')}): talleres para grupos en casa del cliente, para cumpleaños, celebraciones y planes con amigos.`,

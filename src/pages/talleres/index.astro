@@ -7,7 +7,7 @@ import Compositor, { type Campo } from '../../components/Compositor.astro';
 import Pendiente from '../../components/Pendiente.astro';
 import Cierre from '../../components/Cierre.astro';
 import { fotoDe } from '../../lib/obras';
-import { MENSAJES, wa } from '../../lib/site';
+import { MENSAJES, faq, wa } from '../../lib/site';
 import retrato from '../../assets/carmen/carmen-paleta-selfi.jpg';
 import paleta from '../../assets/carmen/paleta.jpg';
 import pinceles from '../../assets/carmen/pinceles-al-sol.jpg';
@@ -61,7 +61,7 @@ const jsonld = [{
   imagen="/compartir-talleres.jpg"
   imagenAlt="Carmen del Río en su estudio, con la paleta llena de pintura. Talleres de pintura en casa."
   migas={migas}
-  jsonld={jsonld}
+  jsonld={[...jsonld, faq(url, dudas)]}
 >
   <div class="contenedor titulo-pagina">
     <Migas migas={migas} />
