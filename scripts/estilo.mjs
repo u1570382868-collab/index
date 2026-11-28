@@ -9,7 +9,8 @@ const paginas = [];
 const anda = (dir) => readdirSync(dir).forEach((n) => {
   const ruta = join(dir, n);
   if (statSync(ruta).isDirectory()) anda(ruta);
-  else if (n.endsWith('.html')) paginas.push(ruta);
+  // El archivo google….html es el que usa Google para comprobar que la web es nuestra, no es una página.
+  else if (n.endsWith('.html') && !/^google[0-9a-f]+\.html$/.test(n)) paginas.push(ruta);
 });
 try { anda(DIST); } catch { console.error('No hay web construida. Primero: npm run build'); process.exit(1); }
 

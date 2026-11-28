@@ -35,6 +35,9 @@ En local, `npm run dev` enseña la vista previa. Para ver la versión publicada:
 - `llms.txt` es la guía corta para asistentes con IA y `llms-full.txt` reúne todo el texto de la web en un documento. Los dos salen de las fichas, las preguntas, el diario y `src/content/guia.ts`: no se editan a mano.
 - Los datos de Carmen que leen los buscadores (nombre, firma, oficio, ciudad, contacto y servicios) están en `src/layouts/Base.astro` y se repiten, visibles, en «En pocas palabras» de `/sobre-carmen/`. Si cambia uno, se cambia en los dos sitios.
 - La colección «Cuadros grandes» no se apunta en las fichas: entran solos los lienzos que ocupan 120 cm de pared o más (`ANCHO_GRANDE` en `src/lib/obras.ts`).
+- La web está dada de alta en Google Search Console con la cuenta de Pelayo. Google comprueba que es nuestra con el código `BUSCADORES.google` de `src/lib/site.ts` y con el archivo `public/google….html`. Si se borra cualquiera de los dos, hay que volver a verificarla.
+- Bing y los buscadores que usan IndexNow se avisan con `npm run indexnow`, que les manda las páginas del sitemap ya publicado. La clave es el archivo de texto de `public/` que se llama igual que su contenido y tampoco se borra. Con `npm run indexnow -- /ruta/` se avisa solo de una página nueva o cambiada.
+- `www.cdelri.art` redirige a `cdelri.art`. Está configurado en los dominios del proyecto de Vercel, no en el código.
 
 ## Dónde está cada cosa
 
@@ -54,7 +57,7 @@ src/lib/site.ts           Teléfono, enlaces y mensajes de WhatsApp
 src/lib/obras.ts          Cómo se leen y ordenan las fichas
 src/lib/subastas.ts       Cómo se leen las subastas, sus fases y sus fechas
 src/styles/base.css       Colores, tipografías y espacios
-public/                   Icono, imagen para compartir y vídeo
+public/                   Icono, imagen para compartir, vídeo y los dos archivos de verificación de buscadores
 ```
 
 ## Una ficha, campo a campo

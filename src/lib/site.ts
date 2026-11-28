@@ -11,6 +11,13 @@ export const SITE = {
   quien: 'Pintora de Madrid que firma como C.delri. Desde 2022 pinta por encargo cuadros en acrílico con textura y acuarelas.',
 };
 
+// Códigos con los que los buscadores comprueban que la web es nuestra. No son secretos, van a la vista en cada página.
+// El de Google sale de Search Console y el de Bing, de Bing Webmaster Tools. Si se quitan, la web deja de estar verificada.
+export const BUSCADORES = {
+  google: '4au1MXi4zbTJK0p-AXVgIpuTk3gcFS_NX9LfQAauBXs',
+  bing: '',
+};
+
 // En Vercel, todo lo que no es producción es vista previa. En local se puede forzar con VISTA_PREVIA=0.
 const entorno = process.env.VERCEL_ENV;
 export const VISTA_PREVIA = entorno ? entorno !== 'production' : process.env.VISTA_PREVIA !== '0';
