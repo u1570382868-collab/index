@@ -13,7 +13,8 @@
     "pendientes": "node scripts/pendientes.mjs",
     "rapido": "RAPIDO=1 astro build",
     "subasta": "node scripts/subasta.mjs",
-    "estilo": "node scripts/estilo.mjs"
+    "estilo": "node scripts/estilo.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",

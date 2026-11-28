@@ -12,7 +12,7 @@ import { getImage } from 'astro:assets';
 import retratoOriginal from '../assets/carmen/carmen-paleta-estudio.jpg';
 import { subastas, vivas } from '../lib/subastas';
 import { SERVICIOS, SUBASTAS } from '../content/guia';
-import { SITE, VISTA_PREVIA } from '../lib/site';
+import { BUSCADORES, SITE, VISTA_PREVIA } from '../lib/site';
 
 interface Miga { nombre: string; href: string }
 interface Props {
@@ -71,6 +71,8 @@ const datos = JSON.stringify({ '@context': 'https://schema.org', '@graph': grafo
     <meta name="description" content={descripcion} />
     <link rel="canonical" href={canonica} />
     {(VISTA_PREVIA || noindex) && <meta name="robots" content="noindex, nofollow" />}
+    {BUSCADORES.google && <meta name="google-site-verification" content={BUSCADORES.google} />}
+    {BUSCADORES.bing && <meta name="msvalidate.01" content={BUSCADORES.bing} />}
     <meta name="theme-color" content="#ECEDED" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_ES" />
