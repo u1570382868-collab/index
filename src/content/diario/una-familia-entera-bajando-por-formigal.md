@@ -17,7 +17,7 @@ El encargo era este: una familia de esquiadores en Formigal, descendiendo la Vue
 
 ## Diez figuras y una montaña
 
-En un lienzo de 100 × 60 cm, diez figuras no pueden ser grandes. Tampoco hacía falta. La montaña ocupa casi todo el cuadro y la familia es una fila pequeña que baja por la pista.
+En un lienzo de 100 × 60 cm, diez figuras no pueden ser grandes. Tampoco hacía falta. La montaña ocupa casi todo el cuadro y la familia es una fila pequeña que baja por la pista.
 
 De cerca se cuentan uno a uno. Cada esquiador lleva su color: rojo, verde, amarillo, azul. A la derecha hay dos figuras paradas, con los esquís clavados en la nieve. El perro, oscuro, va entre unos y otros.
 

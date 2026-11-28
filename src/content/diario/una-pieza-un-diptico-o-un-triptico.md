@@ -19,13 +19,13 @@ En un encargo, después del lugar, lo siguiente que decidimos es la medida y el 
 
 Un solo lienzo. Es lo más sencillo de colgar.
 
-[Orilla viva](/obra/orilla-viva/) mide 150 × 50 cm: una pieza muy apaisada. [Navegar es necesario, vivir no](/obra/navegar-es-necesario-vivir-no/) mide 130 × 75 cm y está colgado sobre un sofá.
+[Orilla viva](/obra/orilla-viva/) mide 150 × 50 cm: una pieza muy apaisada. [Navegar es necesario, vivir no](/obra/navegar-es-necesario-vivir-no/) mide 130 × 75 cm y está colgado sobre un sofá.
 
 ## Un díptico
 
 Dos lienzos, uno al lado del otro, con un hueco en medio.
 
-[Que grande Tu mar, que pequeña mi barca](/obra/que-grande-tu-mar-que-pequena-mi-barca/) son dos lienzos de 60 × 80 cm. Con 5 cm entre ellos ocupan 125 cm de pared. [Covadonga](/obra/covadonga/) son dos de 70 × 70 cm: 145 cm en total.
+[Que grande Tu mar, que pequeña mi barca](/obra/que-grande-tu-mar-que-pequena-mi-barca/) son dos lienzos de 60 × 80 cm. Con 5 cm entre ellos ocupan 125 cm de pared. [Covadonga](/obra/covadonga/) son dos de 70 × 70 cm: 145 cm en total.
 
 El hueco también cuenta. Un díptico ocupa más pared que la suma de sus lienzos.
 
@@ -33,11 +33,11 @@ El hueco también cuenta. Un díptico ocupa más pared que la suma de sus lienzo
 
 Tres lienzos en fila. Pide una pared larga.
 
-[Playa Os Castelos, Galicia](/obra/playa-os-castelos/) son tres lienzos de 60 × 60 cm: 190 cm con los huecos. En 2022 pinté dos trípticos más grandes, de 60 × 90 cm cada lienzo, como [Inspirado en los paisajes del desierto](/obra/inspirado-en-los-paisajes-del-desierto/).
+[Playa Os Castelos, Galicia](/obra/playa-os-castelos/) son tres lienzos de 60 × 60 cm: 190 cm con los huecos. En 2022 pinté dos trípticos más grandes, de 60 × 90 cm cada lienzo, como [Inspirado en los paisajes del desierto](/obra/inspirado-en-los-paisajes-del-desierto/).
 
 ## Y seis
 
-También se puede ir más lejos. [Cocktail pack](/obra/cocktail-pack/) son seis lienzos de 20 × 20 cm, con un cóctel en cada uno.
+También se puede ir más lejos. [Cocktail pack](/obra/cocktail-pack/) son seis lienzos de 20 × 20 cm, con un cóctel en cada uno.
 
 ## Cómo decidir
 
