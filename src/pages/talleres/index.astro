@@ -43,7 +43,7 @@ const dudas = [
   { p: '¿Dónde se hace?', r: 'En tu casa, en Madrid. Si tienes otro sitio en mente, cuéntamelo.' },
   { p: '¿Cuánto cuesta?', r: 'Depende de cuántos seáis y de lo que pintemos. Te lo digo por mensaje, antes de cerrar la fecha.' },
   { p: '¿Qué hay que tener en casa?', r: 'Sitio para sentar al grupo. Lo demás te lo cuento al concretar.' },
-  { p: '¿Es también una clase de pintura?', r: 'Sí: es una clase de una tarde, en grupo. Si queréis repetir o ir más despacio, lo hablamos.' },
+  { p: '¿Buscabas clases de pintura en Madrid?', r: 'Esto es una clase de una tarde, en grupo y en casa. Si lo que quieres es aprender poco a poco, escríbeme y vemos si encaja.' },
   { p: '¿Se puede regalar?', r: 'Sí. Dime para quién es y qué celebra, y lo organizamos.' },
 ];
 
@@ -90,7 +90,7 @@ const jsonld = [{
   </section>
 
   <section class="contenedor seccion-s" aria-labelledby="t-planes">
-    <h2 id="t-planes" class="titulo-seccion">Para qué plan</h2>
+    <h2 id="t-planes" class="titulo-seccion">Un plan en Madrid para cada excusa</h2>
     <ul class="planes" role="list">
       {planes.map((p) => (
         <li>
@@ -99,6 +99,21 @@ const jsonld = [{
         </li>
       ))}
     </ul>
+  </section>
+
+  <section class="contenedor seccion-s" aria-labelledby="t-ventajas">
+    <div class="dos">
+      <div>
+        <h2 id="t-ventajas">Lo que lo hace plan</h2>
+        <p class="intro">Hay muchos planes en Madrid para un grupo. Casi todos empiezan igual: buscar sitio, reservar y llegar a la hora.</p>
+      </div>
+      <ul class="ventajas" role="list">
+        <li><strong>Sin reservar.</strong> El sitio es tu salón.</li>
+        <li><strong>Sin desplazarse.</strong> La que cruza Madrid soy yo.</li>
+        <li><strong>Sin desconocidos.</strong> Pintáis solo vosotros.</li>
+        <li><strong>Con algo que llevarse.</strong> Cada uno, su cuadro.</li>
+      </ul>
+    </div>
   </section>
 
   <section class="banda seccion" aria-labelledby="t-casa">
@@ -171,6 +186,11 @@ const jsonld = [{
   .tira figure { aspect-ratio: 4 / 5; overflow: hidden; background: var(--niebla); }
   .tira :global(picture), .tira :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .intro { font-size: var(--t-20); margin-top: 1rem; max-width: 26rem; }
+  .ventajas { display: grid; }
+  .ventajas li { padding: 1.1rem 0; border-top: 1px solid var(--linea); font-size: var(--t-20); line-height: 1.4; }
+  .ventajas li:first-child { border-top-color: var(--noche); }
+  .ventajas li:last-child { border-bottom: 1px solid var(--linea); }
+  .ventajas strong { font-family: var(--serif); font-variation-settings: 'opsz' 30; font-weight: 440; }
   .mesa { margin-top: 2.5rem; max-width: 22rem; }
   .dos :global(.pendiente) { margin-top: 1.5rem; }
   .dudas { display: grid; max-width: 46rem; }

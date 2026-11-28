@@ -75,7 +75,7 @@ const formatos = [
     <ul class="puertas" role="list">
       {puertas.map((p) => (
         <li class="puerta">
-          <div class="puerta-foto"><Imagen src={p.foto.src} alt="" sizes="(min-width: 68rem) 22vw, (min-width: 40rem) 46vw, 66vw" maximo={960} /></div>
+          <div class="puerta-foto"><Imagen src={p.foto.src} alt="" sizes="(min-width: 68rem) 22vw, (min-width: 40rem) 46vw, 7rem" maximo={960} /></div>
           <h3><a href={p.href}>{p.titulo}</a></h3>
           <p>{p.texto}</p>
           <p class="puerta-enlace" aria-hidden="true">{p.enlace}</p>
