@@ -1,8 +1,9 @@
 import type { APIRoute } from 'astro';
 import { SERVICIOS, SUBASTAS } from '../content/guia';
-import { COLECCIONES, medidasCortas, obras, obrasDe, textoTecnica } from '../lib/obras';
+import { LUGARES, ZONAS } from '../content/lugares';
+import { COLECCIONES, obras, obrasDe, tecnicaYMedidas } from '../lib/obras';
 import { dia, vivas } from '../lib/subastas';
-import { SITE } from '../lib/site';
+import { SITE, enumera } from '../lib/site';
 import { notas } from '../lib/diario';
 
 // Guía en texto para asistentes y buscadores con IA: qué hace Carmen, dónde está cada cosa y cómo se contacta.
@@ -10,6 +11,7 @@ import { notas } from '../lib/diario';
 export const GET: APIRoute = ({ site }) => {
   const u = (ruta: string) => new URL(ruta, site).href;
   const reales = vivas.filter((s) => !s.ejemplo);
+  const zonasPintadas = ZONAS.filter((z) => z !== 'Fuera de España' && obras.some((o) => o.lugar && LUGARES[o.lugar]?.zona === z));
   const lineas = [
     `# ${SITE.nombre}`,
     '',
@@ -29,6 +31,7 @@ export const GET: APIRoute = ({ site }) => {
     '',
     `- [Toda la obra](${u('/obra/')}): ${obras.length} fichas con medidas, técnica, año y ocasión.`,
     ...COLECCIONES.filter((c) => obrasDe(c.slug).length > 0).map((c) => `- [${c.h1}](${u(`/${c.slug}/`)}): ${c.descripcion}`),
+    `- [Lugares que he pintado](${u('/lugares/')}): los sitios con nombre que ha pintado Carmen, ordenados por zona y en un mapa. Hay lugares de ${enumera(zonasPintadas)}.`,
     '',
     '## Sobre la artista',
     '',
@@ -44,7 +47,7 @@ export const GET: APIRoute = ({ site }) => {
     '',
     '## Fichas de obra',
     '',
-    ...obras.map((o) => `- [${o.titulo}](${u(`/obra/${o.slug}/`)}): ${[textoTecnica(o), medidasCortas(o), o.anio].filter(Boolean).join(', ')}`),
+    ...obras.map((o) => `- [${o.titulo}](${u(`/obra/${o.slug}/`)}): ${[tecnicaYMedidas(o), o.anio].filter(Boolean).join(', ')}`),
     '',
   ];
   // En texto plano los espacios duros no hacen falta y a una máquina le estorban, así que salen como espacios normales.

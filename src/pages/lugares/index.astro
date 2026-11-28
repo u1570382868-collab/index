@@ -1,0 +1,131 @@
+---
+import Base from '../../layouts/Base.astro';
+import Migas from '../../components/Migas.astro';
+import MapaLugares from '../../components/MapaLugares.astro';
+import ObraTarjeta from '../../components/ObraTarjeta.astro';
+import Compositor from '../../components/Compositor.astro';
+import Cierre from '../../components/Cierre.astro';
+import Pendiente from '../../components/Pendiente.astro';
+import { obras, type Obra } from '../../lib/obras';
+import { MENSAJES, enLetras, enumera, wa } from '../../lib/site';
+import { CAMPOS_ENCARGO } from '../../content/campos';
+import { ETIQUETAS, LUGARES, NORTE, OTROS, ZONAS, type Lugar } from '../../content/lugares';
+
+const migas = [{ nombre: 'Obra', href: '/obra/' }, { nombre: 'Lugares', href: '/lugares/' }];
+
+// Cada ficha con lugar entra sola. Si su lugar no está en la lista de zonas, va a «Otros lugares».
+const conLugar = obras.filter((o) => o.lugar);
+const datoDe = (o: Obra): Lugar => LUGARES[o.lugar!] ?? { nombre: o.lugar!, zona: OTROS };
+const orden = Object.keys(LUGARES);
+const zonas = [...ZONAS, OTROS]
+  .map((zona) => {
+    const suyas = conLugar
+      .filter((o) => datoDe(o).zona === zona)
+      // Dentro de un mismo lugar va primero la obra que lleva el nombre del sitio tal cual.
+      .sort((a, b) => orden.indexOf(a.lugar!) - orden.indexOf(b.lugar!) || Number(a.slug in ETIQUETAS) - Number(b.slug in ETIQUETAS) || b.fecha.localeCompare(a.fecha));
+    return { zona, obras: suyas, lugares: [...new Set(suyas.map((o) => datoDe(o).nombre))] };
+  })
+  .filter((z) => z.obras.length > 0);
+
+const cuenta = (lista: typeof zonas) => lista.reduce((s, z) => s + z.lugares.length, 0);
+const total = cuenta(zonas);
+const delNorte = cuenta(zonas.filter((z) => NORTE.includes(z.zona)));
+const conArticulo = (zona: string) => (zona === 'País Vasco' ? 'el País Vasco' : zona);
+const enZona = (zona: string) => (zona === 'Fuera de España' ? 'fuera de España' : zona === OTROS ? 'en otros sitios' : `en ${conArticulo(zona)}`);
+const losDemas = zonas.filter((z) => !NORTE.includes(z.zona)).map((z) => enZona(z.zona));
+const mayuscula = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+const recuento = `Aquí están los ${enLetras(total)} que he pintado hasta ahora, ordenados por zona.`;
+// La frase del norte solo sale mientras sea verdad que la mayoría están allí.
+const reparto = delNorte > total / 2
+  ? ` ${mayuscula(enLetras(delNorte))} están en el norte, entre Galicia y el País Vasco${losDemas.length ? `, y los demás ${enumera(losDemas)}` : ''}.`
+  : '';
+
+// Un punto por lugar, no por obra, y solo los que tienen coordenadas.
+const puntos = [...new Map(conLugar.map((o) => [datoDe(o).nombre, datoDe(o)])).values()]
+  .filter((l): l is Lugar & { lon: number; lat: number } => l.lon !== undefined && l.lat !== undefined);
+const enElMapa = zonas
+  .map((z) => ({ zona: z.zona, n: puntos.filter((p) => p.zona === z.zona).length }))
+  .filter((z) => z.n > 0);
+const descripcionMapa = `Mapa de la España peninsular con un punto en cada lugar pintado. Hay ${enumera(enElMapa.map((z) => `${enLetras(z.n)} en ${conArticulo(z.zona)}`))}.`;
+
+const todas = zonas.flatMap((z) => z.obras);
+const url = new URL('/lugares/', Astro.site).href;
+const jsonld = [{
+  '@type': 'CollectionPage', '@id': `${url}#lugares`, url, name: 'Lugares que he pintado', inLanguage: 'es',
+  about: { '@id': `${Astro.site!.href}#carmen` },
+  mainEntity: {
+    '@type': 'ItemList', numberOfItems: todas.length,
+    itemListElement: todas.map((o, i) => ({ '@type': 'ListItem', position: i + 1, name: o.titulo, url: new URL(`/obra/${o.slug}/`, Astro.site).href })),
+  },
+}];
+---
+<Base
+  titulo="Cuadros de Galicia, Asturias, Cantabria y más lugares | Carmen del Río"
+  descripcion="Playas de Galicia, Asturias y Cantabria, Covadonga, Zarautz, Formigal, Madrid o El Puerto de Santa María. Mira qué lugares he pintado y pídeme el tuyo."
+  imagen="/compartir-encargos.jpg"
+  imagenAlt="Carmen del Río pintando un tríptico de mar. Un cuadro de tu lugar."
+  migas={migas}
+  jsonld={jsonld}
+>
+  <div class="contenedor titulo-pagina">
+    <Migas migas={migas} />
+    <h1>Lugares que he pintado</h1>
+  </div>
+
+  <section class="contenedor dos entrada">
+    <figure class="mapa-caja">
+      <MapaLugares puntos={puntos} descripcion={descripcionMapa} />
+      <figcaption class="nota">Cada punto es un lugar que he pintado en España.</figcaption>
+    </figure>
+    <div class="prosa">
+      <p class="entradilla">Muchos de mis encargos empiezan con un sitio concreto, como una playa, un santuario o una estación de esquí.</p>
+      <p>{recuento}{reparto}</p>
+      <p>Si el tuyo no está, es que todavía no me lo han pedido, así que <a href="#cuentame">cuéntame cuál es</a>.</p>
+      <Pendiente titulo="Por confirmar">
+        <p>Dónde está la playa Os Castelos. He puesto el punto en O Vicedo, en Lugo, que tiene una playa con ese nombre. Y si falta algún lugar que hayas pintado y no esté en una ficha.</p>
+      </Pendiente>
+
+      <div class="zonas">
+        {zonas.map((z) => (
+          <div class="zona">
+            <h2>{z.zona}</h2>
+            <ul role="list">
+              {z.obras.map((o) => <li><a href={`/obra/${o.slug}/`}>{ETIQUETAS[o.slug] ?? datoDe(o).nombre}</a></li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="contenedor seccion-s" aria-labelledby="t-obras">
+    <h2 id="t-obras" class="titulo-seccion">Los cuadros y las acuarelas de estos lugares</h2>
+    <div class="rejilla">
+      {todas.map((o) => <ObraTarjeta obra={o} />)}
+    </div>
+  </section>
+
+  <section class="contenedor seccion" id="cuentame" aria-labelledby="t-cuentame">
+    <div class="dos">
+      <div>
+        <h2 id="t-cuentame">Cuéntame tu lugar</h2>
+        <p class="intro">Contesta lo que sepas. El mensaje se escribe solo y lo mandas tú por WhatsApp.</p>
+      </div>
+      <Compositor saludo="Hola Carmen, quiero encargarte un cuadro de un lugar." campos={CAMPOS_ENCARGO} origen="lugares-compositor" respaldo={MENSAJES.lugar} />
+    </div>
+  </section>
+
+  <Cierre titulo="¿Qué lugar te pinto?" texto="Dime qué sitio es y dónde lo vas a colgar." boton="Cuéntame tu lugar" href={wa(MENSAJES.lugar)} origen="lugares-cierre" segundo={{ texto: 'Cómo funciona un encargo', href: '/encargos/' }} />
+</Base>
+
+<style>
+  .entrada { padding-top: clamp(2rem, 1rem + 3vw, 3.5rem); padding-bottom: var(--aire-s); }
+  .mapa-caja { display: grid; gap: 0.9rem; position: sticky; top: 2rem; }
+  @media (max-width: 59.99rem) { .mapa-caja { position: static; max-width: 34rem; } }
+  .zonas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 1.75rem 2.5rem; margin-top: 1.25rem; padding-top: 1.75rem; border-top: 1px solid var(--noche); }
+  .zona { display: grid; gap: 0.5rem; align-content: start; }
+  .zona h2 { font-size: var(--t-24); margin-top: 0; }
+  .zona ul { padding-left: 0; gap: 0; }
+  .zona a { display: inline-block; padding-block: 0.3rem; }
+  .intro { font-size: var(--t-20); margin-top: 1rem; max-width: 26rem; }
+</style>

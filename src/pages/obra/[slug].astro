@@ -7,7 +7,7 @@ import Escala from '../../components/Escala.astro';
 import Pendiente from '../../components/Pendiente.astro';
 import ObraTarjeta from '../../components/ObraTarjeta.astro';
 import {
-  COLECCIONES, HUECO, anchoTotal, botonDe, esGrande, imagenTarjeta, medidasCortas, obras, textoEstado, textoFormato, textoMedidas, textoTecnica, type Obra,
+  COLECCIONES, HUECO, anchoTotal, botonDe, esGrande, imagenTarjeta, obras, paraMenores, tecnicaYMedidas, textoEstado, textoFormato, textoMedidas, textoTecnica, type Obra,
 } from '../../lib/obras';
 import { MENSAJES, enviar, fechaLarga, wa } from '../../lib/site';
 import { notasDe } from '../../lib/diario';
@@ -36,8 +36,16 @@ const relacionadas = obras
 // Cada foto enlaza al archivo original, sin recomprimir, para ver la textura de cerca.
 const [principal, ...resto] = obra.imagenes;
 
-const hechos = [textoTecnica(obra), medidasCortas(obra), obra.anio].filter(Boolean).join(', ');
-const titulo = `${obra.titulo} | Carmen del Río`;
+const hechos = [tecnicaYMedidas(obra), obra.anio].filter(Boolean).join(', ');
+// Título de la página: el de la obra y, si cabe en 70 caracteres, qué es, para que en un buscador se entienda sin abrirla.
+const yaLoDice = /díptico|tríptico|acuarela|cuadro|invitaci|meseros|recordatorios|láminas|cuaderno|letras|piezas|pinturas|pack/i.test(obra.titulo);
+const palabra = esLienzo
+  ? ({ unica: 'cuadro', diptico: 'díptico', triptico: 'tríptico' } as Record<string, string>)[obra.formato]
+  : /acuarela/i.test(obra.tecnica ?? '') || obra.colecciones.includes('acuarelas') ? 'acuarela' : undefined;
+const apellido = !esLienzo ? '' : obra.colecciones.includes('cuadros-con-textura') ? ' con textura' : /^acrílico/i.test(obra.tecnica ?? '') ? ' en acrílico' : ' sobre lienzo';
+const titulo = (yaLoDice || !palabra ? [] : [`${palabra}${apellido}`, palabra])
+  .map((que) => `${obra.titulo}, ${que} | Carmen del Río`)
+  .find((t) => t.length <= 70) ?? `${obra.titulo} | Carmen del Río`;
 // Descripción para buscadores: hechos primero, sin repetir el lugar si ya va en el título, y por debajo de 160 caracteres.
 const min = (t: string) => t.toLowerCase();
 const lugarNuevo = obra.lugar && !min(obra.titulo).includes(min(obra.lugar.split(',')[0])) && !min(obra.lugar).includes(min(obra.titulo));
@@ -65,12 +73,22 @@ const artwork: Record<string, unknown> = {
   name: obra.titulo,
   identifier: obra.referencia,
   url,
-  image: new URL(compartir.src, Astro.site).href,
+  image: paraMenores(obra) ? new URL(compartir.src, Astro.site).href : obra.imagenes.map((i) => ({
+    '@type': 'ImageObject',
+    contentUrl: new URL(i.src.src, Astro.site).href,
+    caption: i.alt,
+    creator: { '@id': `${Astro.site!.href}#carmen` },
+    creditText: 'Carmen del Río',
+    copyrightNotice: 'Carmen del Río',
+    license: new URL('/preguntas-frecuentes/#obra', Astro.site).href,
+    acquireLicensePage: new URL('/contacto/', Astro.site).href,
+  })),
   creator: { '@id': `${Astro.site!.href}#carmen` },
   artform: esLienzo ? 'Pintura' : 'Obra sobre papel',
   dateCreated: obra.anio,
   ...(obra.tecnica ? { artMedium: obra.tecnica.replace(/ sobre lienzo| sobre papel| en cuaderno/, '') } : {}),
   artworkSurface: esLienzo ? 'Lienzo' : 'Papel',
+  ...(obra.lugar ? { contentLocation: { '@type': 'Place', name: obra.lugar } } : {}),
   ...(obra.medidas ? {
     width: { '@type': 'QuantitativeValue', value: obra.medidas.ancho, unitCode: 'CMT' },
     height: { '@type': 'QuantitativeValue', value: obra.medidas.alto, unitCode: 'CMT' },
@@ -191,6 +209,7 @@ const pendientes = [...obra.pendiente, ...(obra.aprobada ? [] : ['Cuando la des 
         {coleccion && <a class="enlace-fuerte" href={`/${coleccion.slug}/`}>Ver {coleccion.h1.toLowerCase()}</a>}
         {esGrande(obra) && <a class="enlace-fuerte" href="/cuadros-grandes/">Ver cuadros grandes para el salón</a>}
         {pieza && <a class="enlace-fuerte" href={`/bodas/${pieza.slug}/`}>{pieza.h1}</a>}
+        {obra.lugar && <a class="enlace-fuerte" href="/lugares/">Ver los lugares que he pintado</a>}
         {obra.ocasion === 'Regalo de boda' && <a class="enlace-fuerte" href="/encargos/regalo-de-boda/">Un cuadro como regalo de boda</a>}
         {obra.ocasion === 'Regalo de cumpleaños' && <a class="enlace-fuerte" href="/encargos/regalo-de-cumpleanos/">Un cuadro como regalo de cumpleaños</a>}
         {esBoda && <a class="enlace-fuerte" href="/bodas/">Ver la papelería de boda</a>}

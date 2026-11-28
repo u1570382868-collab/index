@@ -1,5 +1,5 @@
 import type { ImageMetadata } from 'astro';
-import { MENSAJES, VISTA_PREVIA, wa } from './site';
+import { MENSAJES, VISTA_PREVIA, enLetras, wa } from './site';
 
 export type Estado = 'disponible' | 'reservada' | 'vendida' | 'encargo-entregado' | 'obra-de-estudio' | 'por-confirmar';
 export type Formato = 'unica' | 'diptico' | 'triptico' | 'serie';
@@ -94,6 +94,10 @@ export function fotoDe(slug: string, n = 1): ImagenObra {
   if (!i) throw new Error(`No existe la imagen ${n} de la obra ${slug}`);
   return i;
 }
+/** Piezas hechas para un niño, como un recordatorio de comunión o un regalo de nacimiento. Se publican, pero sus fotos no se mandan
+ *  a los buscadores de imágenes, porque en alguna se lee el nombre que lleva la pieza. */
+export const paraMenores = (o: Obra) => o.ocasion === 'Primera Comunión' || o.ocasion === 'Regalo de nacimiento';
+
 /** Enlace a una ficha solo si esa ficha se publica. Evita enlaces rotos en la web publicada. */
 export const existe = (slug: string) => obras.some((o) => o.slug === slug);
 
@@ -115,6 +119,14 @@ export function textoTecnica(o: Obra): string {
   return o.tecnica ?? (o.soporte === 'lienzo' ? 'Pintura sobre lienzo' : 'Sobre papel');
 }
 
+/** Técnica y medidas en una línea, para tarjetas y descripciones: “Acrílico sobre lienzo, 60 × 40 cm” o “Acrílico, tres lienzos de 60 × 75 cm”.
+ *  Cuando la medida ya dice «lienzos», la técnica no repite «sobre lienzo». */
+export function tecnicaYMedidas(o: Obra): string {
+  const medidas = medidasCortas(o);
+  const tecnica = medidas && / lienzos de /.test(medidas) ? textoTecnica(o).replace(/ sobre lienzo$/, '') : textoTecnica(o);
+  return [tecnica, medidas].filter(Boolean).join(', ');
+}
+
 /** Une con espacios duros «60 × 40 cm» para que una medida no se parta entre dos líneas. */
 export const sinPartir = (t: string) => t.replace(/(\d) × (\d)/g, '$1\u00a0×\u00a0$2').replace(/(\d) cm\b/g, '$1\u00a0cm');
 
@@ -126,12 +138,14 @@ export function textoMedidas(o: Obra): string | null {
   return paneles > 1 ? `${base} cada ${o.soporte === 'lienzo' ? 'lienzo' : 'pieza'}` : base;
 }
 
-/** Medidas en corto, para las tarjetas: “3 de 60 × 60 cm”. */
+/** Medidas en corto, para las tarjetas, como se dirían de palabra: “tres lienzos de 60 × 60 cm”. */
 export function medidasCortas(o: Obra): string | null {
   if (o.medidasTexto) return sinPartir(o.medidasTexto.split(',')[0]);
   if (!o.medidas) return null;
   const { ancho, alto, paneles } = o.medidas;
-  return sinPartir(paneles > 1 ? `${paneles} de ${ancho} × ${alto} cm` : `${ancho} × ${alto} cm`);
+  const base = `${ancho} × ${alto} cm`;
+  if (paneles < 2) return sinPartir(base);
+  return sinPartir(`${enLetras(paneles)} ${o.soporte === 'lienzo' ? 'lienzos' : 'piezas'} de ${base}`);
 }
 
 export function textoFormato(o: Obra): string {

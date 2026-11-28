@@ -4,7 +4,8 @@ import Migas from '../../components/Migas.astro';
 import Imagen from '../../components/Imagen.astro';
 import Escala from '../../components/Escala.astro';
 import Pasos from '../../components/Pasos.astro';
-import Compositor, { type Campo } from '../../components/Compositor.astro';
+import Compositor from '../../components/Compositor.astro';
+import { CAMPOS_ENCARGO } from '../../content/campos';
 import Pendiente from '../../components/Pendiente.astro';
 import Cierre from '../../components/Cierre.astro';
 import { existe, fotoDe, obras } from '../../lib/obras';
@@ -70,12 +71,7 @@ const medidas = [
   { ancho: 60, alto: 60, paneles: 3, nombre: 'Tríptico de 60 × 60 cm', obra: 'Playa Os Castelos' },
 ];
 
-const campos: Campo[] = [
-  { id: 'lugar', etiqueta: 'Lugar o motivo', frase: 'El lugar o el motivo es ….', pregunta: '¿Qué lugar o motivo quieres?', ayuda: 'Puede ser una playa, una casa, una montaña o una frase.' },
-  { id: 'cuando', etiqueta: 'Para cuándo', frase: 'Lo querría para ….', pregunta: '¿Para cuándo lo necesitas?', ayuda: 'Por ejemplo, el 15 de marzo, o cuando puedas si no tienes prisa.' },
-  { id: 'donde', etiqueta: 'Dónde irá', frase: 'Irá colgado en ….', pregunta: '¿Dónde irá colgado?', ayuda: 'Por ejemplo, el salón, encima de un sofá de dos metros.' },
-  { id: 'presupuesto', etiqueta: 'Presupuesto aproximado', frase: 'Mi presupuesto es de unos ….', pregunta: '¿Qué presupuesto aproximado tienes?', ayuda: 'Me sirve para proponerte medida y formato.' },
-];
+const campos = CAMPOS_ENCARGO;
 
 
 const url = new URL('/encargos/', Astro.site).href;
@@ -103,7 +99,7 @@ const jsonld = [{
       <p class="entradilla">Cuéntame el lugar y te lo pinto.</p>
       <p>Casi todo lo que ves en esta web empezó con un mensaje. Alguien quería una playa, una montaña o un sitio que solo significa algo para él, y me lo contó.</p>
       <p>Pinto sobre lienzo, con acrílico y textura, en una sola pieza o en varias, y también en acuarela cuando lo que quieres es una ciudad o una fachada.</p>
-      {entregados > 0 && <p>En esta web hay {entregados} encargos entregados, cada uno con su medida, su técnica y su ocasión.</p>}
+      {entregados > 0 && <p>En esta web hay {entregados} encargos entregados, cada uno con su medida, su técnica y su ocasión, y los sitios que he pintado están reunidos <a href="/lugares/">en un mapa</a>.</p>}
       <div class="botones">
         <a class="boton" href="#cuentame">Cuéntame tu lugar</a>
         <a class="boton linea" href="/obra/">Ver la obra</a>

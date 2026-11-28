@@ -15,6 +15,7 @@ Es un sitio estático hecho con [Astro](https://astro.build). Cada obra es un ar
 | Ver qué falta por confirmar | Abrir `PENDIENTE.md` (se regenera con `npm run pendientes`) |
 | Añadir una obra | Copiar un archivo de `src/content/obras/`, cambiar los datos y poner las fotos en `src/assets/obras/` |
 | Escribir una nota del diario | Seguir `src/content/diario/_LEEME.md` |
+| Que un lugar nuevo salga en el mapa de `/lugares/` | Poner el campo `lugar` en la ficha y añadir ese mismo texto, con su zona y sus coordenadas, en `src/content/lugares.ts` |
 | Cambiar o añadir una pregunta frecuente | Editar `src/content/preguntas.ts`: sale sola en su apartado y en la página de preguntas |
 | Cambiar el texto de invitaciones, meseros o recordatorios | Editar `src/content/bodas.ts`: cada pieza tiene su página en `/bodas/…` |
 | Cambiar cómo se presenta un servicio a buscadores y asistentes | Editar `src/content/guia.ts` (ver «Buscadores y asistentes con IA») |
@@ -38,6 +39,8 @@ En local, `npm run dev` enseña la vista previa. Para ver la versión publicada:
 - La web está dada de alta en Google Search Console con la cuenta de Pelayo. Google comprueba que es nuestra con el código `BUSCADORES.google` de `src/lib/site.ts` y con el archivo `public/google….html`. Si se borra cualquiera de los dos, hay que volver a verificarla.
 - Bing y los buscadores que usan IndexNow se avisan con `npm run indexnow`, que les manda las páginas del sitemap ya publicado. La clave es el archivo de texto de `public/` que se llama igual que su contenido y tampoco se borra. Con `npm run indexnow -- /ruta/` se avisa solo de una página nueva o cambiada.
 - `www.cdelri.art` redirige a `cdelri.art`. Está configurado en los dominios del proyecto de Vercel, no en el código.
+- Cada ficha dice a los buscadores quién firma sus fotos y a quién pedir permiso para usarlas, y qué lugar representa el cuadro. Sale solo de la ficha.
+- Las piezas hechas para un niño, que son las de ocasión «Primera Comunión» o «Regalo de nacimiento», se publican pero sus fotos no van al mapa de imágenes, porque en alguna se lee el nombre que lleva la pieza (`paraMenores` en `src/lib/obras.ts`).
 
 ## Dónde está cada cosa
 
@@ -46,6 +49,8 @@ src/content/obras/        Una ficha por obra (datos)
 src/content/colecciones.ts  Textos de las seis colecciones
 src/content/bodas.ts      Invitaciones, meseros y recordatorios: el texto de cada página
 src/content/guia.ts       Los servicios en una línea, para llms.txt, llms-full.txt y los datos estructurados
+src/content/lugares.ts    Zonas, coordenadas y contorno del mapa de la página de lugares
+src/content/campos.ts     Las cuatro preguntas que componen el mensaje de un encargo
 src/content/subastas/     Una subasta por archivo, con sus pujas (ver LEEME.md)
 src/content/diario/       Una nota por archivo, en Markdown (ver _LEEME.md)
 src/content/preguntas.ts  Las preguntas frecuentes, por tema

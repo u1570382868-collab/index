@@ -37,6 +37,7 @@ const jsonld = obras.length ? [{
       <ul role="list">
         {filtros.map((c) => <li><a href={`/${c.slug}/`}>{c.nombre}</a></li>)}
         <li><a href="/bodas/">Bodas</a></li>
+        <li><a href="/lugares/">Por lugar</a></li>
       </ul>
     </nav>
     {sinAprobar > 0 && (

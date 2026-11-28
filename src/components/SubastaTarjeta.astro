@@ -2,7 +2,7 @@
 // Tarjeta de una subasta: foto, fase, puja más alta y cuándo cierra. Se usa en /subastas/ y en la portada.
 import Imagen from './Imagen.astro';
 import { cuandoPartes, cuantasPujas, euros, faseDe, masAlta, type Subasta } from '../lib/subastas';
-import { imagenTarjeta, medidasCortas, textoTecnica } from '../lib/obras';
+import { imagenTarjeta, tecnicaYMedidas } from '../lib/obras';
 
 interface Props { subasta: Subasta; nivel?: 'h2' | 'h3' }
 const { subasta: s, nivel = 'h3' } = Astro.props;
@@ -23,7 +23,7 @@ const cierra = cuandoPartes(s.cierra);
       {s.ejemplo && <span class="nota ejemplo">Ejemplo, con cifras inventadas</span>}
     </p>
     <Titulo class="titulo"><a href={href}>{s.obra.titulo}</a></Titulo>
-    <p class="nota cifras">{[textoTecnica(s.obra), medidasCortas(s.obra)].filter(Boolean).join(', ')}</p>
+    <p class="nota cifras">{tecnicaYMedidas(s.obra)}</p>
     <dl class="cifras">
       <div>
         <dt>{alta ? 'Puja más alta' : 'Precio de salida'}</dt>
