@@ -31,10 +31,26 @@ const anio = new Date().getFullYear();
       </ul>
     </div>
   </div>
+  <a class="flotante" href={wa(MENSAJES.general)} rel="noopener" data-wa="flotante">Escríbeme<span class="oculto-visual"> por WhatsApp</span></a>
   <div class="contenedor fin">
     <p class="pequeno">© {anio} Carmen del Río. Todas las obras son mías: pregúntame antes de usarlas. <a href="/privacidad/">Privacidad</a></p>
   </div>
 </footer>
+
+<script is:inline>
+  (function () {
+    var f = document.querySelector('.flotante');
+    if (!f) return;
+    var final = document.querySelector('.cierre') || document.querySelector('.pie');
+    function mira() {
+      var llegando = final ? final.getBoundingClientRect().top < window.innerHeight - 40 : false;
+      f.classList.toggle('visible', window.scrollY > 480 && !llegando);
+    }
+    window.addEventListener('scroll', mira, { passive: true });
+    window.addEventListener('resize', mira);
+    mira();
+  })();
+</script>
 
 <style>
   .pie { padding-block: var(--aire-s) 2rem; border-top: 1px solid color-mix(in srgb, var(--niebla) 22%, transparent); }
@@ -46,5 +62,16 @@ const anio = new Date().getFullYear();
   li a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
   li a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
   .fin a { display: inline-block; padding-block: 0.6rem; }
+  /* WhatsApp siempre a mano: aparece al bajar y se retira al llegar al cierre de la página. */
+  .flotante {
+    position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 40;
+    display: inline-flex; align-items: center; min-height: 3rem; padding: 0.6rem 1.15rem;
+    background: var(--pizarra); color: var(--niebla); border: 1px solid var(--niebla); font-weight: 520; text-decoration: none; transition: opacity 0.2s ease;
+  }
+  .pie .flotante:hover { background: var(--noche); color: var(--niebla); text-decoration: none; }
+  :global(html.js) .flotante { opacity: 0; visibility: hidden; }
+  :global(html.js) .flotante.visible { opacity: 1; visibility: visible; }
+  @media (prefers-reduced-motion: reduce) { .flotante { transition: none; } }
+  @media print { .flotante { display: none; } }
   .fin { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid color-mix(in srgb, var(--niebla) 22%, transparent); color: var(--nube); }
 </style>

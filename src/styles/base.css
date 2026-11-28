@@ -134,6 +134,7 @@ a:hover { color: var(--poso); }
 /* Cada tarjeta ocupa dos filas compartidas (foto y texto): las fotos se alinean por abajo y los textos por arriba. */
 .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr)); gap: clamp(2rem, 1rem + 3vw, 3.5rem) clamp(1.25rem, 0.5rem + 2.4vw, 2.75rem); }
 .rejilla > * { grid-row: span 2; display: grid; grid-template-rows: subgrid; row-gap: 0.9rem; }
+@media (max-width: 39.99rem) { .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; } .rejilla > * { row-gap: 0.6rem; } }
 
 /* ---------- migas ---------- */
 .migas { font-size: var(--t-15); color: var(--tenue); }

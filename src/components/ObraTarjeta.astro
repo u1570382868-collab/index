@@ -5,7 +5,7 @@ import { HUECO, anchoTotal, estadoCorto, imagenTarjeta, medidasCortas, textoTecn
 import { VISTA_PREVIA } from '../lib/site';
 
 interface Props { obra: Obra; sizes?: string; prioridad?: boolean; nivel?: 'h2' | 'h3' }
-const { obra, sizes = '(min-width: 72rem) 24rem, (min-width: 40rem) 46vw, 92vw', prioridad = false, nivel = 'h3' } = Astro.props;
+const { obra, sizes = '(min-width: 72rem) 24rem, (min-width: 40rem) 46vw, 34vw', prioridad = false, nivel = 'h3' } = Astro.props;
 const img = imagenTarjeta(obra);
 const medidas = medidasCortas(obra);
 const estado = estadoCorto(obra);
@@ -48,4 +48,9 @@ const lienzo = 200;
   .mini { flex: none; margin-top: 0.35rem; overflow: visible; }
   .mini rect { fill: var(--pizarra); }
   .mini line { stroke: var(--bruma); stroke-width: 3; }
+  @media (max-width: 39.99rem) {
+    .titulo { font-size: var(--t-17); line-height: 1.25; }
+    .texto :global(.nota) { font-size: var(--t-13); }
+    .mini { display: none; }
+  }
 </style>

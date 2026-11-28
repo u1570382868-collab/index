@@ -198,7 +198,14 @@ const formatos = [
   .puerta p { max-width: 24rem; }
   .puerta-enlace { font-weight: 520; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; margin-top: 0.2rem; }
   .puerta:hover .puerta-enlace, .puerta:hover h3 a { color: var(--poso); }
-  @media (max-width: 39.99rem) { .puerta-foto { aspect-ratio: 5 / 4; } }
+  @media (max-width: 39.99rem) {
+    .puertas { gap: 0; }
+    .puerta { grid-template-columns: 6.75rem minmax(0, 1fr); column-gap: 1rem; row-gap: 0.2rem; padding-block: 1.1rem; border-top: 1px solid var(--linea); }
+    .puerta:last-child { border-bottom: 1px solid var(--linea); }
+    .puerta-foto { grid-row: 1 / span 3; margin: 0; align-self: start; }
+    .puerta h3 { font-size: 1.35rem; }
+    .puerta p { font-size: var(--t-15); line-height: 1.45; }
+  }
 
   /* ---------- obra reciente ---------- */
   .cabecera-seccion { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.75rem 2rem; margin-bottom: 2.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--noche); }
