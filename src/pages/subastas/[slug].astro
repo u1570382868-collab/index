@@ -1,0 +1,324 @@
+---
+import { getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Migas from '../../components/Migas.astro';
+import Imagen from '../../components/Imagen.astro';
+import Escala from '../../components/Escala.astro';
+import Pendiente from '../../components/Pendiente.astro';
+import Cierre from '../../components/Cierre.astro';
+import { HUECO, anchoTotal, imagenTarjeta, medidasCortas, textoMedidas, textoTecnica } from '../../lib/obras';
+import {
+  cuando, cuandoCorto, cuandoPartes, cuantasPujas, dia, enlaceAvisoApertura, enlacePuja, euros, faseDe, masAlta, minima, plantillaPuja, subastas, type Subasta,
+} from '../../lib/subastas';
+import { MENSAJES, SITE, wa } from '../../lib/site';
+
+export function getStaticPaths() {
+  return subastas.map((subasta) => ({ params: { slug: subasta.slug }, props: { subasta } }));
+}
+interface Props { subasta: Subasta }
+const { subasta: s } = Astro.props;
+const o = s.obra;
+const fase = faseDe(s);
+const alta = masAlta(s);
+const min = minima(s);
+const [principal, ...resto] = o.imagenes;
+const medidas = textoMedidas(o);
+const hechos = [textoTecnica(o), medidasCortas(o)].filter(Boolean).join(', ');
+const nombre = `${o.titulo} (${o.referencia})`;
+const abre = cuandoPartes(s.abre);
+const cierra = cuandoPartes(s.cierra);
+
+const titulo = `Subasta de «${o.titulo}» · Carmen del Río`;
+const estado = fase === 'cerrada' ? `Subasta cerrada el ${dia(s.cierra)}.` : `Sale a subasta desde ${euros(s.salida)}. Cierra el ${cuando(s.cierra)}.`;
+const base = `«${o.titulo}»: ${hechos.charAt(0).toLowerCase()}${hechos.slice(1)}. ${estado}`;
+const descripcion = [`${base} Pujas por WhatsApp, sin registro.`, `${base} Pujas por WhatsApp.`, base].find((d) => d.length <= 165) ?? base;
+
+const deTarjeta = imagenTarjeta(o);
+const compartir = await getImage({ src: deTarjeta.src, width: Math.min(deTarjeta.src.width, 1200), format: 'jpg', quality: 86 });
+const migas = [{ nombre: 'Subastas', href: '/subastas/' }, { nombre: o.titulo, href: `/subastas/${s.slug}/` }];
+
+const url = new URL(`/subastas/${s.slug}/`, Astro.site).href;
+const evento = {
+  '@type': 'SaleEvent', '@id': `${url}#subasta`, name: `Subasta de «${o.titulo}»`, description: descripcion, url,
+  startDate: s.abre, endDate: s.cierra,
+  eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled',
+  location: { '@type': 'VirtualLocation', url },
+  organizer: { '@id': `${Astro.site!.href}#carmen` },
+  about: { '@id': `${new URL(`/obra/${o.slug}/`, Astro.site).href}#obra` },
+  image: new URL(compartir.src, Astro.site).href,
+};
+---
+<Base titulo={titulo} descripcion={descripcion} imagen={compartir.src} imagenAlt={deTarjeta.alt} migas={migas} jsonld={s.ejemplo ? [] : [evento]} noindex={s.ejemplo}>
+  <div class="contenedor cabeza">
+    <Migas migas={migas} />
+  </div>
+
+  <article class="contenedor lote" data-subasta data-abre={s.abre} data-cierra={s.cierra} data-fase={fase}>
+    <header class="titulo">
+      <p class="arriba">
+        <span class="fase"><span class="solo-abierta">Abierta</span><span class="solo-proxima">Próxima</span><span class="solo-cerrada">Cerrada</span></span>
+        <span class="nota cifras">Subasta {s.codigo}</span>
+      </p>
+      <h1>{o.titulo}</h1>
+      <p class="nota cifras">{[hechos, o.anio].filter(Boolean).join(', ')}</p>
+    </header>
+
+    <figure class="principal">
+      <a href={principal.src.src} class="ampliar">
+        <Imagen src={principal.src} alt={principal.alt} sizes="(min-width: 60rem) 52vw, 66vw" prioridad />
+        <span class="oculto-visual">Ver más grande</span>
+      </a>
+      {principal.pie && <figcaption class="nota">{principal.pie}</figcaption>}
+    </figure>
+
+    <div class="info">
+      {s.ejemplo && (
+        <Pendiente titulo="Esto es un ejemplo">
+          <p>Sirve para ver cómo queda una subasta. Las cifras, las fechas y las condiciones son inventadas, y esta página no sale en la web publicada.</p>
+        </Pendiente>
+      )}
+
+      <div class="marcador">
+        <div>
+          <p class="rot">{fase === 'cerrada' && s.adjudicada ? 'Adjudicado por' : alta ? 'Puja más alta' : 'Precio de salida'}</p>
+          <p class="cifra">{euros(fase === 'cerrada' && s.adjudicada ? s.adjudicada.importe : alta?.importe ?? s.salida)}</p>
+          {alta ? (
+            <p class="nota">
+              {cuantasPujas(s)}.{' '}
+              <span class="no-cerrada">Va ganando la paleta <span class="paleta">{alta.paleta}</span></span>
+              <span class="solo-cerrada">{s.adjudicada ? <>Para la paleta <span class="paleta">{s.adjudicada.paleta}</span></> : 'Resultado por confirmar'}</span>
+            </p>
+          ) : (
+            <p class="nota"><span class="no-cerrada">Todavía sin pujas</span><span class="solo-cerrada">Cerró sin pujas</span></p>
+          )}
+        </div>
+        <div>
+          <p class="rot"><span class="solo-proxima">Abre</span><span class="solo-abierta">Cierra</span><span class="solo-cerrada">Cerró</span></p>
+          <p class="fecha">
+            <span class="solo-proxima">{abre.dia} <span class="junto">a las {abre.hora}</span></span>
+            <span class="no-proxima">{cierra.dia} <span class="junto">a las {cierra.hora}</span></span>
+          </p>
+          <p class="cuenta" data-cuenta></p>
+          <p class="nota">Hora de Madrid</p>
+        </div>
+      </div>
+
+      <form class="pujar solo-abierta" data-pujar data-minimo={min} data-paso={s.incremento} data-numero={SITE.whatsapp} data-mensaje={plantillaPuja(s)} novalidate>
+        <div class="campo">
+          <label for="importe">Tu puja, en euros</label>
+          <div class="importe">
+            <button type="button" data-menos aria-label={`Bajar ${s.incremento} euros`}>−</button>
+            <input id="importe" name="importe" type="text" inputmode="numeric" autocomplete="off" value={min} aria-describedby="importe-ayuda" />
+            <button type="button" data-mas aria-label={`Subir ${s.incremento} euros`}>+</button>
+          </div>
+          <p class="ayuda" id="importe-ayuda">Ahora la puja mínima es de {euros(min)}. Cada puja sube {s.incremento} € o más.</p>
+          <p class="error" data-error role="alert" hidden>La puja mínima ahora es de {euros(min)}.</p>
+        </div>
+        <div class="campo">
+          <label for="nombre">Tu nombre</label>
+          <input id="nombre" name="nombre" type="text" autocomplete="name" aria-describedby="nombre-ayuda" />
+          <p class="ayuda" id="nombre-ayuda">Para saber quién me escribe. En la web no sale.</p>
+        </div>
+        <div class="botones"><button class="boton" type="submit" data-wa="subasta-pujar">Pujar por WhatsApp</button></div>
+        <p class="nota">El botón abre WhatsApp con tu puja escrita y la mandas tú. Vale cuando te la confirmo. Esta página no envía ni guarda nada.</p>
+        <noscript><p><a class="enlace-fuerte" href={enlacePuja(s)} rel="noopener">Pujar por WhatsApp</a></p></noscript>
+      </form>
+
+      <div class="solo-proxima bloque">
+        <p>Todavía no está abierta. Abre el {cuando(s.abre)} y sale en {euros(s.salida)}.</p>
+        <div class="botones"><a class="boton" href={enlaceAvisoApertura(s)} rel="noopener" data-wa="subasta-apertura">Avísame cuando abra</a></div>
+      </div>
+
+      <div class="solo-cerrada bloque">
+        <p>{s.adjudicada ? `Esta subasta cerró el ${dia(s.cierra)}.` : alta ? 'Esta subasta ha cerrado. Estoy confirmando el resultado con quien hizo la puja más alta.' : 'Esta subasta cerró sin pujas.'}</p>
+        <div class="botones">
+          <a class="boton" href={wa(MENSAJES.subasta)} rel="noopener" data-wa="subasta-proxima">Avísame de la próxima</a>
+          <a class="boton linea" href={wa(MENSAJES.parecido(nombre))} rel="noopener" data-wa="subasta-parecido">Quiero algo parecido</a>
+        </div>
+      </div>
+
+      {o.historia && <div class="historia">{o.historia.split('\n').map((p) => <p>{p}</p>)}</div>}
+
+      <dl class="datos">
+        <dt>Precio de salida</dt><dd>{euros(s.salida)}</dd>
+        <dt>Cada puja sube</dt><dd>{s.incremento} € o más</dd>
+        <dt>Técnica</dt><dd>{textoTecnica(o)}</dd>
+        {medidas && <><dt>Medidas</dt><dd>{medidas}</dd></>}
+        <dt>Año</dt><dd>{o.anio}</dd>
+        {s.entrega && <><dt>Entrega</dt><dd>{s.entrega}</dd></>}
+        {s.pago && <><dt>Pago</dt><dd>{s.pago}</dd></>}
+      </dl>
+      {s.nota && <p>{s.nota}</p>}
+      <p class="enlaces"><a class="enlace-fuerte" href={`/obra/${o.slug}/`}>Ver la ficha del cuadro</a> <a class="enlace-fuerte" href="/subastas/#normas">Leer las normas</a></p>
+    </div>
+
+    {resto.length > 0 && (
+      <div class:list={['mas', { impar: resto.length % 2 === 1 }]}>
+        {resto.map((i) => (
+          <figure>
+            <a href={i.src.src} class="ampliar">
+              <Imagen src={i.src} alt={i.alt} sizes="(min-width: 60rem) 26vw, 66vw" maximo={1280} />
+              <span class="oculto-visual">Ver más grande</span>
+            </a>
+            {i.pie && <figcaption class="nota">{i.pie}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    )}
+  </article>
+
+  {s.pujas.length > 0 && (
+    <section class="contenedor seccion-s" aria-labelledby="t-pujas">
+      <div class="dos">
+        <div>
+          <h2 id="t-pujas">Pujas confirmadas</h2>
+          <p class="intro">Cada persona que puja tiene un número de paleta. Su nombre no sale.</p>
+          {s.actualizado && <p class="nota">Marcador puesto al día el {cuandoCorto(s.actualizado)}.</p>}
+        </div>
+        <table class="pujas cifras">
+          <thead><tr><th scope="col">Puja</th><th scope="col">Paleta</th><th scope="col">Cuándo</th></tr></thead>
+          <tbody>
+            {s.pujas.map((p, i) => (
+              <tr class:list={{ primera: i === 0 }}>
+                <td>{euros(p.importe)}</td>
+                <td><span class="paleta">{p.paleta}</span></td>
+                <td>{cuandoCorto(p.hora)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+
+  {o.medidas && o.soporte === 'lienzo' && (
+    <section class="banda seccion-s">
+      <div class="contenedor escala-rej">
+        <div>
+          <h2>Cuánto ocupa</h2>
+          <p class="espacio">
+            {o.medidas.paneles > 1
+              ? `Son ${o.medidas.paneles} lienzos de ${o.medidas.ancho} × ${o.medidas.alto} cm. Colgados en fila, con ${HUECO} cm entre ellos, ocupan ${anchoTotal(o.medidas)} cm de pared.`
+              : `Mide ${o.medidas.ancho} cm de ancho por ${o.medidas.alto} cm de alto.`}
+            {' '}Si dudas con el tamaño para tu casa, mándame una foto de la pared antes de pujar.
+          </p>
+        </div>
+        <Escala ancho={o.medidas.ancho} alto={o.medidas.alto} paneles={o.medidas.paneles} titulo={o.titulo} />
+      </div>
+    </section>
+  )}
+
+  <section class="contenedor seccion-s" aria-labelledby="t-antes">
+    <div class="dos">
+      <h2 id="t-antes">Antes de pujar</h2>
+      <div>
+        <ul class="antes" role="list">
+          <li>Tu puja vale cuando te la confirmo por WhatsApp.</li>
+          <li>Gana la puja más alta confirmada antes del cierre.</li>
+          <li>Si ganas, el cuadro es tuyo por ese importe.</li>
+        </ul>
+        <p class="enlaces"><a class="enlace-fuerte" href="/subastas/#normas">Leer las seis normas</a> <a class="enlace-fuerte" href="/subastas/#como">Cómo se puja</a></p>
+      </div>
+    </div>
+  </section>
+
+  <Cierre titulo="¿Quieres verlo mejor?" texto="Pídeme más fotos o un vídeo del cuadro antes de pujar." boton="Preguntar por este cuadro" href={wa(MENSAJES.pregunta(nombre))} origen="subasta-cierre" segundo={{ texto: 'Todas las subastas', href: '/subastas/' }} />
+</Base>
+
+<script is:inline>
+  (function () {
+    var f = document.querySelector('[data-pujar]');
+    if (!f) return;
+    var campo = f.querySelector('input[name=importe]'), aviso = f.querySelector('[data-error]');
+    var minimo = Number(f.getAttribute('data-minimo')), paso = Number(f.getAttribute('data-paso'));
+    function valor() { var v = String(campo.value).replace(/[^0-9]/g, ''); return v ? Number(v) : NaN; }
+    function revisa() {
+      var v = valor(), mal = !(v >= minimo);
+      aviso.hidden = !mal;
+      campo.setAttribute('aria-invalid', mal ? 'true' : 'false');
+      return !mal;
+    }
+    function mueve(n) {
+      var v = valor();
+      campo.value = !(v >= minimo) ? minimo : Math.max(minimo, v + n);
+      revisa();
+    }
+    f.querySelector('[data-mas]').addEventListener('click', function () { mueve(paso); });
+    f.querySelector('[data-menos]').addEventListener('click', function () { mueve(-paso); });
+    campo.addEventListener('input', function () { if (!aviso.hidden) revisa(); });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!revisa()) { campo.focus(); return; }
+      var quien = f.querySelector('input[name=nombre]').value.trim();
+      var texto = f.getAttribute('data-mensaje').replace('{importe}', String(valor())) + (quien ? ' Soy ' + quien + '.' : '');
+      window.location.href = 'https://wa.me/' + f.getAttribute('data-numero') + '?text=' + encodeURIComponent(texto);
+    });
+  })();
+</script>
+
+<style>
+  .cabeza { padding-top: 1.5rem; }
+  .lote { display: grid; gap: 1.5rem; padding-top: clamp(1.25rem, 1rem + 2vw, 3rem); padding-bottom: var(--aire-s); grid-template-areas: 'titulo' 'principal' 'info' 'mas'; }
+  .titulo { grid-area: titulo; display: grid; gap: 0.6rem; }
+  .principal { grid-area: principal; }
+  .info { grid-area: info; display: grid; gap: 1.5rem; align-content: start; }
+  .mas { grid-area: mas; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; align-items: start; }
+  .mas.impar figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  @media (max-width: 30rem) { .mas { grid-template-columns: 1fr; } }
+  @media (min-width: 60rem) {
+    .lote {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: clamp(2.5rem, 1rem + 4vw, 5rem); row-gap: 1.5rem;
+      grid-template-areas: 'principal titulo' 'principal info' 'mas info'; grid-template-rows: auto auto 1fr; align-items: start;
+    }
+  }
+  .ampliar { display: block; cursor: zoom-in; background: var(--niebla-2); }
+  .ampliar :global(img) { width: 100%; height: auto; }
+  .arriba { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; }
+  h1 { font-size: var(--t-64); }
+
+  /* El marcador: lo que vale ahora y cuándo se acaba. */
+  .marcador { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-top: 1px solid var(--noche); border-bottom: 1px solid var(--noche); }
+  .marcador > div { padding: 1.1rem 0 1.2rem; display: grid; gap: 0.3rem; align-content: start; }
+  .marcador > div + div { border-left: 1px solid var(--linea); padding-left: clamp(1rem, 0.5rem + 2vw, 1.75rem); }
+  .rot { font-size: var(--t-15); color: var(--tenue); }
+  .cifra { font-family: var(--serif); font-variation-settings: 'opsz' 144; font-weight: 360; font-size: clamp(2.75rem, 1.6rem + 4.4vw, 4.25rem); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
+  .fecha { font-family: var(--serif); font-variation-settings: 'opsz' 36; font-size: var(--t-24); line-height: 1.2; }
+  .fecha::first-letter { text-transform: uppercase; }
+  .marcador p + p { margin-top: 0; }
+  .cuenta { font-size: var(--t-15); font-weight: 600; font-variant-numeric: tabular-nums lining-nums; }
+  .cuenta:empty { display: none; }
+  @media (max-width: 30rem) {
+    .marcador { grid-template-columns: 1fr; }
+    .marcador > div + div { border-left: 0; border-top: 1px solid var(--linea); padding-left: 0; }
+  }
+
+  .pujar { display: grid; gap: 1.1rem; }
+  .importe { display: grid; grid-template-columns: 3rem minmax(0, 1fr) 3rem; max-width: 18rem; }
+  .importe input { text-align: center; font-family: var(--serif); font-variation-settings: 'opsz' 36; font-size: var(--t-24); font-variant-numeric: lining-nums tabular-nums; border-inline: 0; padding-block: 0.4rem; }
+  .importe button { font: inherit; font-size: var(--t-24); line-height: 1; min-height: 3rem; background: var(--papel); color: var(--noche); border: 1px solid var(--bruma); border-radius: 0; cursor: pointer; }
+  .importe button:hover { background: var(--noche); color: var(--niebla); border-color: var(--noche); }
+  .pujar #nombre { max-width: 18rem; }
+  .error { font-size: var(--t-15); font-weight: 600; color: var(--poso); }
+  :global(html:not(.js)) .pujar .campo, :global(html:not(.js)) .pujar .botones { display: none; }
+  .bloque { display: grid; gap: 1rem; }
+  .historia { font-size: var(--t-20); line-height: 1.5; max-width: 34rem; }
+  .enlaces { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; }
+
+  .intro { font-size: var(--t-20); margin-top: 1rem; max-width: 26rem; }
+  .intro + .nota { margin-top: 0.75rem; }
+  .pujas { width: 100%; border-collapse: collapse; border-top: 1px solid var(--noche); }
+  .pujas th { text-align: left; font-size: var(--t-15); font-weight: 400; color: var(--tenue); padding: 0.6rem 0.75rem 0.6rem 0; border-bottom: 1px solid var(--linea); }
+  .pujas td { padding: 0.7rem 0.75rem 0.7rem 0; border-bottom: 1px solid var(--linea); }
+  .pujas td:first-child { font-family: var(--serif); font-variation-settings: 'opsz' 30; font-size: var(--t-20); font-variant-numeric: lining-nums tabular-nums; }
+  .pujas .primera td:first-child { font-size: var(--t-32); line-height: 1.1; }
+  .pujas td:last-child, .pujas th:last-child { text-align: right; padding-right: 0; color: var(--tenue); }
+
+  .escala-rej { display: grid; gap: 2rem; align-items: center; }
+  @media (min-width: 56rem) { .escala-rej { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 4rem; } }
+  .espacio { margin-top: 1rem; max-width: 30rem; }
+  .antes { display: grid; }
+  .antes li { padding: 1rem 0; border-top: 1px solid var(--linea); font-size: var(--t-20); line-height: 1.4; }
+  .antes li:first-child { border-top-color: var(--noche); }
+  .antes li:last-child { border-bottom: 1px solid var(--linea); }
+  .antes + .enlaces { margin-top: 1.5rem; }
+</style>

@@ -1,0 +1,167 @@
+---
+import Base from '../../layouts/Base.astro';
+import Migas from '../../components/Migas.astro';
+import Imagen from '../../components/Imagen.astro';
+import Pasos from '../../components/Pasos.astro';
+import Pendiente from '../../components/Pendiente.astro';
+import Cierre from '../../components/Cierre.astro';
+import SubastaTarjeta from '../../components/SubastaTarjeta.astro';
+import { cerradas, dia, euros, masAlta, vivas } from '../../lib/subastas';
+import { MENSAJES, wa } from '../../lib/site';
+import estudio from '../../assets/carmen/estudio-lienzos.jpg';
+
+const migas = [{ nombre: 'Subastas', href: '/subastas/' }];
+
+const pasos = [
+  { titulo: 'Miras el cuadro', texto: 'En su página están las fotos, las medidas, el precio de salida y el día de cierre.' },
+  { titulo: 'Pujas por WhatsApp', texto: 'Escribes tu importe y el botón abre WhatsApp con el mensaje hecho. Lo mandas tú.' },
+  { titulo: 'Te confirmo la puja', texto: 'Te doy un número de paleta y tu puja sale en el marcador de la subasta.' },
+  { titulo: 'Al cierre gana la puja más alta', texto: 'Le escribo a quien gana para acordar el pago y la entrega.' },
+];
+
+const normas = [
+  { titulo: 'Cada subasta lleva sus datos a la vista.', texto: 'Precio de salida, cuánto hay que subir como mínimo, día y hora de cierre, y cómo se paga y se entrega.' },
+  { titulo: 'Se puja por WhatsApp y sin registro.', texto: 'Tu puja vale cuando te la confirmo. Hay que ser mayor de edad.' },
+  { titulo: 'Gana la puja más alta confirmada antes del cierre.', texto: 'Cuenta la hora a la que me llega tu mensaje. Si dos pujas son iguales, vale la primera.' },
+  { titulo: 'El precio es tu puja.', texto: 'No hay comisiones. Si el cuadro viaja, el envío se suma y lo pone la subasta.' },
+  { titulo: 'Pujar compromete.', texto: 'Si ganas, el cuadro es tuyo por ese importe. Puja solo si lo quieres de verdad.' },
+  { titulo: 'Tu nombre no sale.', texto: 'En la web se ven el importe, la hora y un número de paleta. Nada más.' },
+];
+
+const dudas = [
+  { p: '¿Hay que registrarse?', r: 'No. Pujas con un mensaje de WhatsApp y te contesto yo.' },
+  { p: '¿Cómo sé si voy ganando?', r: 'Al confirmarte la puja te digo cómo va. El marcador de la web lo pongo al día a mano, así que puede ir unos minutos por detrás.' },
+  { p: '¿Puedo ver mejor el cuadro antes de pujar?', r: 'Sí. Cada foto se abre a tamaño completo. Si quieres más fotos o un vídeo, pídemelos por WhatsApp.' },
+  { p: '¿Qué pasa si gano?', r: 'Te escribo al cierre para acordar el pago y la entrega, como diga esa subasta.' },
+];
+
+const resultado = (s: (typeof cerradas)[number]) => {
+  const alta = masAlta(s);
+  if (s.adjudicada) return `Adjudicado por ${euros(s.adjudicada.importe)}`;
+  return alta ? `Puja más alta, ${euros(alta.importe)}` : 'Cerró sin pujas';
+};
+---
+<Base
+  titulo="Subastas online de cuadros originales · Carmen del Río"
+  descripcion="Subastas online de cuadros originales de Carmen del Río. Precio de salida, cierre con fecha y pujas por WhatsApp, sin registro ni comisiones."
+  imagen="/compartir-subastas.jpg"
+  imagenAlt="Lienzos de Carmen del Río en su estudio. Subastas de cuadros originales."
+  migas={migas}
+>
+  <div class="contenedor titulo-pagina">
+    <Migas migas={migas} />
+    <h1>Subastas online de cuadros originales</h1>
+  </div>
+
+  <section class="contenedor dos entrada">
+    <div class="prosa">
+      <p class="entradilla">Un cuadro, un precio de salida y una fecha de cierre. Pujas por WhatsApp y gana la puja más alta.</p>
+      <p>Aquí saco a subasta cuadros originales, pintados y firmados por mí. Sin registro y sin comisiones: el precio final es la puja que gana.</p>
+      {vivas.length === 0 && (
+        <div class="vacio">
+          <p><strong>Ahora no hay ninguna subasta abierta.</strong></p>
+          <p>{cerradas.length > 0 ? `La última cerró el ${dia(cerradas[0].cierra)}. Si quieres que te avise de la próxima, escríbeme.` : 'Todavía no he abierto la primera. Si quieres que te avise cuando llegue, escríbeme.'}</p>
+        </div>
+      )}
+      <div class="botones">
+        {vivas.length > 0
+          ? <a class="boton" href="#en-subasta">Ver la subasta</a>
+          : <a class="boton" href={wa(MENSAJES.subasta)} rel="noopener" data-wa="subastas-aviso">Avísame de la próxima</a>}
+        <a class="boton linea" href="#como">Cómo se puja</a>
+      </div>
+    </div>
+    <figure class="estudio">
+      <Imagen src={estudio} alt="Lienzos apoyados en una balda y contra la pared: montañas nevadas, mares y una orilla con veleros" sizes="(min-width: 60rem) 36vw, 66vw" prioridad maximo={1280} />
+      <figcaption class="nota">Lienzos en mi estudio.</figcaption>
+    </figure>
+  </section>
+
+  {vivas.length > 0 && (
+    <section class="contenedor seccion-s" id="en-subasta" aria-labelledby="t-viva">
+      <h2 id="t-viva" class="rotulo">En subasta</h2>
+      <div class="lista">
+        {vivas.map((s) => <SubastaTarjeta subasta={s} />)}
+      </div>
+      <p class="aviso-mas">¿Quieres enterarte de la siguiente? <a class="enlace-fuerte" href={wa(MENSAJES.subasta)} rel="noopener" data-wa="subastas-aviso">Avísame de la próxima</a></p>
+    </section>
+  )}
+
+  <section class="contenedor seccion" id="como" aria-labelledby="t-como">
+    <div class="dos">
+      <div>
+        <h2 id="t-como">Cómo se puja</h2>
+        <p class="intro">Cuatro pasos. No hay que registrarse ni dejar una tarjeta.</p>
+      </div>
+      <Pasos pasos={pasos} />
+    </div>
+  </section>
+
+  <section class="banda seccion" id="normas" aria-labelledby="t-normas">
+    <div class="contenedor dos">
+      <div>
+        <h2 id="t-normas">Las normas</h2>
+        <p class="intro">Son seis y caben en una pantalla.</p>
+      </div>
+      <div>
+        <ul class="normas" role="list">
+          {normas.map((n) => <li><strong>{n.titulo}</strong> {n.texto}</li>)}
+        </ul>
+        <Pendiente titulo="Normas propuestas, por confirmar">
+          <p>Las he escrito yo para que la subasta funcione por WhatsApp. Cámbialas si alguna no te encaja. Para abrir la primera faltan: qué cuadro sale, precio de salida, cuánto se sube como mínimo, día y hora de apertura y de cierre, cómo se paga y en qué plazo, entrega o envío y quién lo paga, y qué pasa si alguien quiere devolverlo.</p>
+        </Pendiente>
+      </div>
+    </div>
+  </section>
+
+  {cerradas.length > 0 && (
+    <section class="contenedor seccion-s" aria-labelledby="t-cerradas">
+      <h2 id="t-cerradas" class="titulo-seccion">Subastas cerradas</h2>
+      <ul class="cerradas" role="list">
+        {cerradas.map((s) => (
+          <li>
+            <a href={`/subastas/${s.slug}/`}>{s.obra.titulo}</a>
+            <span class="nota">Cerró el {dia(s.cierra)}{s.ejemplo ? '. Ejemplo' : ''}</span>
+            <span class="cifras">{resultado(s)}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class="contenedor seccion-s" aria-labelledby="t-dudas">
+    <h2 id="t-dudas" class="titulo-seccion">Dudas</h2>
+    <dl class="dudas">
+      {dudas.map((d) => (<><dt>{d.p}</dt><dd>{d.r}</dd></>))}
+      <dt>¿Y si me gusta un cuadro que no está en subasta?</dt>
+      <dd>Escríbeme. Y si lo que quieres es uno pintado para ti, eso es un <a href="/encargos/">encargo</a>.</dd>
+    </dl>
+  </section>
+
+  <Cierre titulo="¿Te aviso de la próxima subasta?" texto="Un mensaje y te escribo el día que abra." boton="Avísame" href={wa(MENSAJES.subasta)} origen="subastas-cierre" segundo={{ texto: 'Ver la obra', href: '/obra/' }} />
+</Base>
+
+<style>
+  .entrada { padding-top: clamp(2rem, 1rem + 3vw, 3.5rem); padding-bottom: var(--aire-s); }
+  .entrada .botones { margin-top: 0.5rem; }
+  .vacio { border-top: 1px solid var(--noche); border-bottom: 1px solid var(--linea); padding-block: 1rem; display: grid; gap: 0.25rem; }
+  .vacio p + p { margin-top: 0; }
+  .vacio strong { font-family: var(--serif); font-variation-settings: 'opsz' 30; font-size: var(--t-24); font-weight: 420; line-height: 1.25; }
+  .estudio { max-width: 30rem; }
+  .rotulo { font-family: var(--sans); font-size: var(--t-15); font-weight: 600; letter-spacing: 0; color: var(--tenue); padding-bottom: 0.75rem; border-bottom: 1px solid var(--noche); }
+  .lista :global(.st) { padding-block: clamp(1.5rem, 1rem + 2vw, 2.75rem); border-bottom: 1px solid var(--linea); }
+  .aviso-mas { margin-top: 1.5rem; }
+  .intro { font-size: var(--t-20); margin-top: 1rem; max-width: 26rem; }
+  .normas { display: grid; }
+  .normas li { padding: 1.1rem 0; border-top: 1px solid var(--linea); max-width: 40rem; }
+  .normas li:first-child { border-top-color: var(--noche); }
+  .normas li:last-child { border-bottom: 1px solid var(--linea); }
+  .normas strong { font-family: var(--serif); font-variation-settings: 'opsz' 30; font-size: var(--t-20); font-weight: 440; }
+  .dos :global(.pendiente) { margin-top: 1.5rem; }
+  .cerradas { display: grid; }
+  .cerradas li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) minmax(0, 1.2fr); gap: 0.25rem 1.5rem; align-items: baseline; padding: 0.85rem 0; border-bottom: 1px solid var(--linea); }
+  .cerradas a { font-family: var(--serif); font-variation-settings: 'opsz' 30; font-size: var(--t-20); color: var(--noche); display: inline-block; padding-block: 0.35rem; }
+  .cerradas a:hover { color: var(--poso); }
+  .cerradas .cifras { text-align: right; }
+  @media (max-width: 40rem) { .cerradas li { grid-template-columns: 1fr; } .cerradas .cifras { text-align: left; } }
+  #como, #normas, #en-subasta { scroll-margin-top: 1rem; }
+</style>

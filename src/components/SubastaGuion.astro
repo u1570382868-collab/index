@@ -1,0 +1,36 @@
+---
+// Pone al día la fase de cada subasta (próxima, abierta o cerrada) y la cuenta atrás con la hora real del visitante.
+// Sin este guion la página sigue sirviendo: enseña las fechas y la fase del momento en que se construyó.
+---
+<script is:inline>
+  (function () {
+    if (window.__subastas) return;
+    window.__subastas = true;
+    function resto(ms) {
+      var s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), seg = s % 60;
+      if (d > 0) return [d, d + (d === 1 ? ' día' : ' días') + ' y ' + h + ' h'];
+      if (h > 0) return [h, h + ' h y ' + m + ' min'];
+      return [m, m + ' min y ' + (seg < 10 ? '0' : '') + seg + ' s'];
+    }
+    function pinta() {
+      var ahora = Date.now(), rapido = false;
+      document.querySelectorAll('[data-subasta]').forEach(function (el) {
+        var abre = Date.parse(el.getAttribute('data-abre')), cierra = Date.parse(el.getAttribute('data-cierra'));
+        var fase = ahora < abre ? 'proxima' : ahora < cierra ? 'abierta' : 'cerrada';
+        if (el.getAttribute('data-fase') !== fase) el.setAttribute('data-fase', fase);
+        var falta = fase === 'proxima' ? abre - ahora : fase === 'abierta' ? cierra - ahora : 0;
+        var texto = '';
+        if (falta > 0) {
+          var r = resto(falta);
+          texto = fase === 'proxima' ? 'Abre en ' + r[1] : (r[0] === 1 ? 'Queda ' : 'Quedan ') + r[1];
+          if (falta < 3600000) rapido = true;
+        }
+        el.querySelectorAll('[data-cuenta]').forEach(function (c) { if (c.textContent !== texto) c.textContent = texto; });
+      });
+      return rapido;
+    }
+    // Cada segundo solo en la última hora; el resto del tiempo, tres veces por minuto.
+    function ciclo() { setTimeout(ciclo, pinta() ? 1000 : 20000); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ciclo); else ciclo();
+  })();
+</script>

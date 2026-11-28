@@ -25,6 +25,8 @@ export const MENSAJES = {
   regaloBoda: 'Hola Carmen, quiero regalar un cuadro por una boda. El lugar es … La boda es el … Presupuesto aproximado: …',
   acuarela: 'Hola Carmen, quiero encargarte una acuarela. Lugar o motivo: … Para cuándo: … ¿Enmarcada?: …',
   taller: 'Hola Carmen, quiero organizar un taller de pintura en casa. Somos … personas, sería hacia el … y celebramos …',
+  subasta: 'Hola Carmen, avísame cuando abras la próxima subasta.',
+  obraNueva: 'Hola Carmen, avísame cuando tengas cuadros disponibles.',
   general: 'Hola Carmen, te escribo desde tu web.',
   parecido: (titulo: string) => `Hola Carmen, he visto ${entreComillas(titulo)} y me gustaría un encargo parecido. Te cuento:`,
   interesa: (titulo: string) => `Hola Carmen, me interesa ${entreComillas(titulo)}. ¿Sigue disponible?`,
@@ -43,6 +45,7 @@ export const MENU = [
   { href: '/encargos/', texto: 'Encargos' },
   { href: '/bodas/', texto: 'Bodas' },
   { href: '/talleres/', texto: 'Talleres' },
+  { href: '/subastas/', texto: 'Subastas' },
   { href: '/sobre-carmen/', texto: 'Sobre Carmen' },
 ];
 
