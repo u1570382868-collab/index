@@ -95,6 +95,26 @@ const jsonld = [{ '@type': 'ProfilePage', '@id': `${url}#perfil`, url, name: 'So
     </div>
   </section>
 
+  <section class="contenedor seccion-s" aria-labelledby="t-datos">
+    <div class="dos">
+      <div>
+        <h2 id="t-datos">En pocas palabras</h2>
+        <p class="datos-intro">Lo esencial, de un vistazo.</p>
+      </div>
+      <dl class="datos">
+        <dt>Nombre</dt><dd>Carmen del Río</dd>
+        <dt>Firma</dt><dd>C.delri</dd>
+        <dt>Oficio</dt><dd>Pintora. También arquitecta</dd>
+        <dt>Dónde</dt><dd>Madrid</dd>
+        <dt>Encargos</dt><dd>Desde 2022</dd>
+        <dt>Técnicas</dt><dd>Acrílico con textura sobre lienzo y acuarela sobre papel</dd>
+        <dt>Qué hago</dt><dd><a href="/encargos/">Cuadros por encargo</a>, <a href="/bodas/">papelería de boda en acuarela</a> y <a href="/talleres/">talleres de pintura a domicilio en Madrid</a></dd>
+        <dt>En esta web</dt><dd><a href="/obra/">{obras.length} obras, cada una con su ficha</a></dd>
+        <dt>Contacto</dt><dd><a href={wa(MENSAJES.general)} rel="noopener" data-wa="sobre-datos">WhatsApp, {SITE.telefono}</a>. <a href={SITE.instagram} rel="noopener">Instagram, @c.delri</a></dd>
+      </dl>
+    </div>
+  </section>
+
   <Cierre titulo="¿Hablamos?" texto="Cuéntame qué lugar tienes en la cabeza." boton="Escríbeme" href={wa(MENSAJES.general)} origen="sobre-cierre" segundo={{ texto: 'Ver la obra', href: '/obra/' }} />
 </Base>
 
@@ -115,4 +135,6 @@ const jsonld = [{ '@type': 'ProfilePage', '@id': `${url}#perfil`, url, name: 'So
     .cita { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; }
     .cita blockquote { grid-column: 1 / -1; }
   }
+  .datos-intro { font-size: var(--t-20); margin-top: 1rem; max-width: 26rem; }
+  @media (min-width: 60rem) { .seccion-s > .dos { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
 </style>

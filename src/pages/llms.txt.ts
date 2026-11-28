@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { SERVICIOS, SUBASTAS } from '../content/guia';
 import { COLECCIONES, medidasCortas, obras, obrasDe, textoTecnica } from '../lib/obras';
 import { dia, vivas } from '../lib/subastas';
 import { SITE } from '../lib/site';
@@ -17,15 +18,12 @@ export const GET: APIRoute = ({ site }) => {
     `${SITE.nombre} es una pintora de Madrid que firma como C.delri. Pinta por encargo desde 2022: cuadros en acrílico con textura y acuarelas.`,
     `El contacto es por WhatsApp, en el ${SITE.telefono}, o por Instagram, en ${SITE.instagram}`,
     'La web está en español. No vende con carrito: cada página lleva un botón que abre WhatsApp con el mensaje empezado.',
+    `Todo el texto de la web, en un solo documento: ${u('/llms-full.txt')}`,
     '',
     '## Qué ofrece',
     '',
-    `- [Cuadros por encargo](${u('/encargos/')}): cómo se encarga un cuadro de un lugar, qué medidas pinta y qué conviene contarle.`,
-    `- [Qué medida de cuadro elegir](${u('/encargos/que-medida-elegir/')}): herramienta que dibuja a escala, sobre el ancho de un sofá, las medidas de cuadro que le van.`,
-    `- [Cuadro como regalo de boda](${u('/encargos/regalo-de-boda/')}): un cuadro del lugar de los novios para regalar.`,
-    `- [Bodas en acuarela](${u('/bodas/')}): invitaciones, meseros y recordatorios pintados a mano.`,
-    `- [Talleres de pintura a domicilio en Madrid](${u('/talleres/')}): talleres para grupos en casa del cliente, para cumpleaños, celebraciones y planes con amigos.`,
-    `- [Subastas online de cuadros originales](${u('/subastas/')}): un cuadro, un precio de salida y una fecha de cierre. Se puja por WhatsApp.${reales.length ? ` En subasta: ${reales.map((s) => `«${s.obra.titulo}», hasta el ${dia(s.cierra)}`).join('; ')}.` : ''}`,
+    ...SERVICIOS.map((s) => `- [${s.nombre}](${u(s.ruta)}): ${s.texto}`),
+    `- [${SUBASTAS.nombre}](${u(SUBASTAS.ruta)}): ${SUBASTAS.texto}${reales.length ? ` En subasta: ${reales.map((s) => `«${s.obra.titulo}», hasta el ${dia(s.cierra)}`).join('; ')}.` : ''}`,
     '',
     '## La obra',
     '',
@@ -34,7 +32,7 @@ export const GET: APIRoute = ({ site }) => {
     '',
     '## Sobre la artista',
     '',
-    `- [Sobre Carmen](${u('/sobre-carmen/')}): quién es y cómo trabaja.`,
+    `- [Sobre Carmen](${u('/sobre-carmen/')}): quién es, cómo trabaja y sus datos de un vistazo.`,
     `- [Contacto](${u('/contacto/')}): WhatsApp e Instagram.`,
     `- [Privacidad](${u('/privacidad/')}): la web no usa cookies ni guarda lo que se escribe.`,
     '',

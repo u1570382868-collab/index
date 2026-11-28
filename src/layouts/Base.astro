@@ -8,7 +8,10 @@ import Cabecera from '../components/Cabecera.astro';
 import Pie from '../components/Pie.astro';
 import SubastaAviso from '../components/SubastaAviso.astro';
 import SubastaGuion from '../components/SubastaGuion.astro';
-import { vivas } from '../lib/subastas';
+import { getImage } from 'astro:assets';
+import retratoOriginal from '../assets/carmen/carmen-paleta-estudio.jpg';
+import { subastas, vivas } from '../lib/subastas';
+import { SERVICIOS, SUBASTAS } from '../content/guia';
 import { SITE, VISTA_PREVIA } from '../lib/site';
 
 interface Miga { nombre: string; href: string }
@@ -26,13 +29,26 @@ const base = Astro.site!.href;
 const canonica = new URL(Astro.url.pathname, Astro.site).href;
 const compartir = new URL(imagen ?? '/compartir.jpg', Astro.site).href;
 
+// Quién es Carmen, para buscadores y asistentes: los mismos datos en todas las páginas.
+const retrato = await getImage({ src: retratoOriginal, width: 960, format: 'jpg' });
+// Las subastas solo cuentan como servicio cuando ya hay alguna publicada.
+const catalogo = [...SERVICIOS.filter((s) => s.catalogo), ...(subastas.some((s) => !s.ejemplo) ? [SUBASTAS] : [])].map((s) => ({
+  '@type': 'Offer',
+  itemOffered: { '@type': 'Service', name: s.nombre, url: new URL(s.ruta, Astro.site).href, ...(s.zona ? { areaServed: s.zona } : {}) },
+}));
+
 const grafo: Record<string, unknown>[] = [
-  { '@type': 'WebSite', '@id': `${base}#web`, url: base, name: SITE.nombre, inLanguage: 'es' },
+  { '@type': 'WebSite', '@id': `${base}#web`, url: base, name: SITE.nombre, alternateName: 'C.delri', description: SITE.frase, inLanguage: 'es', publisher: { '@id': `${base}#carmen` } },
   {
-    '@type': 'Person', '@id': `${base}#carmen`, name: SITE.nombre, alternateName: SITE.alias, jobTitle: 'Artista', url: base,
-    description: SITE.frase,
-    sameAs: [SITE.instagram],
+    '@type': 'Person', '@id': `${base}#carmen`, name: SITE.nombre, alternateName: ['C.delri', 'Carmen del Rio'], jobTitle: 'Pintora', url: base,
+    description: SITE.quien,
+    image: new URL(retrato.src, Astro.site).href,
+    mainEntityOfPage: new URL('/sobre-carmen/', Astro.site).href,
+    sameAs: [SITE.instagram, SITE.arquitectura],
     address: { '@type': 'PostalAddress', addressLocality: 'Madrid', addressCountry: 'ES' },
+    knowsAbout: ['Pintura acrílica con textura', 'Acuarela', 'Cuadros por encargo', 'Papelería de boda en acuarela', 'Talleres de pintura'],
+    contactPoint: { '@type': 'ContactPoint', contactType: 'Encargos', telephone: `+${SITE.whatsapp}`, url: `https://wa.me/${SITE.whatsapp}`, availableLanguage: 'es' },
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Qué ofrece Carmen del Río', itemListElement: catalogo },
   },
 ];
 if (migas.length) {

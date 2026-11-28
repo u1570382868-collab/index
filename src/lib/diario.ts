@@ -20,6 +20,8 @@ export interface Nota {
   minutos: number;
   /** Fichas de las que habla la nota: las de «obras» y las enlazadas en el texto. */
   menciona: string[];
+  /** El texto de la nota, en Markdown. */
+  texto: string;
   Content: MarkdownInstance<Record<string, any>>['Content'];
 }
 
@@ -40,7 +42,7 @@ const todas: Nota[] = Object.entries(archivos)
       slug, titulo: d.titulo, descripcion: d.descripcion, resumen: d.resumen, fecha: String(d.fecha).slice(0, 10), orden: d.orden ?? 0, categoria: d.categoria,
       portada: foto(slug, d.portada), fotos: (d.fotos ?? []).map((f: any) => foto(slug, f)),
       obras: (d.obras ?? []).map((s: string) => obraPorSlug(s)).filter(Boolean) as Obra[],
-      llamada: d.llamada ?? 'encargo', publicada: d.publicada !== false, minutos: Math.max(1, Math.round(palabras / 200)), menciona, Content: m.Content,
+      llamada: d.llamada ?? 'encargo', publicada: d.publicada !== false, minutos: Math.max(1, Math.round(palabras / 200)), menciona, texto: crudo.trim(), Content: m.Content,
     };
   })
   .sort((a, b) => (a.fecha < b.fecha ? 1 : a.fecha > b.fecha ? -1 : a.orden - b.orden));

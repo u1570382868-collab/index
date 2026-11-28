@@ -44,3 +44,5 @@ También se puede ir más lejos. [Cocktail pack](/obra/cocktail-pack/) son seis 
 Mide el ancho del sofá o del mueble que irá debajo. El cuadro, o el conjunto, queda bien cuando ocupa entre dos tercios y tres cuartos de ese ancho.
 
 Puedes [probar con el ancho de tu sofá](/encargos/que-medida-elegir/): la página te dibuja a escala las medidas que le van. Y si dudas, mándame una foto de la pared.
+
+Si tu pared es larga, mira los [cuadros grandes](/cuadros-grandes/): todos los que ocupan 120 cm o más, de más a menos.

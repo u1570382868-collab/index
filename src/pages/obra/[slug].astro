@@ -7,10 +7,11 @@ import Escala from '../../components/Escala.astro';
 import Pendiente from '../../components/Pendiente.astro';
 import ObraTarjeta from '../../components/ObraTarjeta.astro';
 import {
-  COLECCIONES, HUECO, anchoTotal, botonDe, imagenTarjeta, medidasCortas, obras, textoEstado, textoFormato, textoMedidas, textoTecnica, type Obra,
+  COLECCIONES, HUECO, anchoTotal, botonDe, esGrande, imagenTarjeta, medidasCortas, obras, textoEstado, textoFormato, textoMedidas, textoTecnica, type Obra,
 } from '../../lib/obras';
 import { MENSAJES, enviar, fechaLarga, wa } from '../../lib/site';
 import { notasDe } from '../../lib/diario';
+import { piezaDe } from '../../content/bodas';
 import { cuando, euros, faseDe, subastaViva } from '../../lib/subastas';
 
 export function getStaticPaths() {
@@ -23,6 +24,8 @@ const medidas = textoMedidas(obra);
 const estado = textoEstado(obra);
 const boton = botonDe(obra);
 const esBoda = obra.colecciones.includes('bodas');
+// Si la ficha es un ejemplo de invitación, mesero o recordatorio, enlaza con la página de esa pieza.
+const pieza = piezaDe(obra.slug);
 const esLienzo = obra.soporte === 'lienzo';
 // La primera colección de la ficha es la principal: marca las migas y el enlace de vuelta.
 const coleccion = COLECCIONES.find((c) => c.slug === obra.colecciones.find((x) => x !== 'bodas'));
@@ -186,6 +189,8 @@ const pendientes = [...obra.pendiente, ...(obra.aprobada ? [] : ['Cuando la des 
       </div>
       <p class="volver">
         {coleccion && <a class="enlace-fuerte" href={`/${coleccion.slug}/`}>Ver {coleccion.h1.toLowerCase()}</a>}
+        {esGrande(obra) && <a class="enlace-fuerte" href="/cuadros-grandes/">Ver cuadros grandes para el salón</a>}
+        {pieza && <a class="enlace-fuerte" href={`/bodas/${pieza.slug}/`}>{pieza.h1}</a>}
         {esBoda && <a class="enlace-fuerte" href="/bodas/">Ver bodas en acuarela</a>}
         <a class="enlace-fuerte" href="/obra/">Ver toda la obra</a>
       </p>

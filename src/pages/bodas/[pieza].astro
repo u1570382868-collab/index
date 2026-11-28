@@ -1,0 +1,122 @@
+---
+// Página propia de cada pieza de papelería de boda: invitaciones, meseros y seating plan, y recordatorios.
+import Base from '../../layouts/Base.astro';
+import Migas from '../../components/Migas.astro';
+import Imagen from '../../components/Imagen.astro';
+import ObraTarjeta from '../../components/ObraTarjeta.astro';
+import Dudas from '../../components/Dudas.astro';
+import NotasRelacionadas from '../../components/NotasRelacionadas.astro';
+import Pendiente from '../../components/Pendiente.astro';
+import Cierre from '../../components/Cierre.astro';
+import { PIEZAS, type Pieza } from '../../content/bodas';
+import { fotoDe, obraPorSlug, type Obra } from '../../lib/obras';
+import { wa } from '../../lib/site';
+
+export function getStaticPaths() {
+  return PIEZAS.map((pieza) => ({ params: { pieza: pieza.slug }, props: { pieza } }));
+}
+interface Props { pieza: Pieza }
+const { pieza: p } = Astro.props;
+const portada = fotoDe(p.portada.obra, p.portada.n);
+const ejemplos = p.ejemplos.map((s) => obraPorSlug(s)).filter(Boolean) as Obra[];
+const otras = PIEZAS.filter((x) => x.slug !== p.slug);
+const migas = [{ nombre: 'Bodas', href: '/bodas/' }, { nombre: p.menu, href: `/bodas/${p.slug}/` }];
+const url = new URL(`/bodas/${p.slug}/`, Astro.site).href;
+const jsonld = [{
+  '@type': 'Service', '@id': `${url}#servicio`, name: p.servicio, serviceType: p.servicio, url, description: p.descripcion,
+  provider: { '@id': `${Astro.site!.href}#carmen` },
+}];
+---
+<Base titulo={p.titulo} descripcion={p.descripcion} imagen="/compartir-bodas.jpg" imagenAlt="Una iglesia pintada en acuarela para una invitación de boda. Vuestra boda en acuarela." migas={migas} jsonld={jsonld}>
+  <div class="contenedor titulo-pagina">
+    <Migas migas={migas} />
+    <h1>{p.h1}</h1>
+  </div>
+
+  <section class="contenedor dos entrada">
+    <div class="prosa">
+      <p class="entradilla">{p.entradilla}</p>
+      {p.parrafos.map((t) => <p>{t}</p>)}
+      <div class="botones">
+        {p.compositor && <a class="boton" href="/bodas/#cuentame">Cuéntame vuestra boda</a>}
+        <a class:list={['boton', { linea: p.compositor }]} href={wa(p.mensaje)} rel="noopener" data-wa={`bodas-${p.slug}`}>Escríbeme por WhatsApp</a>
+      </div>
+      <Pendiente titulo="Por confirmar">
+        <p>{p.confirmar}</p>
+      </Pendiente>
+    </div>
+    <figure>
+      <Imagen src={portada.src} alt={portada.alt} sizes="(min-width: 60rem) 44vw, 66vw" prioridad maximo={1280} />
+    </figure>
+  </section>
+
+  <section class="banda seccion" aria-labelledby="t-lista">
+    <div class="contenedor dos">
+      <div>
+        <h2 id="t-lista">{p.lista.titulo}</h2>
+        {p.lista.intro && <p class="intro">{p.lista.intro}</p>}
+      </div>
+      <ul class="puntos" role="list">
+        {p.lista.puntos.map((x) => <li><strong>{x.t}</strong> {x.d}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  {ejemplos.length > 0 && (
+    <section class="contenedor seccion-s" aria-labelledby="t-ejemplos">
+      <h2 id="t-ejemplos" class="titulo-seccion">Ejemplos reales</h2>
+      <div class="rejilla">
+        {ejemplos.map((o) => <ObraTarjeta obra={o} />)}
+      </div>
+    </section>
+  )}
+
+  <section class="contenedor seccion-s" aria-labelledby="t-necesito">
+    <div class="dos">
+      <div>
+        <h2 id="t-necesito">Qué necesito para empezar</h2>
+        <p class="intro">Con esto os digo si llego y cuánto cuesta, por mensaje y antes de empezar.</p>
+      </div>
+      <ol class="necesito" role="list">
+        {p.necesito.map((t, i) => <li><span class="num cifras" aria-hidden="true">{i + 1}</span><span>{t}</span></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <NotasRelacionadas categorias={['Bodas']} />
+
+  <section class="contenedor seccion-s" aria-labelledby="t-dudas">
+    <h2 id="t-dudas" class="titulo-seccion">Dudas</h2>
+    <Dudas preguntas={p.dudas} todas="/preguntas-frecuentes/#bodas" />
+  </section>
+
+  <section class="contenedor seccion-s" aria-labelledby="t-otras">
+    <h2 id="t-otras" class="titulo-seccion">Más papelería de boda</h2>
+    <ul class="otras" role="list">
+      {otras.map((x) => <li><a href={`/bodas/${x.slug}/`}>{x.h1}</a></li>)}
+      <li><a href="/bodas/">Papelería de boda en acuarela</a></li>
+    </ul>
+  </section>
+
+  <Cierre titulo={p.cierre.titulo} texto={p.cierre.texto} boton="Escríbeme por WhatsApp" href={wa(p.mensaje)} origen={`bodas-${p.slug}-cierre`} segundo={{ texto: 'Papelería de boda en acuarela', href: '/bodas/' }} />
+</Base>
+
+<style>
+  .entrada { padding-top: clamp(2rem, 1rem + 3vw, 3.5rem); padding-bottom: var(--aire-s); }
+  .entrada .botones { margin-top: 0.5rem; }
+  .entrada figure { max-width: 34rem; }
+  .intro { font-size: var(--t-20); margin-top: 1rem; max-width: 26rem; }
+  .puntos { display: grid; }
+  .puntos li { padding: 1.1rem 0; border-top: 1px solid var(--linea); max-width: 40rem; }
+  .puntos li:first-child { border-top-color: var(--noche); }
+  .puntos li:last-child { border-bottom: 1px solid var(--linea); }
+  .puntos strong { font-family: var(--serif); font-variation-settings: 'opsz' 30; font-size: var(--t-20); font-weight: 440; }
+  .necesito { display: grid; }
+  .necesito li { display: grid; grid-template-columns: 3.25rem 1fr; gap: 1rem; align-items: baseline; padding: 1rem 0; border-top: 1px solid var(--linea); font-size: var(--t-20); line-height: 1.4; }
+  .necesito li:first-child { border-top-color: var(--noche); }
+  .necesito li:last-child { border-bottom: 1px solid var(--linea); }
+  .num { font-family: var(--serif); font-variation-settings: 'opsz' 72; font-size: var(--t-32); line-height: 1; color: var(--poso); font-weight: 340; }
+  .otras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 0 2rem; }
+  .otras a { display: flex; align-items: center; min-height: 3.5rem; border-bottom: 1px solid var(--linea); font-family: var(--serif); font-variation-settings: 'opsz' 30; font-size: var(--t-24); line-height: 1.2; color: var(--noche); text-decoration: none; padding-block: 0.5rem; }
+  .otras a:hover { color: var(--poso); }
+</style>

@@ -20,7 +20,9 @@ export const ENCARGOS: Pregunta[] = [
 ];
 
 export const BODAS: Pregunta[] = [
-  { p: '¿Qué pintas para una boda?', r: 'La iglesia y los lugares de vuestra boda, en acuarela. Con esas acuarelas se hacen la invitación, los meseros y los recordatorios.' },
+  { p: '¿Qué pintas para una boda?', r: 'La iglesia y los lugares de vuestra boda, en acuarela. Con esas acuarelas se hacen la invitación, los meseros y los recordatorios.', enlace: { href: '/bodas/invitaciones/', texto: 'Cómo son las invitaciones' } },
+  { p: '¿Cómo son los meseros?', r: 'Cada mesa, un lugar pintado en acuarela. Los he pintado de temática extremeña, de ciudades y monumentos, y de montañas.', enlace: { href: '/bodas/meseros-y-seating-plan/', texto: 'Ideas para nombrar las mesas' } },
+  { p: '¿Haces recordatorios de Primera Comunión?', r: 'Sí. Por delante, el niño pintado en acuarela, con su nombre y la fecha. Por detrás, una oración.', enlace: { href: '/bodas/recordatorios/', texto: 'Cómo son los recordatorios' } },
   { p: '¿Puedes pintar cualquier iglesia o lugar?', r: 'Sí, a partir de fotos. He pintado iglesias, ciudades, monumentos y paisajes.' },
   { p: '¿Con cuánto tiempo hay que pedirlo?', r: 'Cuanto antes, mejor. Dime la fecha de la boda y qué necesitáis, y te digo si llego.' },
   { p: '¿Y un cuadro como regalo de boda?', r: 'También. Es un cuadro del lugar de los novios, sobre lienzo.', enlace: { href: '/encargos/regalo-de-boda/', texto: 'Cómo se encarga' } },

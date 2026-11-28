@@ -8,6 +8,7 @@ export const SITE = {
   arquitectura: 'https://carmendelrio.vercel.app/',
   ciudad: 'Madrid',
   frase: 'Cuadros con textura y acuarelas de los lugares que te importan. Pintados a mano en Madrid.',
+  quien: 'Pintora de Madrid. Pinta por encargo desde 2022: cuadros en acrílico con textura y acuarelas. Firma como C.delri.',
 };
 
 // En Vercel, todo lo que no es producción es vista previa. En local se puede forzar con VISTA_PREVIA=0.
