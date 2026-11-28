@@ -19,27 +19,27 @@ Lo apunto siempre junto a las medidas, como en una receta. Estas son las de doce
 
 ## En 2022, harina y azúcar, y enseguida sal gorda
 
-- [Sin título (mar y cielo amarillo)](/obra/cdr-2022-02/) lleva acrílico, harina y azúcar, y mide 60 × 50 cm.
-- [Inspirado en los paisajes del desierto](/obra/inspirado-en-los-paisajes-del-desierto/) lleva acrílico, harina, azúcar y sal gorda, en tres lienzos de 60 × 90 cm.
-- [Sin título (horizonte rosa, tríptico)](/obra/cdr-2022-05/) repite la misma receta, otra vez en tres lienzos de 60 × 90 cm.
+- [Sin título (mar y cielo amarillo)](/obra/cdr-2022-02/) lleva acrílico, harina y azúcar, y mide 60 × 50 cm.
+- [Inspirado en los paisajes del desierto](/obra/inspirado-en-los-paisajes-del-desierto/) lleva acrílico, harina, azúcar y sal gorda, en tres lienzos de 60 × 90 cm.
+- [Sin título (horizonte rosa, tríptico)](/obra/cdr-2022-05/) repite la misma receta, otra vez en tres lienzos de 60 × 90 cm.
 
 ## En 2023, la misma base
 
-- [Cocktail pack](/obra/cocktail-pack/) lleva acrílico, azúcar y harina, en seis lienzos de 20 × 20 cm.
-- [Inspirado en el atardecer](/obra/inspirado-en-el-atardecer/) lleva acrílico, azúcar y harina, en dos lienzos de 30 × 30 cm.
-- [Sin título (horizonte verde)](/obra/cdr-2023-03/) lleva acrílico, harina y azúcar, y mide 100 × 70 cm.
-- [Sin título (horizonte rosa, díptico)](/obra/cdr-2023-04/) lleva acrílico, harina y azúcar, en dos lienzos de 60 × 60 cm, y fue un regalo de boda.
-- [Sin título (espuma y arena, tríptico)](/obra/cdr-2023-05/) lleva acrílico, harina y azúcar, en tres lienzos de 60 × 60 cm.
+- [Cocktail pack](/obra/cocktail-pack/) lleva acrílico, azúcar y harina, en seis lienzos de 20 × 20 cm.
+- [Inspirado en el atardecer](/obra/inspirado-en-el-atardecer/) lleva acrílico, azúcar y harina, en dos lienzos de 30 × 30 cm.
+- [Sin título (horizonte verde)](/obra/cdr-2023-03/) lleva acrílico, harina y azúcar, y mide 100 × 70 cm.
+- [Sin título (horizonte rosa, díptico)](/obra/cdr-2023-04/) lleva acrílico, harina y azúcar, en dos lienzos de 60 × 60 cm, y fue un regalo de boda.
+- [Sin título (espuma y arena, tríptico)](/obra/cdr-2023-05/) lleva acrílico, harina y azúcar, en tres lienzos de 60 × 60 cm.
 
 ## En 2024, arena y sal
 
-- [Sin título (orilla desde arriba)](/obra/cdr-2024-01/) lleva acrílico, harina y azúcar, y mide 135 × 70 cm.
-- [Sin título (atardecer malva)](/obra/cdr-2024-04/) lleva acrílico, harina y arena, mide 40 × 40 cm y es la primera receta con arena.
-- [Sin título (ola en diagonal)](/obra/cdr-2024-06/) lleva acrílico, harina y sal, mide 90 × 50 cm y fue un regalo de boda.
+- [Sin título (orilla desde arriba)](/obra/cdr-2024-01/) lleva acrílico, harina y azúcar, y mide 135 × 70 cm.
+- [Sin título (atardecer malva)](/obra/cdr-2024-04/) lleva acrílico, harina y arena, mide 40 × 40 cm y es la primera receta con arena.
+- [Sin título (ola en diagonal)](/obra/cdr-2024-06/) lleva acrílico, harina y sal, mide 90 × 50 cm y fue un regalo de boda.
 
 ## En 2025, escayola
 
-- [Cielo abierto](/obra/cielo-abierto/) lleva acrílico y escayola, mide 100 × 75 cm y fue un regalo de boda.
+- [Cielo abierto](/obra/cielo-abierto/) lleva acrílico y escayola, mide 100 × 75 cm y fue un regalo de boda.
 
 ## Lo que no cambia
 

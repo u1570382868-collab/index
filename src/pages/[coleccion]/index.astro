@@ -5,8 +5,10 @@ import Imagen from '../../components/Imagen.astro';
 import ObraTarjeta from '../../components/ObraTarjeta.astro';
 import Pendiente from '../../components/Pendiente.astro';
 import Cierre from '../../components/Cierre.astro';
-import { COLECCIONES, fotoDe, obrasDe, type Coleccion } from '../../lib/obras';
+import { COLECCIONES, CONJUNTOS, GRANDES, existe, fotoDe, obrasDe, type Coleccion } from '../../lib/obras';
 import { TEXTOS } from '../../content/colecciones';
+import { notas } from '../../lib/diario';
+import { paraCompartir } from '../../lib/compartir';
 import { wa } from '../../lib/site';
 
 export function getStaticPaths() {
@@ -17,19 +19,31 @@ const { coleccion } = Astro.props;
 const texto = TEXTOS[coleccion.slug];
 const lista = obrasDe(coleccion.slug);
 const portada = fotoDe(texto.portada.slug, texto.portada.n);
+// Al compartir la página por WhatsApp o en redes sale la foto de portada de la colección.
+const compartir = await paraCompartir(portada.src);
 const migas = [{ nombre: 'Obra', href: '/obra/' }, { nombre: coleccion.h1, href: `/${coleccion.slug}/` }];
 const otras = COLECCIONES.filter((c) => c.slug !== coleccion.slug);
+// La página de dípticos y trípticos enseña los dos formatos por separado, cada uno con su ancla.
+const esConjuntos = coleccion.slug === CONJUNTOS;
+const grupos = esConjuntos ? [
+  { id: 'dipticos', uno: 'díptico', varios: 'dípticos', obras: lista.filter((o) => o.formato === 'diptico') },
+  { id: 'tripticos', uno: 'tríptico', varios: 'trípticos', obras: lista.filter((o) => o.formato === 'triptico') },
+].filter((g) => g.obras.length > 0) : [];
+// En los datos estructurados las obras van en el mismo orden en que se ven en la página.
+const enOrden = esConjuntos ? grupos.flatMap((g) => g.obras) : lista;
+const guiaFormatos = notas.find((n) => n.slug === 'una-pieza-un-diptico-o-un-triptico');
+const otrosConjuntos = esConjuntos && existe('biblioteca-y-ayuntamiento-de-lovaina') && existe('cocktail-pack');
 const url = new URL(`/${coleccion.slug}/`, Astro.site).href;
 const jsonld = lista.length ? [{
   '@type': 'CollectionPage', '@id': `${url}#coleccion`, url, name: coleccion.h1, inLanguage: 'es',
   about: { '@id': `${Astro.site!.href}#carmen` },
   mainEntity: {
-    '@type': 'ItemList', numberOfItems: lista.length,
-    itemListElement: lista.map((o, i) => ({ '@type': 'ListItem', position: i + 1, name: o.titulo, url: new URL(`/obra/${o.slug}/`, Astro.site).href })),
+    '@type': 'ItemList', numberOfItems: enOrden.length,
+    itemListElement: enOrden.map((o, i) => ({ '@type': 'ListItem', position: i + 1, name: o.titulo, url: new URL(`/obra/${o.slug}/`, Astro.site).href })),
   },
 }] : [];
 ---
-<Base titulo={coleccion.titulo} descripcion={coleccion.descripcion} migas={migas} jsonld={jsonld}>
+<Base titulo={coleccion.titulo} descripcion={coleccion.descripcion} imagen={compartir.src} imagenAlt={portada.alt} migas={migas} jsonld={jsonld}>
   <div class="contenedor titulo-pagina">
     <Migas migas={migas} />
     <h1>{coleccion.h1}</h1>
@@ -42,8 +56,14 @@ const jsonld = lista.length ? [{
     <div class="prosa">
       <p class="entradilla">{texto.entradilla}</p>
       {texto.parrafos.map((p) => <p>{p}</p>)}
-      {coleccion.slug === 'cuadros-grandes' && (
+      {esConjuntos && grupos.length === 2 && (
+        <p>Abajo están primero <a href="#dipticos">los dípticos</a> y después <a href="#tripticos">los trípticos</a>.{guiaFormatos && <> Si dudas entre uno y otro, en el diario cuento <a href={`/diario/${guiaFormatos.slug}/`}>cómo elegir entre una pieza, un díptico o un tríptico</a>.</>}</p>
+      )}
+      {(coleccion.slug === GRANDES || esConjuntos) && (
         <p><a class="enlace-fuerte" href="/encargos/que-medida-elegir/">Prueba con el ancho de tu sofá</a></p>
+      )}
+      {(coleccion.slug === GRANDES || coleccion.slug === 'abstractos') && (
+        <p>Los cuadros de dos y de tres lienzos están reunidos en la página de <a href={`/${CONJUNTOS}/`}>dípticos y trípticos</a>.</p>
       )}
       {(coleccion.slug === 'marinas' || coleccion.slug === 'paisajes') && (
         <p>Si buscas una playa o un sitio concreto, mira <a href="/lugares/">los lugares que he pintado</a>, que están ordenados por zona.</p>
@@ -55,13 +75,28 @@ const jsonld = lista.length ? [{
     </div>
   </section>
 
-  {lista.length > 0 && (
+  {grupos.map((g) => (
+    <section class="contenedor seccion-s" id={g.id} aria-labelledby={`t-${g.id}`}>
+      <h2 id={`t-${g.id}`} class="titulo-seccion">{g.obras.length} {g.obras.length === 1 ? g.uno : g.varios}</h2>
+      <div class="rejilla">
+        {g.obras.map((o) => <ObraTarjeta obra={o} />)}
+      </div>
+    </section>
+  ))}
+
+  {!esConjuntos && lista.length > 0 && (
     <section class="contenedor seccion-s" aria-labelledby="t-obras">
       <h2 id="t-obras" class="titulo-seccion">{coleccion.slug === 'acuarelas' ? 'Acuarelas y papel' : `${lista.length} cuadros`}</h2>
       <div class="rejilla">
         {lista.map((o) => <ObraTarjeta obra={o} />)}
       </div>
     </section>
+  )}
+
+  {otrosConjuntos && (
+    <div class="contenedor aparte">
+      <p class="estrecho">Hay dos conjuntos más que no entran en esta lista. Uno son las dos acuarelas de <a href="/obra/biblioteca-y-ayuntamiento-de-lovaina/">la Biblioteca y el Ayuntamiento de Lovaina</a>, enmarcadas para un regalo de boda, y el otro son los seis lienzos de 20 × 20 cm del <a href="/obra/cocktail-pack/">Cocktail pack</a>.</p>
+    </div>
   )}
 
   <nav class="contenedor otras" aria-label="Más obra">
@@ -79,6 +114,7 @@ const jsonld = lista.length ? [{
   .entrada { padding-top: clamp(2rem, 1rem + 3vw, 3.5rem); padding-bottom: var(--aire-s); }
   .entrada figure { position: sticky; top: 2rem; }
   @media (max-width: 59.99rem) { .entrada figure { position: static; } }
+  .aparte { padding-bottom: var(--aire-s); }
   .otras { padding-block: 0 var(--aire); display: grid; gap: 0.5rem; }
   .otras ul { display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; }
   .otras a { display: inline-flex; align-items: center; min-height: 2.75rem; font-family: var(--serif); font-variation-settings: 'opsz' 30; font-size: var(--t-24); color: var(--noche); text-decoration: none; }

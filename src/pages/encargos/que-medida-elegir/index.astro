@@ -97,6 +97,7 @@ const reglas = [
     </table>
     <p class="vuelta">
       <a class="enlace-fuerte" href="/cuadros-grandes/">Ver los cuadros grandes, de 120 cm en adelante</a>
+      <a class="enlace-fuerte" href="/dipticos-y-tripticos/">Ver los dípticos y los trípticos</a>
       <a class="enlace-fuerte" href="/encargos/">Cómo funciona un encargo</a>
     </p>
   </section>
@@ -113,6 +114,8 @@ const reglas = [
     var campo = raiz.querySelector('#ancho'), lista = raiz.querySelector('[data-resultado]'), resumen = raiz.querySelector('[data-resumen]');
     var SOFA = 82, ASIENTO = 42, BRAZO = 18, AIRE = 25;
     function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    // Lo que se pinta aquí no pasa por la construcción de la web, así que las medidas se unen a mano con espacios duros.
+    function duro(t) { return String(t).replace(/(\d) × (\d)/g, '$1\u00a0×\u00a0$2').replace(/(\d) cm/g, '$1\u00a0cm'); }
     function nombre(f) { return (f.paneles === 1 ? 'Una pieza' : f.paneles === 2 ? 'Díptico' : 'Tríptico') + ' de ' + f.ancho + ' × ' + f.alto + ' cm'; }
     function conArticulo(f) { return (f.paneles === 1 ? 'una pieza' : f.paneles === 2 ? 'un díptico' : 'un tríptico') + ' de ' + f.ancho + ' × ' + f.alto + ' cm'; }
     function enlace(texto) { return 'https://wa.me/' + numero + '?text=' + encodeURIComponent(texto); }
@@ -131,7 +134,7 @@ const reglas = [
       var W = ancho();
       if (!(W >= 60 && W <= 400)) { resumen.textContent = 'Pon un ancho entre 60 y 400 cm.'; lista.innerHTML = ''; return; }
       var min = Math.round(W * 0.66 / 5) * 5, max = Math.round(W * 0.75 / 5) * 5, ideal = W * 0.7;
-      resumen.textContent = 'Para ' + W + ' cm, lo que mejor queda mide entre ' + min + ' y ' + max + ' cm de ancho.';
+      resumen.textContent = duro('Para ' + W + ' cm, lo que mejor queda mide entre ' + min + ' y ' + max + ' cm de ancho.');
       // Las que caben, de la más ajustada a la menos. Para que haya variedad: primero la mejor de cada tipo
       // (una pieza, díptico, tríptico) y después el resto, saltando las que miden casi lo mismo que una ya elegida.
       var orden = formatos.filter(function (f) { return f.total >= W * 0.5 && f.total <= W * 0.88; })
@@ -153,7 +156,7 @@ const reglas = [
       var techo = Math.max.apply(null, caben.map(function (f) { return f.alto; })) + 34;
       lista.innerHTML = caben.map(function (f) {
         var mensaje = 'Hola Carmen, busco un cuadro para encima de un mueble de ' + W + ' cm de ancho. Me encaja ' + conArticulo(f) + (f.paneles > 1 ? ', ' + f.total + ' cm en total' : '') + '.';
-        return '<li>' + dibujo(W, f, anchoLienzo, techo) + '<p class="m-nombre">' + esc(nombre(f)) + '</p><p class="nota">' + (f.paneles > 1 ? f.total + ' cm en total. ' : '') +
+        return '<li>' + dibujo(W, f, anchoLienzo, techo) + '<p class="m-nombre">' + esc(duro(nombre(f))) + '</p><p class="nota">' + (f.paneles > 1 ? duro(f.total + ' cm en total. ') : '') +
           'Como <a href="/obra/' + esc(f.slug) + '/">“' + esc(f.titulo) + '”</a>.</p><p><a class="boton linea" rel="noopener" data-wa="medidas-pedir" href="' + enlace(mensaje) + '">Pedir esta medida</a></p></li>';
       }).join('');
     }

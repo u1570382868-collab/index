@@ -69,6 +69,8 @@ h3 { font-size: var(--t-24); font-variation-settings: 'opsz' 36; line-height: 1.
 h4 { font-size: var(--t-20); font-variation-settings: 'opsz' 24; line-height: 1.25; letter-spacing: 0; font-weight: 450; }
 
 p { margin: 0; text-wrap: pretty; }
+/* Las respuestas, los puntos de una lista y los pies de foto también evitan dejar una palabra sola en la última línea. */
+li, dd, figcaption { text-wrap: pretty; }
 p + p { margin-top: 1em; }
 ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
 ul[role='list'], ol[role='list'] { list-style: none; }

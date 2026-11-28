@@ -14,7 +14,7 @@ export const TEXTOS: Record<string, TextoColeccion> = {
   'cuadros-con-textura': {
     entradilla: 'Pinto con acrílico y con cosas que hay en cualquier cocina, como harina, azúcar y sal gorda, y a veces también con arena o escayola.',
     parrafos: [
-      'El relieve de estos cuadros no es un efecto de la foto, es que la pintura abulta de verdad. La mezclo con harina y azúcar y la voy poniendo por capas, otras veces lleva sal gorda o arena, y en “Cielo abierto” usé escayola.',
+      'En estos cuadros la pintura abulta de verdad, y por eso el relieve se nota hasta en las fotos. La mezclo con harina y azúcar y la voy poniendo por capas, otras veces lleva sal gorda o arena, y en “Cielo abierto” usé escayola.',
       'Empecé así en marzo de 2022, con un lienzo de 50 × 40 cm hecho con acrílico, harina y azúcar. Ese mismo año pinté dos trípticos de 60 × 90 cm con sal gorda, uno de ellos inspirado en el desierto, y en 2024 llegaron las orillas vistas desde arriba, en las que el relieve es la espuma.',
       'En la ficha de cada cuadro están apuntados sus materiales, que según el caso son acrílico con harina y sal, acrílico con harina y arena o acrílico con escayola.',
       'Nunca me canso de añadir capas, y por eso un cuadro con textura se aprecia mejor de cerca y de lado. Siempre que puedo le hago una foto a un detalle y otra al canto, que también va pintado.',
@@ -60,17 +60,31 @@ export const TEXTOS: Record<string, TextoColeccion> = {
     cierre: { titulo: '¿Qué colores tiene tu pared?', texto: 'Con el ancho de la pared y los tonos de la habitación te propongo medida y formato.', boton: 'Cuéntame tu pared', mensaje: MENSAJES.lugar },
   },
   'cuadros-grandes': {
-    entradilla: 'Aquí están mis cuadros para una pared grande, los que miden 120 cm de ancho en adelante, ordenados de más a menos.',
+    entradilla: 'Aquí están mis cuadros para una pared grande, los que miden 120 cm de ancho en adelante, ordenados de más a menos.',
     parrafos: [
-      'Los más anchos son trípticos que ocupan 190 cm de pared. Tienen tres lienzos de 60 × 60 cm, como “Playa Os Castelos, Galicia”, o de 60 × 75 cm, como las tres piezas que pinté para una cafetería de Madrid.',
-      'De una sola pieza, el más ancho es “Orilla viva”, que mide 150 × 50 cm. “Navegar es necesario, vivir no” mide 130 × 75 cm y está colgado sobre un sofá, y “Playa de Arnía, Cantabria” mide 130 × 73 cm.',
-      'Un díptico también llena una pared, porque dos lienzos de 60 × 60 cm ocupan 125 cm contando el hueco, y dos de 80 × 80 cm ocupan 165 cm.',
-      'En cada ficha el cuadro sale dibujado a escala sobre un sofá de 200 cm, para que veas cuánto ocupa.',
+      'Los más anchos son trípticos que ocupan 190 cm de pared. Tienen tres lienzos de 60 × 60 cm, como “Playa Os Castelos, Galicia”, o de 60 × 75 cm, como las tres piezas que pinté para una cafetería de Madrid.',
+      'De una sola pieza, el más ancho es “Orilla viva”, que mide 150 × 50 cm. “Navegar es necesario, vivir no” mide 130 × 75 cm y está colgado sobre un sofá, y “Playa de Arnía, Cantabria” mide 130 × 73 cm.',
+      'Un díptico también llena una pared, porque dos lienzos de 60 × 60 cm ocupan 125 cm contando el hueco, y dos de 80 × 80 cm ocupan 165 cm.',
+      'En cada ficha el cuadro sale dibujado a escala sobre un sofá de 200 cm, para que veas cuánto ocupa.',
       'Lo habitual es que el cuadro, o el conjunto, ocupe entre dos tercios y tres cuartos del ancho del sofá.',
       'La mayoría fueron encargos y casi todos tienen ya casa. Si te gusta uno, te pinto otro a la medida de tu pared.',
     ],
     portada: { slug: 'playa-os-castelos', n: 4 },
     cierre: { titulo: '¿Cuánto mide tu pared?', texto: 'Dime el ancho del sofá o mándame una foto de la pared, y te digo qué medida le va.', boton: 'Mándame tu pared', mensaje: MENSAJES.pared },
+  },
+  'dipticos-y-tripticos': {
+    entradilla: 'Aquí están mis cuadros de dos y de tres lienzos. Así fueron mis primeros encargos, en 2022, y los sigo pintando.',
+    parrafos: [
+      'Un díptico son dos lienzos y un tríptico son tres, y se cuelgan en fila con un hueco entre uno y otro. La imagen pasa de un lienzo al siguiente, así que se miran como un solo cuadro. En “Covadonga” la gruta queda en el lienzo de la izquierda y la basílica en el de la derecha, y en “Primeros cuadros de montañas” la cordillera sigue de un lienzo a otro.',
+      'He pintado trípticos con lienzos de 60 × 60, de 60 × 75 y de 60 × 90 cm. Como cada lienzo mide 60 cm de ancho, los tres juntos ocupan 190 cm de pared contando los huecos, casi lo mismo que un sofá de tres plazas.',
+      'En los dípticos hay más variedad. El más pequeño son dos lienzos de 30 × 30 cm, que ocupan 65 cm, y el más grande son dos de 80 × 80 cm, que ocupan 165 cm. Los que más he pintado son de 60 × 60 cm, que ocupan 125 cm.',
+      'Me gusta mucho pintar los bordes de los lienzos, así que el cuadro sigue por el canto y se puede colgar sin marco.',
+      'Varios de ellos fueron regalos. El díptico del santuario de Santo André de Teixido lo encargaron los hermanos de unos novios que se habían prometido allí, “Covadonga” fue un regalo de cumpleaños y el tríptico de las montañas fue un regalo de boda.',
+      'Casi todas las fichas llevan el conjunto dibujado a escala sobre un sofá de 200 cm, con sus huecos, para que veas lo que ocupa.',
+    ],
+    portada: { slug: 'tres-piezas-para-un-cafe-de-madrid', n: 1 },
+    cierre: { titulo: '¿Dos lienzos o tres?', texto: 'Dime el ancho de la pared o del sofá y el lugar que quieres, y te propongo cuántos lienzos y de qué medida.', boton: 'Mándame tu pared', mensaje: MENSAJES.pared },
+    pendiente: 'Dime si el hueco de 5 cm entre lienzos es el que dejas tú, porque con él están hechas todas las cuentas. También faltan las medidas de “Primeros cuadros de montañas” y del díptico de Santo André de Teixido.',
   },
   acuarelas: {
     entradilla: 'Muchas de mis acuarelas las pinto del natural, en el cuaderno de viajes.',

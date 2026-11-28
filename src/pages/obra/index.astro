@@ -3,14 +3,12 @@ import Base from '../../layouts/Base.astro';
 import Migas from '../../components/Migas.astro';
 import ObraTarjeta from '../../components/ObraTarjeta.astro';
 import Pendiente from '../../components/Pendiente.astro';
-import { COLECCIONES, lienzos, obras, obrasDe, papel } from '../../lib/obras';
+import { CATALOGO, COLECCIONES, obras, obrasDe } from '../../lib/obras';
 import { MENSAJES, wa } from '../../lib/site';
 
 const migas = [{ nombre: 'Obra', href: '/obra/' }];
-const recientes = lienzos.filter((o) => o.fecha >= '2024');
-const primeros = lienzos.filter((o) => o.fecha < '2024');
-const papelSinBoda = papel.filter((o) => !o.colecciones.includes('bodas') || o.colecciones.includes('acuarelas'));
-const deBoda = papel.filter((o) => o.colecciones.includes('bodas') && !o.colecciones.includes('acuarelas'));
+// Los cuatro grupos y su orden están en lib/obras.ts, porque las fichas pasan de una a otra en ese mismo orden.
+const { recientes, primeros, papel: papelSinBoda, boda: deBoda } = CATALOGO;
 const filtros = COLECCIONES.filter((c) => obrasDe(c.slug).length > 0);
 const sinAprobar = obras.filter((o) => !o.aprobada).length;
 const url = new URL('/obra/', Astro.site).href;
@@ -65,7 +63,7 @@ const jsonld = obras.length ? [{
   {primeros.length > 0 && (
     <section class="contenedor seccion-s" aria-labelledby="t-primeros">
       <h2 id="t-primeros" class="rotulo">Primeros encargos, 2022 y 2023</h2>
-      <p class="estrecho intro">Son dípticos y trípticos de mar, de atardecer y de desierto, y con ellos empecé a mezclar el acrílico con harina, azúcar y sal gorda.</p>
+      <p class="estrecho intro">Son <a href="/dipticos-y-tripticos/">dípticos y trípticos</a> de mar, de atardecer y de desierto, y con ellos empecé a mezclar el acrílico con harina, azúcar y sal gorda.</p>
       <div class="rejilla">
         {primeros.map((o) => <ObraTarjeta obra={o} />)}
       </div>

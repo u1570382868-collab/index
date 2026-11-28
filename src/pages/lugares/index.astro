@@ -90,7 +90,7 @@ const jsonld = [{
           <div class="zona">
             <h2>{z.zona}</h2>
             <ul role="list">
-              {z.obras.map((o) => <li><a href={`/obra/${o.slug}/`}>{ETIQUETAS[o.slug] ?? datoDe(o).nombre}</a></li>)}
+              {z.obras.map((o) => <li><a href={`/obra/${o.slug}/`} data-lugar={datoDe(o).nombre}>{ETIQUETAS[o.slug] ?? datoDe(o).nombre}</a></li>)}
             </ul>
           </div>
         ))}
@@ -118,6 +118,30 @@ const jsonld = [{
   <Cierre titulo="¿Qué lugar te pinto?" texto="Dime qué sitio es y dónde lo vas a colgar." boton="Cuéntame tu lugar" href={wa(MENSAJES.lugar)} origen="lugares-cierre" segundo={{ texto: 'Cómo funciona un encargo', href: '/encargos/' }} />
 </Base>
 
+<script is:inline>
+  // Al señalar un lugar de la lista se resalta su punto en el mapa, y al señalar un punto, su nombre en la lista.
+  (function () {
+    var puntos = document.querySelectorAll('.mapa [data-lugar]'), enlaces = document.querySelectorAll('.zonas a[data-lugar]');
+    if (!puntos.length || !enlaces.length) return;
+    function marca(nombre, si) {
+      puntos.forEach(function (p) {
+        if (p.getAttribute('data-lugar') !== nombre) return;
+        p.classList.toggle('activo', si);
+        if (si && p.nextElementSibling) p.parentNode.appendChild(p); // el punto resaltado se pinta encima de sus vecinos
+      });
+      enlaces.forEach(function (a) { if (a.getAttribute('data-lugar') === nombre) a.classList.toggle('activo', si); });
+    }
+    function escucha(el) {
+      var nombre = el.getAttribute('data-lugar');
+      el.addEventListener('pointerenter', function () { marca(nombre, true); });
+      el.addEventListener('pointerleave', function () { marca(nombre, false); });
+      el.addEventListener('focus', function () { marca(nombre, true); });
+      el.addEventListener('blur', function () { marca(nombre, false); });
+    }
+    puntos.forEach(escucha); enlaces.forEach(escucha);
+  })();
+</script>
+
 <style>
   .entrada { padding-top: clamp(2rem, 1rem + 3vw, 3.5rem); padding-bottom: var(--aire-s); }
   .mapa-caja { display: grid; gap: 0.9rem; position: sticky; top: 2rem; }
@@ -127,5 +151,6 @@ const jsonld = [{
   .zona h2 { font-size: var(--t-24); margin-top: 0; }
   .zona ul { padding-left: 0; gap: 0; }
   .zona a { display: inline-block; padding-block: 0.3rem; }
+  .zona a.activo { color: var(--poso); text-decoration-thickness: 2px; }
   .intro { font-size: var(--t-20); margin-top: 1rem; max-width: 26rem; }
 </style>

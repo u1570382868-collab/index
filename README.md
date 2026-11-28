@@ -20,6 +20,7 @@ Es un sitio estático hecho con [Astro](https://astro.build). Cada obra es un ar
 | Cambiar el texto de invitaciones, meseros o recordatorios | Editar `src/content/bodas.ts`: cada pieza tiene su página en `/bodas/…` |
 | Cambiar cómo se presenta un servicio a buscadores y asistentes | Editar `src/content/guia.ts` (ver «Buscadores y asistentes con IA») |
 | Comprobar que un texto nuevo suena a Carmen | Leer «Cómo se escribe» y pasar `npm run estilo` después de `npm run build` |
+| Que un díptico o un tríptico nuevo salga en su página | Nada: basta con que la ficha diga `"formato": "diptico"` o `"triptico"`. Si cambia la medida más pequeña o la más grande, se repasa el texto de `src/content/colecciones.ts` |
 | Abrir una subasta, apuntar una puja o cerrarla | `npm run subasta -- ver` enseña las órdenes. Detalle en `src/content/subastas/LEEME.md` |
 
 ## Vista previa y web publicada
@@ -35,7 +36,8 @@ En local, `npm run dev` enseña la vista previa. Para ver la versión publicada:
 - `sitemap-index.xml` y `sitemap-imagenes.xml` se generan solos con todas las páginas y las fotos de las fichas.
 - `llms.txt` es la guía corta para asistentes con IA y `llms-full.txt` reúne todo el texto de la web en un documento. Los dos salen de las fichas, las preguntas, el diario y `src/content/guia.ts`: no se editan a mano.
 - Los datos de Carmen que leen los buscadores (nombre, firma, oficio, ciudad, contacto y servicios) están en `src/layouts/Base.astro` y se repiten, visibles, en «En pocas palabras» de `/sobre-carmen/`. Si cambia uno, se cambia en los dos sitios.
-- La colección «Cuadros grandes» no se apunta en las fichas: entran solos los lienzos que ocupan 120 cm de pared o más (`ANCHO_GRANDE` en `src/lib/obras.ts`).
+- Dos colecciones no se apuntan en las fichas, porque salen solas de sus datos. En «Cuadros grandes» entran los lienzos que ocupan 120 cm de pared o más (`ANCHO_GRANDE` en `src/lib/obras.ts`), y en «Dípticos y trípticos», los lienzos cuyo formato es díptico o tríptico (`esConjunto`).
+- Cada ficha lleva al final el paso a la anterior y a la siguiente, en el mismo orden en que salen en `/obra/` (`CATALOGO` en `src/lib/obras.ts`).
 - La web está dada de alta en Google Search Console con la cuenta de Pelayo. Google comprueba que es nuestra con el código `BUSCADORES.google` de `src/lib/site.ts` y con el archivo `public/google….html`. Si se borra cualquiera de los dos, hay que volver a verificarla.
 - Bing y los buscadores que usan IndexNow se avisan con `npm run indexnow`, que les manda las páginas del sitemap ya publicado. La clave es el archivo de texto de `public/` que se llama igual que su contenido y tampoco se borra. Con `npm run indexnow -- /ruta/` se avisa solo de una página nueva o cambiada.
 - `www.cdelri.art` redirige a `cdelri.art`. Está configurado en los dominios del proyecto de Vercel, no en el código.
@@ -46,7 +48,7 @@ En local, `npm run dev` enseña la vista previa. Para ver la versión publicada:
 
 ```
 src/content/obras/        Una ficha por obra (datos)
-src/content/colecciones.ts  Textos de las seis colecciones
+src/content/colecciones.ts  Textos de las siete colecciones
 src/content/bodas.ts      Invitaciones, meseros y recordatorios: el texto de cada página
 src/content/guia.ts       Los servicios en una línea, para llms.txt, llms-full.txt y los datos estructurados
 src/content/lugares.ts    Zonas, coordenadas y contorno del mapa de la página de lugares
@@ -63,6 +65,7 @@ src/lib/obras.ts          Cómo se leen y ordenan las fichas
 src/lib/subastas.ts       Cómo se leen las subastas, sus fases y sus fechas
 src/styles/base.css       Colores, tipografías y espacios
 public/                   Icono, imagen para compartir, vídeo y los dos archivos de verificación de buscadores
+scripts/                  Las órdenes de mantenimiento (pendientes, subasta, estilo, indexnow) y espacios.mjs, que al construir une las medidas con espacios duros
 ```
 
 ## Una ficha, campo a campo
@@ -123,6 +126,7 @@ Los textos tienen que leerse como los escribiría Carmen a mano, no como un anun
 - Los títulos de los cuadros van entre comillas inglesas, “así”, como los escribe Carmen.
 - Solo hechos que Carmen haya contado o que estén en una ficha. Cuando se cita algo que ella escribió, se dice dónde y cuándo.
 - Los títulos de las páginas terminan en « | Carmen del Río».
+- Las medidas, los importes y el teléfono se escriben con espacios normales, como «60 × 60 cm» o «190 €». Al construir la web se unen solos con espacios duros para que no se partan entre dos líneas, así que no hay que teclearlos.
 
 Después de `npm run build`, `npm run estilo` avisa si se ha colado algún dos puntos, punto y coma o raya en el texto de la web.
 
@@ -130,7 +134,7 @@ Después de `npm run build`, `npm run estilo` avisa si se ha colado algún dos p
 
 - Aviso legal y condiciones de venta: necesitan los datos de la titular y la revisión de una asesoría.
 - Precios «desde», plazos y forma de pago.
-- Diario de estudio.
+- Más notas del diario contadas por Carmen.
 - De los talleres: precio, tamaño de grupo, duración y fotos reales.
 - Panel para que Carmen publique sin tocar archivos.
 - Medición de visitas y de clics en WhatsApp.

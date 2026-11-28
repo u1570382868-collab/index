@@ -1,5 +1,4 @@
 ---
-import { getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Migas from '../../components/Migas.astro';
 import Imagen from '../../components/Imagen.astro';
@@ -10,6 +9,7 @@ import { HUECO, anchoTotal, imagenTarjeta, tecnicaYMedidas, textoMedidas, textoT
 import {
   cuando, cuandoCorto, cuandoPartes, cuantasPujas, dia, enlaceAvisoApertura, enlacePuja, euros, faseDe, masAlta, minima, plantillaPuja, subastas, type Subasta,
 } from '../../lib/subastas';
+import { paraCompartir } from '../../lib/compartir';
 import { MENSAJES, SITE, wa } from '../../lib/site';
 
 export function getStaticPaths() {
@@ -34,7 +34,7 @@ const base = `“${o.titulo}”, ${hechos.charAt(0).toLowerCase()}${hechos.slice
 const descripcion = [`${base} Pujas por WhatsApp, sin registro.`, `${base} Pujas por WhatsApp.`, base].find((d) => d.length <= 165) ?? base;
 
 const deTarjeta = imagenTarjeta(o);
-const compartir = await getImage({ src: deTarjeta.src, width: Math.min(deTarjeta.src.width, 1200), format: 'jpg', quality: 86 });
+const compartir = await paraCompartir(deTarjeta.src);
 const migas = [{ nombre: 'Subastas', href: '/subastas/' }, { nombre: o.titulo, href: `/subastas/${s.slug}/` }];
 
 const url = new URL(`/subastas/${s.slug}/`, Astro.site).href;
