@@ -61,6 +61,7 @@ h1, h2, h3, h4 {
   letter-spacing: -0.012em;
   margin: 0;
   text-wrap: balance;
+  font-variant-numeric: lining-nums;
 }
 h1 { font-size: var(--t-84); }
 h2 { font-size: var(--t-44); }
