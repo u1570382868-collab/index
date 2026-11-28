@@ -6,7 +6,7 @@ import Imagen from '../../components/Imagen.astro';
 import Escala from '../../components/Escala.astro';
 import Pendiente from '../../components/Pendiente.astro';
 import Cierre from '../../components/Cierre.astro';
-import { HUECO, anchoTotal, imagenTarjeta, medidasCortas, textoMedidas, textoTecnica } from '../../lib/obras';
+import { HUECO, anchoTotal, imagenTarjeta, tecnicaYMedidas, textoMedidas, textoTecnica } from '../../lib/obras';
 import {
   cuando, cuandoCorto, cuandoPartes, cuantasPujas, dia, enlaceAvisoApertura, enlacePuja, euros, faseDe, masAlta, minima, plantillaPuja, subastas, type Subasta,
 } from '../../lib/subastas';
@@ -23,7 +23,7 @@ const alta = masAlta(s);
 const min = minima(s);
 const [principal, ...resto] = o.imagenes;
 const medidas = textoMedidas(o);
-const hechos = [textoTecnica(o), medidasCortas(o)].filter(Boolean).join(', ');
+const hechos = tecnicaYMedidas(o);
 const nombre = `${o.titulo} (${o.referencia})`;
 const abre = cuandoPartes(s.abre);
 const cierra = cuandoPartes(s.cierra);

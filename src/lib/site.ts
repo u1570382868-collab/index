@@ -68,6 +68,13 @@ export const faq = (url: string, dudas: { p: string; r: string }[]) => ({
   mainEntity: dudas.map((d) => ({ '@type': 'Question', name: d.p, acceptedAnswer: { '@type': 'Answer', text: d.r } })),
 });
 
+const NUMEROS = ['cero', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince', 'dieciséis', 'diecisiete', 'dieciocho', 'diecinueve', 'veinte'];
+/** Un número pequeño escrito con letras, como lo escribiría una persona. A partir de veinte va en cifras. Para «un lienzo» o «una pieza» se pasa la forma del uno. */
+export const enLetras = (n: number, uno = 'uno') => (n === 1 ? uno : NUMEROS[n] ?? String(n));
+
+/** Una lista dentro de una frase, «a, b y c». */
+export const enumera = (v: string[]) => (v.length > 1 ? `${v.slice(0, -1).join(', ')} y ${v[v.length - 1]}` : v[0] ?? '');
+
 /** Fecha larga en español a partir de AAAA-MM-DD. */
 export function fechaLarga(iso: string): string {
   const meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];

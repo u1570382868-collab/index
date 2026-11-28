@@ -1,13 +1,12 @@
 ---
 import Imagen from './Imagen.astro';
 import type { Obra } from '../lib/obras';
-import { HUECO, anchoTotal, estadoCorto, imagenTarjeta, medidasCortas, textoTecnica } from '../lib/obras';
+import { HUECO, anchoTotal, estadoCorto, imagenTarjeta, tecnicaYMedidas } from '../lib/obras';
 import { VISTA_PREVIA } from '../lib/site';
 
 interface Props { obra: Obra; sizes?: string; prioridad?: boolean; nivel?: 'h2' | 'h3' }
 const { obra, sizes = '(min-width: 72rem) 24rem, (min-width: 40rem) 46vw, 34vw', prioridad = false, nivel = 'h3' } = Astro.props;
 const img = imagenTarjeta(obra);
-const medidas = medidasCortas(obra);
 const estado = estadoCorto(obra);
 const Titulo = nivel;
 const m = obra.soporte === 'lienzo' ? obra.medidas : null;
@@ -22,7 +21,7 @@ const lienzo = 200;
   <div class="texto">
     <div>
       <Titulo class="titulo"><a href={`/obra/${obra.slug}/`}>{obra.titulo}</a></Titulo>
-      <p class="nota cifras">{[textoTecnica(obra), medidas].filter(Boolean).join(', ')}</p>
+      <p class="nota cifras">{tecnicaYMedidas(obra)}</p>
       <p class="nota">{[obra.anio, estado].filter(Boolean).join('. ')}</p>
       {VISTA_PREVIA && obra.provisional && <p class="nota provisional">Título provisional</p>}
     </div>

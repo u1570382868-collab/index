@@ -1,10 +1,11 @@
 import type { APIRoute } from 'astro';
-import { obras } from '../lib/obras';
+import { obras, paraMenores } from '../lib/obras';
 
 // Mapa de imágenes para buscadores: cada ficha con sus fotos originales, las mismas que se abren al ampliar.
+// Las piezas hechas para niños se quedan fuera.
 export const GET: APIRoute = ({ site }) => {
   const u = (ruta: string) => new URL(ruta, site).href;
-  const urls = obras.map((o) => [
+  const urls = obras.filter((o) => !paraMenores(o)).map((o) => [
     '  <url>',
     `    <loc>${u(`/obra/${o.slug}/`)}</loc>`,
     ...o.imagenes.map((i) => `    <image:image><image:loc>${u(i.src.src)}</image:loc></image:image>`),

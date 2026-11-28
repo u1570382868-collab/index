@@ -1,10 +1,11 @@
 import type { APIRoute } from 'astro';
 import { PIEZAS } from '../content/bodas';
 import { SERVICIOS, SUBASTAS } from '../content/guia';
+import { LUGARES, OTROS, ZONAS } from '../content/lugares';
 import { TEMAS } from '../content/preguntas';
 import { fechaNota, notas } from '../lib/diario';
 import { medidasCortas, obras, textoEstado, textoTecnica } from '../lib/obras';
-import { SITE } from '../lib/site';
+import { SITE, enumera } from '../lib/site';
 import { dia, vivas } from '../lib/subastas';
 
 // El texto de la web en un solo documento, para asistentes con IA: los datos de Carmen, qué ofrece, las preguntas, las notas del diario y las obras.
@@ -12,8 +13,11 @@ import { dia, vivas } from '../lib/subastas';
 export const GET: APIRoute = ({ site }) => {
   const u = (ruta: string) => new URL(ruta, site).href;
   const punto = (t: string) => (/[.!?…”]$/.test(t) ? t : `${t}.`);
-  /** Enumera como en una frase, con comas y una «y» al final. */
-  const enumera = (v: string[]) => (v.length > 1 ? `${v.slice(0, -1).join(', ')} y ${v[v.length - 1]}` : v[0] ?? '');
+  // Los lugares pintados, por zona, sacados del campo «lugar» de las fichas.
+  const conLugar = [...new Set(obras.filter((o) => o.lugar).map((o) => o.lugar!))];
+  const porZona = [...ZONAS, OTROS]
+    .map((zona) => ({ zona, nombres: [...new Set(conLugar.filter((l) => (LUGARES[l]?.zona ?? OTROS) === zona).map((l) => LUGARES[l]?.nombre ?? l))] }))
+    .filter((z) => z.nombres.length > 0);
   const reales = vivas.filter((s) => !s.ejemplo);
   const lineas: string[] = [
     `# ${SITE.nombre}, el texto de cdelri.art`,
@@ -70,10 +74,17 @@ export const GET: APIRoute = ({ site }) => {
       n.texto.replace(/^(#+) /gm, '##$1 ').replace(/\]\(\//g, `](${u('/')}`),
       '',
     ]),
+    '## Lugares pintados',
+    '',
+    `Los sitios con nombre que ha pintado Carmen están en ${u('/lugares/')}, ordenados por zona y en un mapa.`,
+    '',
+    ...porZona.map((z) => `- ${z.zona}: ${enumera(z.nombres)}.`),
+    '',
     '## Obras',
     '',
     ...obras.map((o) => {
-      const datos = [o.referencia, textoTecnica(o), medidasCortas(o), o.anio, o.lugar, o.ocasion, textoEstado(o)].filter(Boolean).join('. ');
+      const medidas = medidasCortas(o);
+      const datos = [o.referencia, textoTecnica(o), medidas && medidas.charAt(0).toUpperCase() + medidas.slice(1), o.anio, o.lugar, o.ocasion, textoEstado(o)].filter(Boolean).join('. ');
       return `- [${o.titulo}](${u(`/obra/${o.slug}/`)}). ${datos}.${o.historia ? ` ${punto(o.historia.replace(/\s*\n+\s*/g, ' '))}` : ''}`;
     }),
     '',
