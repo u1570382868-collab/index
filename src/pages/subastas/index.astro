@@ -16,18 +16,18 @@ const migas = [{ nombre: 'Subastas', href: '/subastas/' }];
 
 const pasos = [
   { titulo: 'Miras el cuadro', texto: 'En su página están las fotos, las medidas, el precio de salida y el día de cierre.' },
-  { titulo: 'Pujas por WhatsApp', texto: 'Escribes tu importe y el botón abre WhatsApp con el mensaje hecho. Lo mandas tú.' },
+  { titulo: 'Pujas por WhatsApp', texto: 'Escribes tu importe, el botón abre WhatsApp con el mensaje ya hecho y lo mandas tú.' },
   { titulo: 'Te confirmo la puja', texto: 'Te doy un número de paleta y tu puja sale en el marcador de la subasta.' },
   { titulo: 'Al cierre gana la puja más alta', texto: 'Le escribo a quien gana para acordar el pago y la entrega.' },
 ];
 
 const normas = [
-  { titulo: 'Cada subasta lleva sus datos a la vista.', texto: 'Precio de salida, cuánto hay que subir como mínimo, día y hora de cierre, y cómo se paga y se entrega.' },
-  { titulo: 'Se puja por WhatsApp y sin registro.', texto: 'Tu puja vale cuando te la confirmo. Hay que ser mayor de edad.' },
-  { titulo: 'Gana la puja más alta confirmada antes del cierre.', texto: 'Cuenta la hora a la que me llega tu mensaje. Si dos pujas son iguales, vale la primera.' },
-  { titulo: 'El precio es tu puja.', texto: 'No hay comisiones. Si el cuadro viaja, el envío se suma y lo pone la subasta.' },
-  { titulo: 'Pujar compromete.', texto: 'Si ganas, el cuadro es tuyo por ese importe. Puja solo si lo quieres de verdad.' },
-  { titulo: 'Tu nombre no sale.', texto: 'En la web se ven el importe, la hora y un número de paleta. Nada más.' },
+  { titulo: 'Cada subasta lleva sus datos a la vista.', texto: 'Son el precio de salida, cuánto hay que subir como mínimo, el día y la hora de cierre, y cómo se paga y se entrega el cuadro.' },
+  { titulo: 'Se puja por WhatsApp y sin registro.', texto: 'Tu puja vale cuando yo te la confirmo, y para pujar hay que ser mayor de edad.' },
+  { titulo: 'Gana la puja más alta confirmada antes del cierre.', texto: 'Cuenta la hora a la que me llega tu mensaje y, si dos pujas son iguales, vale la que llegó primero.' },
+  { titulo: 'El precio es tu puja.', texto: 'No cobro comisiones y, si el cuadro hay que enviarlo, el envío se suma al precio y su importe viene indicado en la subasta.' },
+  { titulo: 'Pujar es un compromiso.', texto: 'Si ganas, el cuadro es tuyo por ese importe, así que puja solo si lo quieres de verdad.' },
+  { titulo: 'Tu nombre no aparece en la web.', texto: 'Solo se ven el importe, la hora y un número de paleta.' },
 ];
 
 
@@ -38,8 +38,8 @@ const resultado = (s: (typeof cerradas)[number]) => {
 };
 ---
 <Base
-  titulo="Subastas online de cuadros originales · Carmen del Río"
-  descripcion="Subastas online de cuadros originales de Carmen del Río. Precio de salida, cierre con fecha y pujas por WhatsApp, sin registro ni comisiones."
+  titulo="Subastas online de cuadros originales | Carmen del Río"
+  descripcion="Subastas online de cuadros originales de Carmen del Río, con precio de salida y fecha de cierre. Se puja por WhatsApp, sin registro y sin comisiones."
   imagen="/compartir-subastas.jpg"
   imagenAlt="Lienzos de Carmen del Río en su estudio. Subastas de cuadros originales."
   migas={migas}
@@ -51,8 +51,8 @@ const resultado = (s: (typeof cerradas)[number]) => {
 
   <section class="contenedor dos entrada">
     <div class="prosa">
-      <p class="entradilla">Un cuadro, un precio de salida y una fecha de cierre. Pujas por WhatsApp y gana la puja más alta.</p>
-      <p>Aquí saco a subasta cuadros originales, pintados y firmados por mí. Sin registro y sin comisiones: el precio final es la puja que gana.</p>
+      <p class="entradilla">Cada subasta es de un cuadro, con un precio de salida y una fecha de cierre. Pujas por WhatsApp y gana la puja más alta.</p>
+      <p>Aquí saco a subasta cuadros originales, pintados y firmados por mí. No hay registro ni comisiones, así que el precio final es la puja que gana.</p>
       {vivas.length === 0 && (
         <div class="vacio">
           <p><strong>Ahora no hay ninguna subasta abierta.</strong></p>
@@ -67,7 +67,7 @@ const resultado = (s: (typeof cerradas)[number]) => {
       </div>
     </div>
     <figure class="estudio">
-      <Imagen src={estudio} alt="Lienzos apoyados en una balda y contra la pared: montañas nevadas, mares y una orilla con veleros" sizes="(min-width: 60rem) 36vw, 66vw" prioridad maximo={1280} />
+      <Imagen src={estudio} alt="Lienzos apoyados en una balda y contra la pared, con montañas nevadas, mares y una orilla con veleros" sizes="(min-width: 60rem) 36vw, 66vw" prioridad maximo={1280} />
       <figcaption class="nota">Lienzos en mi estudio.</figcaption>
     </figure>
   </section>
@@ -86,7 +86,7 @@ const resultado = (s: (typeof cerradas)[number]) => {
     <div class="dos">
       <div>
         <h2 id="t-como">Cómo se puja</h2>
-        <p class="intro">Cuatro pasos. No hay que registrarse ni dejar una tarjeta.</p>
+        <p class="intro">Son cuatro pasos, y no hay que registrarse ni dejar una tarjeta.</p>
       </div>
       <Pasos pasos={pasos} />
     </div>
@@ -103,7 +103,7 @@ const resultado = (s: (typeof cerradas)[number]) => {
           {normas.map((n) => <li><strong>{n.titulo}</strong> {n.texto}</li>)}
         </ul>
         <Pendiente titulo="Normas propuestas, por confirmar">
-          <p>Las he escrito yo para que la subasta funcione por WhatsApp. Cámbialas si alguna no te encaja. Para abrir la primera faltan: qué cuadro sale, precio de salida, cuánto se sube como mínimo, día y hora de apertura y de cierre, cómo se paga y en qué plazo, entrega o envío y quién lo paga, y qué pasa si alguien quiere devolverlo.</p>
+          <p>Las he escrito yo para que la subasta funcione por WhatsApp. Cámbialas si alguna no te encaja. Para abrir la primera faltan estos datos, qué cuadro sale, precio de salida, cuánto se sube como mínimo, día y hora de apertura y de cierre, cómo se paga y en qué plazo, entrega o envío y quién lo paga, y qué pasa si alguien quiere devolverlo.</p>
         </Pendiente>
       </div>
     </div>
@@ -129,7 +129,7 @@ const resultado = (s: (typeof cerradas)[number]) => {
     <Dudas preguntas={SUBASTAS} todas="/preguntas-frecuentes/" />
   </section>
 
-  <Cierre titulo="¿Te aviso de la próxima subasta?" texto="Un mensaje y te escribo el día que abra." boton="Avísame" href={wa(MENSAJES.subasta)} origen="subastas-cierre" segundo={{ texto: 'Ver la obra', href: '/obra/' }} />
+  <Cierre titulo="¿Te aviso de la próxima subasta?" texto="Mándame un mensaje y te escribo el día que abra." boton="Avísame" href={wa(MENSAJES.subasta)} origen="subastas-cierre" segundo={{ texto: 'Ver la obra', href: '/obra/' }} />
 </Base>
 
 <style>

@@ -7,8 +7,8 @@ export const SITE = {
   instagram: 'https://www.instagram.com/c.delri/',
   arquitectura: 'https://carmendelrio.vercel.app/',
   ciudad: 'Madrid',
-  frase: 'Cuadros con textura y acuarelas de los lugares que te importan. Pintados a mano en Madrid.',
-  quien: 'Pintora de Madrid. Pinta por encargo desde 2022: cuadros en acrílico con textura y acuarelas. Firma como C.delri.',
+  frase: 'Cuadros con textura y acuarelas por encargo, pintados a mano en Madrid.',
+  quien: 'Pintora de Madrid que firma como C.delri. Desde 2022 pinta por encargo cuadros en acrílico con textura y acuarelas.',
 };
 
 // En Vercel, todo lo que no es producción es vista previa. En local se puede forzar con VISTA_PREVIA=0.
@@ -24,25 +24,25 @@ export function wa(mensaje: string): string {
 export const enviar = (texto: string) => `https://wa.me/?text=${encodeURIComponent(texto)}`;
 
 export const MENSAJES = {
-  lugar: 'Hola Carmen, quiero encargarte un cuadro. Lugar o motivo: … Para cuándo: … Dónde irá: … Presupuesto aproximado: …',
-  boda: 'Hola Carmen, nos casamos el … en … Nos interesan: invitaciones, meseros, recordatorios.',
-  regaloBoda: 'Hola Carmen, quiero regalar un cuadro por una boda. El lugar es … La boda es el … Presupuesto aproximado: …',
-  acuarela: 'Hola Carmen, quiero encargarte una acuarela. Lugar o motivo: … Para cuándo: … ¿Enmarcada?: …',
+  lugar: 'Hola Carmen, quiero encargarte un cuadro de … Lo necesitaría para … y lo voy a colgar en …',
+  boda: 'Hola Carmen, nos casamos el … en … y nos interesan las invitaciones, los meseros y los recordatorios en acuarela.',
+  regaloBoda: 'Hola Carmen, quiero regalar un cuadro por una boda. El lugar es … y la boda es el …',
+  acuarela: 'Hola Carmen, quiero encargarte una acuarela de … y la necesitaría para …',
   taller: 'Hola Carmen, quiero organizar un taller de pintura en casa. Somos … personas, sería hacia el … y celebramos …',
   subasta: 'Hola Carmen, avísame cuando abras la próxima subasta.',
   obraNueva: 'Hola Carmen, avísame cuando tengas cuadros disponibles.',
   pared: 'Hola Carmen, te mando una foto de la pared para que me digas qué medida de cuadro le va. Mide … cm de ancho.',
   general: 'Hola Carmen, te escribo desde tu web.',
-  parecido: (titulo: string) => `Hola Carmen, he visto ${entreComillas(titulo)} y me gustaría un encargo parecido. Te cuento:`,
+  parecido: (titulo: string) => `Hola Carmen, he visto ${entreComillas(titulo)} y me gustaría encargarte un cuadro parecido.`,
   interesa: (titulo: string) => `Hola Carmen, me interesa ${entreComillas(titulo)}. ¿Sigue disponible?`,
   avisame: (titulo: string) => `Hola Carmen, avísame si ${entreComillas(titulo)} vuelve a estar disponible.`,
   pregunta: (titulo: string) => `Hola Carmen, he visto ${entreComillas(titulo)} en tu web y quería preguntarte por ella.`,
 };
 
-/** «Título» (CDR-2025-06): las comillas rodean solo el título, no la referencia. */
+/** “Título” (CDR-2025-06), con las comillas solo alrededor del título y la referencia fuera. */
 function entreComillas(nombre: string): string {
   const m = nombre.match(/^(.*) \((CDR-\d{4}-\d{2})\)$/);
-  return m ? `«${m[1]}» (${m[2]})` : `«${nombre}»`;
+  return m ? `“${m[1]}” (${m[2]})` : `“${nombre}”`;
 }
 
 export const MENU = [

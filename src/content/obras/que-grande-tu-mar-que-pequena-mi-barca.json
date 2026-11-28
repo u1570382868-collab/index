@@ -27,7 +27,7 @@
     {
       "archivo": "que-grande-tu-mar-que-pequena-mi-barca-01.jpg",
       "tipo": "obra",
-      "alt": "Díptico: una barca roja varada en la arena frente a un mar gris y abierto, bajo un cielo de nubes",
+      "alt": "Díptico con una barca roja varada en la arena frente a un mar gris y abierto, bajo un cielo de nubes",
       "pie": null
     },
     {
@@ -55,7 +55,7 @@
   "aprobada": true,
   "pendiente": [
     "Confirma que 60 × 80 cm es la medida de cada lienzo.",
-    "En el canto lo escribiste sin tildes. ¿En la web lo quieres igual o «Qué grande Tu mar, qué pequeña mi barca»?",
+    "En el canto lo escribiste sin tildes. ¿En la web lo quieres igual o “Qué grande Tu mar, qué pequeña mi barca”?",
     "Si quien lo encargó te deja, cuenta por qué eligió esa frase."
   ]
 }

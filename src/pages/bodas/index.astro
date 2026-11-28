@@ -25,10 +25,10 @@ const flores = fotoDe('flores-en-acuarela', 2);
 const comunion = fotoDe('recordatorios-de-primera-comunion', 1);
 
 const campos: Campo[] = [
-  { id: 'fecha', etiqueta: 'Fecha', pregunta: '¿Cuándo os casáis?' },
-  { id: 'lugar', etiqueta: 'Iglesia y celebración', pregunta: '¿Dónde? La iglesia y el sitio de la celebración' },
-  { id: 'que', etiqueta: 'Nos interesa', pregunta: '¿Qué necesitáis?', opciones: ['Invitaciones', 'Meseros', 'Seating plan', 'Recordatorios', 'Otra papelería'] },
-  { id: 'cuantos', etiqueta: 'Invitados o mesas', pregunta: '¿Cuántos invitados o mesas, más o menos?' },
+  { id: 'fecha', etiqueta: 'Fecha', frase: 'Nos casamos ….', pregunta: '¿Cuándo os casáis?', ayuda: 'Por ejemplo, el 14 de junio.' },
+  { id: 'lugar', etiqueta: 'Iglesia y celebración', frase: 'La boda es en ….', pregunta: '¿Dónde son la boda y la celebración?', ayuda: 'La iglesia y el sitio donde lo celebráis.' },
+  { id: 'que', etiqueta: 'Nos interesa', frase: 'Nos interesan ….', pregunta: '¿Qué necesitáis?', opciones: ['Invitaciones', 'Meseros', 'Seating plan', 'Recordatorios', 'Otra papelería'] },
+  { id: 'cuantos', etiqueta: 'Invitados o mesas', frase: 'Calculamos ….', pregunta: '¿Cuántos invitados o mesas, más o menos?', ayuda: 'Por ejemplo, 150 invitados y 15 mesas.' },
 ];
 const enlace = (slug: string, texto: string) => (existe(slug) ? { href: `/obra/${slug}/`, texto } : null);
 const url = new URL('/bodas/', Astro.site).href;
@@ -43,8 +43,8 @@ const jsonld = [{
 }];
 ---
 <Base
-  titulo="Papelería de boda en acuarela: invitaciones y meseros · Carmen del Río"
-  descripcion="Papelería de boda pintada a mano: invitaciones originales con vuestra iglesia en acuarela, meseros y recordatorios. También recordatorios de comunión."
+  titulo="Papelería de boda en acuarela, invitaciones y meseros | Carmen del Río"
+  descripcion="Pinto en acuarela la papelería de vuestra boda, con invitaciones originales de vuestra iglesia, meseros y recordatorios. También hago recordatorios de comunión."
   imagen="/compartir-bodas.jpg"
   imagenAlt="Una iglesia pintada en acuarela para una invitación de boda. Vuestra boda en acuarela."
   migas={migas}
@@ -67,8 +67,8 @@ const jsonld = [{
   <section class="contenedor seccion-s bloque" id="invitaciones" aria-labelledby="t-inv">
     <div class="bloque-texto prosa">
       <h2 id="t-inv">Invitaciones</h2>
-      <p>La acuarela de vuestra iglesia y, si queréis, la del sitio de la celebración.</p>
-      <p>Para una boda en Madrid pinté la parroquia de Santa Bárbara y la escalera del Real Casino. Para otra, en El Puerto de Santa María, la Iglesia Prioral: la invitación era un tríptico y, al cerrarla, las dos hojas formaban la fachada. Iba en sobre verde, con los nombres impresos.</p>
+      <p>En la invitación va la acuarela de vuestra iglesia y, si queréis, también la del sitio de la celebración.</p>
+      <p>Para una boda en Madrid pinté la parroquia de Santa Bárbara y la escalera del Real Casino. Para otra, en El Puerto de Santa María, pinté la Iglesia Prioral en una invitación en tríptico que, al cerrarse, formaba la fachada con sus dos hojas, y que iba en un sobre verde con los nombres impresos.</p>
       <ul class="fichas" role="list">
         <li><a class="enlace-fuerte" href="/bodas/invitaciones/">Todo sobre las invitaciones de boda en acuarela</a></li>
         {[enlace('invitacion-iglesia-prioral', 'Ver la invitación de la Iglesia Prioral'), enlace('invitacion-santa-barbara-real-casino', 'Ver Santa Bárbara y el Real Casino')].filter(Boolean).map((e) => (
@@ -86,8 +86,8 @@ const jsonld = [{
   <section class="contenedor seccion-s bloque alreves" id="meseros" aria-labelledby="t-mes">
     <div class="bloque-texto prosa">
       <h2 id="t-mes">Meseros y seating plan</h2>
-      <p>Cada mesa, un lugar. Los he pintado de temática extremeña, con Cáceres, Zafra, las migas y el jamón ibérico. De ciudades y monumentos. Y de montañas.</p>
-      <p>Los de ciudades y los de montañas los hacemos entre dos: Almas de Norte y yo.</p>
+      <p>En los meseros cada mesa lleva el nombre de un lugar y su acuarela. Los he pintado de temática extremeña, con Cáceres, Zafra, las migas y el jamón ibérico, y también de ciudades y monumentos y de montañas.</p>
+      <p>Los de ciudades y los de montañas los hacemos entre Almas de Norte y yo.</p>
       <ul class="fichas" role="list">
         <li><a class="enlace-fuerte" href="/bodas/meseros-y-seating-plan/">Todo sobre los meseros y el seating plan</a></li>
         {[enlace('meseros-de-tematica-extremena', 'Ver los meseros extremeños'), enlace('meseros-y-recordatorios-de-ciudades', 'Ver los meseros de ciudades')].filter(Boolean).map((e) => (
@@ -106,9 +106,9 @@ const jsonld = [{
   <section class="contenedor seccion-s bloque" id="recordatorios" aria-labelledby="t-rec">
     <div class="bloque-texto prosa">
       <h2 id="t-rec">Recordatorios y más papelería</h2>
-      <p>Recordatorios de boda con ciudades, monumentos y paisajes.</p>
-      <p>Y de Primera Comunión: el niño pintado de monaguillo por delante, con su nombre y la fecha, y una oración por detrás.</p>
-      <p>Con las mismas acuarelas sale lo que haga falta: programas, menús, flores para decorar el papel.</p>
+      <p>Los recordatorios de boda llevan ciudades, monumentos y paisajes.</p>
+      <p>También los hago de Primera Comunión, con el niño pintado de monaguillo por delante, junto a su nombre y la fecha, y una oración por detrás.</p>
+      <p>Con las mismas acuarelas se puede hacer el resto de la papelería, como los programas, los menús o unas flores para decorar el papel.</p>
       <ul class="fichas" role="list">
         <li><a class="enlace-fuerte" href="/bodas/recordatorios/">Todo sobre los recordatorios de comunión y de boda</a></li>
         {[enlace('recordatorios-de-primera-comunion', 'Ver los recordatorios de Primera Comunión'), enlace('flores-en-acuarela', 'Ver las flores en acuarela')].filter(Boolean).map((e) => (
@@ -127,16 +127,16 @@ const jsonld = [{
     <div class="contenedor dos">
       <div>
         <h2 id="t-cuentame">Cuéntame vuestra boda</h2>
-        <p class="intro">Fecha, lugares y qué necesitáis. Con eso os digo cómo lo haríamos.</p>
+        <p class="intro">Decidme la fecha, los lugares y qué necesitáis, y con eso os cuento cómo lo haríamos.</p>
         <figure class="proceso-foto">
           <Imagen src={proceso.src} alt={proceso.alt} sizes="(min-width: 60rem) 30vw, 60vw" maximo={960} />
           <figcaption class="nota">Santa Bárbara y el Real Casino, a medio pintar.</figcaption>
         </figure>
       </div>
       <div>
-        <Compositor saludo="Hola Carmen, nos casamos y nos gustaría la papelería en acuarela." campos={campos} origen="bodas-compositor" respaldo={MENSAJES.boda} />
+        <Compositor saludo="Hola Carmen, queremos la papelería de nuestra boda en acuarela." campos={campos} origen="bodas-compositor" respaldo={MENSAJES.boda} />
         <Pendiente titulo="Por confirmar">
-          <p>Con cuánta antelación hay que pedirlo, precios «desde», y si entregas el diseño listo para imprenta o ya impreso.</p>
+          <p>Con cuánta antelación hay que pedirlo, precios “desde”, y si entregas el diseño listo para imprenta o ya impreso.</p>
         </Pendiente>
       </div>
     </div>

@@ -10,12 +10,12 @@ import { MENSAJES, faq, wa } from '../../lib/site';
 const migas = [{ nombre: 'Preguntas frecuentes', href: '/preguntas-frecuentes/' }];
 const url = new URL('/preguntas-frecuentes/', Astro.site).href;
 const todas = TEMAS.flatMap((t) => t.preguntas);
-// Dos temas repiten «¿Cuánto cuesta?»: en los datos estructurados cada pregunta lleva su tema para que no se confundan.
+// Dos temas repiten “¿Cuánto cuesta?”: en los datos estructurados cada pregunta lleva su tema para que no se confundan.
 const jsonld = [faq(url, TEMAS.flatMap((t) => t.preguntas.map((d) => ({ p: `${t.titulo}: ${d.p}`, r: d.r }))))];
 ---
 <Base
-  titulo="Preguntas frecuentes: encargos, bodas y talleres · Carmen del Río"
-  descripcion="Cómo se encarga un cuadro, qué pinto para una boda, cómo es un taller en casa y cómo se puja en una subasta. Las respuestas, en corto."
+  titulo="Preguntas frecuentes sobre encargos, bodas y talleres | Carmen del Río"
+  descripcion="Aquí contesto cómo se encarga un cuadro, qué pinto para una boda, cómo es un taller en casa y cómo se puja en una de mis subastas."
   migas={migas}
   jsonld={jsonld}
 >
@@ -25,14 +25,14 @@ const jsonld = [faq(url, TEMAS.flatMap((t) => t.preguntas.map((d) => ({ p: `${t.
   </div>
 
   <section class="contenedor entrada">
-    <p class="entradilla estrecho">{todas.length} preguntas que me hacen, o que me harías, contestadas en corto. Si la tuya no está, escríbeme.</p>
+    <p class="entradilla estrecho">Aquí contesto {todas.length} preguntas sobre los encargos, las bodas, los talleres y las subastas. Si la tuya no está, escríbeme.</p>
     <nav class="temas" aria-label="Temas">
       <ul role="list">
         {TEMAS.map((t) => <li><a href={`#${t.id}`}>{t.titulo}</a></li>)}
       </ul>
     </nav>
     <Pendiente titulo="Respuestas por confirmar">
-      <p>Solo he puesto lo que ya sabía. En precio, plazo y envíos la respuesta manda a WhatsApp, sin dar cifras. Cuando me digas precios «desde», cuánto tardas, cómo se paga y si envías fuera de Madrid, las completo.</p>
+      <p>Solo he puesto lo que ya sabía. En precio, plazo y envíos la respuesta manda a WhatsApp, sin dar cifras. Cuando me digas precios “desde”, cuánto tardas, cómo se paga y si envías fuera de Madrid, las completo.</p>
     </Pendiente>
   </section>
 
@@ -48,7 +48,7 @@ const jsonld = [faq(url, TEMAS.flatMap((t) => t.preguntas.map((d) => ({ p: `${t.
     </section>
   ))}
 
-  <Cierre titulo="¿Tu pregunta no está?" texto="Escríbemela. Te contesto yo." boton="Preguntar por WhatsApp" href={wa(MENSAJES.general)} origen="preguntas-cierre" segundo={{ texto: 'Ver la obra', href: '/obra/' }} />
+  <Cierre titulo="¿Tu pregunta no está?" texto="Escríbemela por WhatsApp y te la contesto yo." boton="Preguntar por WhatsApp" href={wa(MENSAJES.general)} origen="preguntas-cierre" segundo={{ texto: 'Ver la obra', href: '/obra/' }} />
 </Base>
 
 <style>

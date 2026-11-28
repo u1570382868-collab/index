@@ -57,7 +57,7 @@ const jsonld = [{
         {p.lista.intro && <p class="intro">{p.lista.intro}</p>}
       </div>
       <ul class="puntos" role="list">
-        {p.lista.puntos.map((x) => <li><strong>{x.t}</strong> {x.d}</li>)}
+        {p.lista.puntos.map((x) => <li><h3>{x.t}</h3><p>{x.d}</p></li>)}
       </ul>
     </div>
   </section>
@@ -110,7 +110,7 @@ const jsonld = [{
   .puntos li { padding: 1.1rem 0; border-top: 1px solid var(--linea); max-width: 40rem; }
   .puntos li:first-child { border-top-color: var(--noche); }
   .puntos li:last-child { border-bottom: 1px solid var(--linea); }
-  .puntos strong { font-family: var(--serif); font-variation-settings: 'opsz' 30; font-size: var(--t-20); font-weight: 440; }
+  .puntos h3 { font-family: var(--serif); font-variation-settings: 'opsz' 30; font-size: var(--t-20); font-weight: 440; margin-bottom: 0.25rem; }
   .necesito { display: grid; }
   .necesito li { display: grid; grid-template-columns: 3.25rem 1fr; gap: 1rem; align-items: baseline; padding: 1rem 0; border-top: 1px solid var(--linea); font-size: var(--t-20); line-height: 1.4; }
   .necesito li:first-child { border-top-color: var(--noche); }

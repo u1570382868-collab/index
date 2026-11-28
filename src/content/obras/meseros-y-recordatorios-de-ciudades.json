@@ -14,7 +14,7 @@
   "precio": null,
   "ocasion": "Boda",
   "lugar": null,
-  "historia": "Meseros y recordatorios de boda: ciudades, monumentos y paisajes. Los hacemos entre dos, Almas de Norte y yo.",
+  "historia": "Meseros y recordatorios de boda con ciudades, monumentos y paisajes. Los hacemos entre Almas de Norte y yo.",
   "colecciones": [
     "bodas"
   ],
@@ -22,13 +22,13 @@
     {
       "archivo": "meseros-y-recordatorios-de-ciudades-01.jpg",
       "tipo": "obra",
-      "alt": "Seis meseros en acuarela con su número de mesa: El Escorial, Barcelona, Lourdes, Fátima, Montecarmelo y Málaga",
+      "alt": "Seis meseros en acuarela con su número de mesa, los de El Escorial, Barcelona, Lourdes, Fátima, Montecarmelo y Málaga",
       "pie": null
     },
     {
       "archivo": "meseros-y-recordatorios-de-ciudades-02.jpg",
       "tipo": "detalle",
-      "alt": "Los meseros ya impresos y amontonados; arriba, el de Barcelona con la Sagrada Familia",
+      "alt": "Los meseros ya impresos y amontonados, y arriba el de Barcelona con la Sagrada Familia",
       "pie": "Detalle"
     },
     {

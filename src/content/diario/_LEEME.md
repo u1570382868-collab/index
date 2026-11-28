@@ -35,16 +35,18 @@ Más texto. Un [enlace a una ficha](/obra/orilla-viva/).
 | `orden` | Para ordenar dos notas del mismo día: la de número más bajo va antes |
 | `categoria` | Encargos, Técnica, Guías, Bodas, Talleres o Estudio |
 | `portada` y `fotos` | Fotos de una ficha: el nombre de la obra y el número de la foto (1 es la primera) |
-| `obras` | Las fichas que salen al final, en «Obras de esta nota» |
+| `obras` | Las fichas que salen al final, en “Obras de esta nota” |
 | `llamada` | El cierre de la nota: `encargo`, `medida`, `boda` o `taller` |
 | `publicada` | Con `false` la nota solo se ve en la vista previa |
 
 ## Cómo se escribe
 
-- Habla Carmen, en primera persona y de tú.
-- Frases cortas. Primero el dato, después el adjetivo, si hace falta.
+- Habla Carmen, en primera persona y de tú, como cuando contesta un mensaje.
+- Frases completas, unidas con comas y con “y”, “pero”, “porque” o “así que”. Nada de frases sueltas de dos palabras para hacer efecto.
+- Sin dos puntos ni punto y coma, tampoco en el título. Lo que se enumera va dentro de la frase.
+- Nada cursi ni de anuncio. Primero el dato, y el adjetivo solo si aporta algo.
 - Solo hechos que Carmen haya contado o que estén en una ficha. Lo que no se sabe, no se pone.
-- Sin rayas largas y sin números romanos.
+- Sin rayas largas, sin cursivas y sin números romanos.
 - Cada nota enlaza a las fichas de las que habla y termina diciendo qué puede hacer quien la lee.
 
 ## Ideas para las siguientes
@@ -55,7 +57,7 @@ Cada una sale de un audio de dos minutos de Carmen.
 2. Una boda en acuarela de principio a fin: de la foto de la iglesia a la invitación impresa.
 3. Por qué harina y azúcar: cómo llegó a esa mezcla y qué hace cada cosa.
 4. Tres piezas para un café de Madrid: el encargo, los tonos tierra y el arte rupestre.
-5. El título escrito en el canto: «Que grande Tu mar, que pequeña mi barca».
+5. El título escrito en el canto: “Que grande Tu mar, que pequeña mi barca”.
 6. Qué fotos mandar para un encargo y cuáles no sirven.
 7. Cuaderno de viajes: Florencia y el norte, del natural.
 8. Cómo cuidar un cuadro con textura en casa.

@@ -28,9 +28,9 @@ const nombre = `${o.titulo} (${o.referencia})`;
 const abre = cuandoPartes(s.abre);
 const cierra = cuandoPartes(s.cierra);
 
-const titulo = `Subasta de «${o.titulo}» · Carmen del Río`;
+const titulo = `Subasta de “${o.titulo}” | Carmen del Río`;
 const estado = fase === 'cerrada' ? `Subasta cerrada el ${dia(s.cierra)}.` : `Sale a subasta desde ${euros(s.salida)}. Cierra el ${cuando(s.cierra)}.`;
-const base = `«${o.titulo}»: ${hechos.charAt(0).toLowerCase()}${hechos.slice(1)}. ${estado}`;
+const base = `“${o.titulo}”, ${hechos.charAt(0).toLowerCase()}${hechos.slice(1)}. ${estado}`;
 const descripcion = [`${base} Pujas por WhatsApp, sin registro.`, `${base} Pujas por WhatsApp.`, base].find((d) => d.length <= 165) ?? base;
 
 const deTarjeta = imagenTarjeta(o);
@@ -39,7 +39,7 @@ const migas = [{ nombre: 'Subastas', href: '/subastas/' }, { nombre: o.titulo, h
 
 const url = new URL(`/subastas/${s.slug}/`, Astro.site).href;
 const evento = {
-  '@type': 'SaleEvent', '@id': `${url}#subasta`, name: `Subasta de «${o.titulo}»`, description: descripcion, url,
+  '@type': 'SaleEvent', '@id': `${url}#subasta`, name: `Subasta de “${o.titulo}”`, description: descripcion, url,
   startDate: s.abre, endDate: s.cierra,
   eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled',
   location: { '@type': 'VirtualLocation', url },

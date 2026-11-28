@@ -39,8 +39,8 @@ const enDias = (dias: number, horaUtc: number) => {
 };
 const haceHoras = (h: number) => new Date(AHORA - h * 3_600_000).toISOString();
 const condiciones = {
-  entrega: 'Ejemplo: entrega en mano en Madrid, o envío a la península, que se suma al precio.',
-  pago: 'Ejemplo: Bizum o transferencia en los tres días siguientes al cierre.',
+  entrega: 'De ejemplo, entrega en mano en Madrid o envío a la península, que se suma al precio.',
+  pago: 'De ejemplo, Bizum o transferencia en los tres días siguientes al cierre.',
 };
 const ejemplos: Record<string, Bruto> = VISTA_PREVIA ? {
   'ejemplo-abierta': {
@@ -61,11 +61,11 @@ const ejemplos: Record<string, Bruto> = VISTA_PREVIA ? {
   },
 } : {};
 
-const falta = (slug: string, que: string): never => { throw new Error(`Subasta «${slug}»: ${que}`); };
+const falta = (slug: string, que: string): never => { throw new Error(`Subasta “${slug}”: ${que}`); };
 
 function monta(slug: string, d: Bruto): Subasta {
-  const obra = obraPorSlug(d.obra) ?? falta(slug, `no existe la obra «${d.obra}» en src/content/obras`);
-  for (const campo of ['codigo', 'salida', 'incremento', 'abre', 'cierra']) if (d[campo] === undefined || d[campo] === null) falta(slug, `falta «${campo}»`);
+  const obra = obraPorSlug(d.obra) ?? falta(slug, `no existe la obra “${d.obra}” en src/content/obras`);
+  for (const campo of ['codigo', 'salida', 'incremento', 'abre', 'cierra']) if (d[campo] === undefined || d[campo] === null) falta(slug, `falta “${campo}”`);
   if (Number.isNaN(Date.parse(d.abre)) || Number.isNaN(Date.parse(d.cierra))) falta(slug, 'las fechas van así: 2026-12-08T21:00:00+01:00');
   if (Date.parse(d.cierra) <= Date.parse(d.abre)) falta(slug, 'el cierre tiene que ser posterior a la apertura');
   if (!(d.salida > 0) || !(d.incremento > 0)) falta(slug, 'el precio de salida y el incremento tienen que ser mayores que cero');
@@ -104,7 +104,7 @@ export const cuantasPujas = (s: Subasta) => (s.pujas.length === 1 ? '1 puja' : `
 const partes = (iso: string, opciones: Intl.DateTimeFormatOptions) =>
   Object.fromEntries(new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', hourCycle: 'h23', ...opciones }).formatToParts(new Date(iso)).map((p) => [p.type, p.value]));
 
-/** «domingo 8 de diciembre a las 21:00», siempre en hora de Madrid. */
+/** “domingo 8 de diciembre a las 21:00”, siempre en hora de Madrid. */
 export function cuando(iso: string): string {
   const p = partes(iso, { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
   return `${p.weekday} ${p.day} de ${p.month} a las ${p.hour}:${p.minute}`;
@@ -114,19 +114,19 @@ export function cuandoPartes(iso: string): { dia: string; hora: string } {
   const p = partes(iso, { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
   return { dia: `${p.weekday} ${p.day} de ${p.month}`, hora: `${p.hour}:${p.minute}` };
 }
-/** «8 de diciembre de 2026». */
+/** “8 de diciembre de 2026”. */
 export function dia(iso: string): string {
   const p = partes(iso, { day: 'numeric', month: 'long', year: 'numeric' });
   return `${p.day} de ${p.month} de ${p.year}`;
 }
-/** «8 dic, 18:22». */
+/** “8 dic, 18:22”. */
 export function cuandoCorto(iso: string): string {
   const p = partes(iso, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
   return `${p.day} ${String(p.month).replace('.', '')}, ${p.hour}:${p.minute}`;
 }
 
-const nombre = (s: Subasta) => `«${s.obra.titulo}» (${s.obra.referencia})`;
+const nombre = (s: Subasta) => `“${s.obra.titulo}” (${s.obra.referencia})`;
 /** Mensaje de puja: el navegador cambia {importe} por lo que escribe quien puja. */
 export const plantillaPuja = (s: Subasta) => `Hola Carmen, pujo {importe} € por ${nombre(s)}. Subasta ${s.codigo}.`;
 export const enlacePuja = (s: Subasta) => wa(`Hola Carmen, quiero pujar por ${nombre(s)}. Subasta ${s.codigo}. Mi puja: … €`);
-export const enlaceAvisoApertura = (s: Subasta) => wa(`Hola Carmen, avísame cuando abra la subasta de «${s.obra.titulo}».`);
+export const enlaceAvisoApertura = (s: Subasta) => wa(`Hola Carmen, avísame cuando abra la subasta de “${s.obra.titulo}”.`);

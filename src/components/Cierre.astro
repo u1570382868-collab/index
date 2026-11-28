@@ -12,7 +12,7 @@ const { titulo, texto, boton, href, origen, segundo } = Astro.props;
         <a class="boton" href={href} rel="noopener" data-wa={origen}>{boton}</a>
         {segundo && <a class="boton linea" href={segundo.href}>{segundo.texto}</a>}
       </div>
-      <p class="nota">El botón abre WhatsApp con el mensaje empezado. Te contesto yo.</p>
+      <p class="nota">El botón abre WhatsApp con el mensaje ya empezado y te contesto yo.</p>
     </div>
   </div>
 </section>

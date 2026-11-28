@@ -18,6 +18,7 @@ Es un sitio estático hecho con [Astro](https://astro.build). Cada obra es un ar
 | Cambiar o añadir una pregunta frecuente | Editar `src/content/preguntas.ts`: sale sola en su apartado y en la página de preguntas |
 | Cambiar el texto de invitaciones, meseros o recordatorios | Editar `src/content/bodas.ts`: cada pieza tiene su página en `/bodas/…` |
 | Cambiar cómo se presenta un servicio a buscadores y asistentes | Editar `src/content/guia.ts` (ver «Buscadores y asistentes con IA») |
+| Comprobar que un texto nuevo suena a Carmen | Leer «Cómo se escribe» y pasar `npm run estilo` después de `npm run build` |
 | Abrir una subasta, apuntar una puja o cerrarla | `npm run subasta -- ver` enseña las órdenes. Detalle en `src/content/subastas/LEEME.md` |
 
 ## Vista previa y web publicada
@@ -97,9 +98,25 @@ Cuando Carmen tenga los archivos del móvil o fotos nuevas, se sustituyen con el
 
 1. Ningún dato entra en una ficha si Carmen no lo ha escrito o confirmado. Lo que falta se deja vacío.
 2. El nombre o la casa de un cliente solo aparecen con su permiso.
-3. Primera persona, de tú, frases cortas. Sin rayas largas.
+3. Los textos los firma Carmen y tienen que sonar a ella. Las reglas están en «Cómo se escribe».
 4. Esquinas rectas. Nada por debajo de 13 px.
 5. Sin cookies ni analítica mientras no se decida lo contrario. Si se añade, se actualiza `/privacidad/`.
+
+## Cómo se escribe
+
+Los textos tienen que leerse como los escribiría Carmen a mano, no como un anuncio ni como una máquina.
+
+- Habla Carmen, en primera persona y de tú. En bodas, de vosotros.
+- Frases completas, con su verbo, unidas con comas y con «y», «pero», «porque» o «así que».
+- Sin dos puntos ni punto y coma en el texto. Lo que se enumera va dentro de la frase, con comas y con «como» o «por ejemplo».
+- Sin frases sueltas de dos o tres palabras puestas para hacer efecto, y sin contraponer «no es esto, es lo otro».
+- Nada cursi ni de anuncio. Si un adjetivo no aporta un dato, sobra.
+- Sin rayas largas, sin cursivas y sin números romanos.
+- Los títulos de los cuadros van entre comillas inglesas, “así”, como los escribe Carmen.
+- Solo hechos que Carmen haya contado o que estén en una ficha. Cuando se cita algo que ella escribió, se dice dónde y cuándo.
+- Los títulos de las páginas terminan en « | Carmen del Río».
+
+Después de `npm run build`, `npm run estilo` avisa si se ha colado algún dos puntos, punto y coma o raya en el texto de la web.
 
 ## Lo que aún no está
 

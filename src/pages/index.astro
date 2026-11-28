@@ -24,22 +24,22 @@ const posterVideo = await getImage({ src: poster, width: Math.min(poster.width, 
 const puertas = [
   {
     href: '/encargos/', titulo: 'Un cuadro de tu lugar', enlace: 'Cuadros por encargo',
-    texto: 'Una playa, una montaña, el sitio donde os prometisteis. Con textura, para tu casa o para regalar.',
+    texto: 'Puede ser una playa, una montaña o el sitio donde os prometisteis, pintado con textura para tu casa o para regalar.',
     foto: fotoDe('santuario-de-santo-andre-de-teixido', 1),
   },
   {
-    href: '/bodas/', titulo: 'Vuestra boda en acuarela', enlace: 'Bodas en acuarela',
-    texto: 'La iglesia y los lugares de vuestra boda, en la invitación, los meseros y los recordatorios.',
+    href: '/bodas/', titulo: 'Vuestra boda en acuarela', enlace: 'Papelería de boda',
+    texto: 'Pinto la iglesia y los lugares de vuestra boda para la invitación, los meseros y los recordatorios.',
     foto: fotoDe('invitacion-iglesia-prioral', 1),
   },
   {
     href: '/acuarelas/', titulo: 'Una acuarela para regalar', enlace: 'Acuarelas',
-    texto: 'Una ciudad, una fachada, una playa. En papel y enmarcada.',
+    texto: 'Una ciudad, una fachada o una playa pintada sobre papel, que te puedo entregar ya enmarcada.',
     foto: fotoDe('playa-de-covas-viveiro', 2),
   },
   {
     href: '/talleres/', titulo: 'Un taller en tu casa', enlace: 'Talleres de pintura',
-    texto: 'Para un cumpleaños, una celebración o una tarde con amigos. En Madrid, y voy yo.',
+    texto: 'Voy a tu casa, en Madrid, y pintamos en grupo en un cumpleaños, una celebración o una tarde con amigos.',
     foto: { src: conPaleta },
   },
 ];
@@ -52,23 +52,23 @@ const formatos = [
 ];
 ---
 <Base
-  titulo="Carmen del Río · Cuadros con textura y acuarelas por encargo en Madrid"
-  descripcion="Pinto a mano los lugares que te importan: cuadros con textura, marinas y acuarelas para bodas. Estudio en Madrid."
+  titulo="Carmen del Río | Cuadros con textura y acuarelas por encargo en Madrid"
+  descripcion="Soy Carmen del Río y pinto por encargo cuadros con textura, marinas y acuarelas para bodas. Cuéntame qué lugar quieres y te lo pinto a mano en Madrid."
 >
   <section class="contenedor portada">
     <div class="portada-texto">
-      <h1>Cuadros con textura y acuarelas de los lugares que te importan</h1>
-      <p class="entradilla">Pintados a mano en Madrid. Me cuentas el lugar y por qué importa, y yo lo llevo al lienzo o al papel.</p>
+      <h1>Cuadros con textura y acuarelas de tu lugar favorito</h1>
+      <p class="entradilla">Me cuentas qué sitio quieres tener en casa y yo lo pinto a mano en Madrid, en lienzo con textura o en acuarela.</p>
       <div class="botones">
         <a class="boton" href={wa(MENSAJES.lugar)} rel="noopener" data-wa="portada">Cuéntame tu lugar</a>
         <a class="boton linea" href="/obra/">Ver la obra</a>
       </div>
-      <p class="nota">Encargos abiertos. El botón abre WhatsApp y te contesto yo.</p>
+      <p class="nota">Tengo los encargos abiertos. El botón abre WhatsApp y te contesto yo.</p>
     </div>
     <figure class="portada-foto">
       <Imagen src={heroe.src} alt={heroe.alt} sizes="(min-width: 60rem) 40vw, 66vw" prioridad />
       <figcaption class="nota">
-        Con {existe('reflejos-del-atardecer') ? <a href="/obra/reflejos-del-atardecer/">«Reflejos del atardecer»</a> : '«Reflejos del atardecer»'}, 100 × 80 cm.
+        Con {existe('reflejos-del-atardecer') ? <a href="/obra/reflejos-del-atardecer/">“Reflejos del atardecer”</a> : '“Reflejos del atardecer”'}, de 100 × 80 cm.
       </figcaption>
     </figure>
   </section>
@@ -114,8 +114,8 @@ const formatos = [
     <div class="contenedor">
       <div class="materia-texto">
         <h2 id="t-materia">Harina, azúcar, sal y arena</h2>
-        <p>El relieve de mis cuadros es pintura acrílica mezclada con lo que hay en una cocina. Harina y azúcar para la espuma. Sal gorda para el grano. A veces arena, a veces escayola.</p>
-        <p>Lo pongo por capas hasta que la ola tiene borde y la orilla raspa. En cada ficha escribo los materiales, como en una receta.</p>
+        <p>El relieve de mis cuadros es pintura acrílica mezclada con cosas que hay en cualquier cocina, sobre todo harina, azúcar y sal gorda, y a veces también arena o escayola.</p>
+        <p>Voy poniendo capas, y nunca me canso de añadir más, hasta que la espuma de las olas tiene relieve de verdad. En la ficha de cada cuadro están apuntados los materiales que lleva.</p>
         <p><a class="enlace-fuerte" href="/cuadros-con-textura/">Ver cuadros con textura</a></p>
       </div>
     </div>
@@ -125,7 +125,7 @@ const formatos = [
     <div class="contenedor">
       <div class="escala-cabeza">
         <h2 id="t-escala">Cuánto ocupa un cuadro</h2>
-        <p>Cuatro medidas que ya he pintado, dibujadas a escala sobre un sofá de 200 cm. Si dudas con la tuya, <a href="/encargos/que-medida-elegir/">prueba con el ancho de tu sofá</a> o mándame una foto de la pared.</p>
+        <p>Aquí tienes cuatro medidas que ya he pintado, dibujadas a escala encima de un sofá de 200 cm. Si no sabes cuál te conviene, <a href="/encargos/que-medida-elegir/">prueba con el ancho de tu sofá</a> o mándame una foto de la pared.</p>
       </div>
       <ul class="formatos" role="list">
         {formatos.map((f) => (
@@ -146,12 +146,12 @@ const formatos = [
         <p class="proceso-intro">Casi todo lo que ves en esta web empezó con un mensaje.</p>
         <Pasos />
         <Pendiente titulo="Por confirmar en el proceso">
-          <p>Señal y forma de pago, plazo habitual, envío o entrega en mano, y si enseñas fotos mientras pintas. También, que sigues con los encargos abiertos: lo digo arriba, en la portada.</p>
+          <p>Señal y forma de pago, plazo habitual, envío o entrega en mano, y si enseñas fotos mientras pintas. También que sigues con los encargos abiertos, porque lo digo arriba, en la portada.</p>
         </Pendiente>
         <p class="proceso-mas"><a class="enlace-fuerte" href="/encargos/">Todo sobre los encargos</a></p>
       </div>
       <figure class="video">
-        <video controls preload="none" playsinline poster={posterVideo.src} width="404" height="714" aria-label="Vídeo: Carmen pintando en su estudio">
+        <video controls preload="none" playsinline poster={posterVideo.src} width="404" height="714" aria-label="Vídeo de Carmen pintando en su estudio">
           <source src="/video/carmen-pintando.mp4" type="video/mp4" />
         </video>
         <figcaption class="nota">Pintando en el estudio. El vídeo no tiene voz.</figcaption>
@@ -183,12 +183,12 @@ const formatos = [
       <div class="quien-texto">
         <h2 id="t-carmen" class="oculto-visual">Quién pinta</h2>
         <blockquote>
-          <p>Pinto los lugares que me han habitado. No los que he visto: los que recuerdo.</p>
+          <p>A veces cuesta entregar los cuadros, les cojo cariño.</p>
         </blockquote>
-        <p>Soy Carmen del Río. Pinto por encargo desde 2022 y firmo como C.delri. Estudié Arquitectura, y de ahí vienen el cuaderno de viajes y las acuarelas de iglesias.</p>
+        <p>Soy Carmen del Río, pinto por encargo desde 2022 y firmo mis cuadros como C.delri. Estudié Arquitectura, y de ahí vienen el cuaderno de viajes y las acuarelas de iglesias y fachadas.</p>
         <p><a class="enlace-fuerte" href="/sobre-carmen/">Sobre Carmen</a></p>
         <Pendiente titulo="Por confirmar">
-          <p>Que la cita es tuya tal cual, y que puedo decir que estudiaste Arquitectura.</p>
+          <p>La frase de arriba la escribiste en Instagram en mayo de 2026. Dime si prefieres otra, y confirma que puedo decir que estudiaste Arquitectura.</p>
         </Pendiente>
       </div>
     </div>
@@ -196,7 +196,7 @@ const formatos = [
 
   <Cierre
     titulo="¿Qué lugar te gustaría tener en casa?"
-    texto="Cuéntamelo como se lo contarías a una amiga. Con eso empezamos."
+    texto="Cuéntamelo como se lo contarías a una amiga, que con eso ya puedo empezar."
     boton="Cuéntame tu lugar"
     href={wa(MENSAJES.lugar)}
     origen="portada-cierre"

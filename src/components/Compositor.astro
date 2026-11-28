@@ -1,13 +1,14 @@
 ---
-// Preguntas que componen el mensaje de WhatsApp. No envía nada: solo escribe el mensaje y abre WhatsApp.
+// Preguntas que componen el mensaje de WhatsApp. No envía nada, solo escribe el mensaje y abre WhatsApp.
+// Cada pregunta lleva su “frase”, con … donde va la respuesta, para que el mensaje se lea como lo escribiría una persona.
 import { SITE, wa } from '../lib/site';
-export interface Campo { id: string; pregunta: string; etiqueta: string; ayuda?: string; opciones?: string[]; largo?: boolean }
+export interface Campo { id: string; pregunta: string; etiqueta: string; frase?: string; ayuda?: string; opciones?: string[]; largo?: boolean }
 interface Props { saludo: string; campos: Campo[]; boton?: string; origen: string; respaldo: string }
 const { saludo, campos, boton = 'Abrir WhatsApp con el mensaje', origen, respaldo } = Astro.props;
 ---
 <form class="compositor" data-compositor data-saludo={saludo} data-numero={SITE.whatsapp} novalidate>
   {campos.map((c) => c.opciones ? (
-    <fieldset class="campo" data-etiqueta={c.etiqueta}>
+    <fieldset class="campo" data-etiqueta={c.etiqueta} data-frase={c.frase}>
       <legend>{c.pregunta}</legend>
       <div class="opciones">
         {c.opciones.map((o, i) => (
@@ -20,8 +21,8 @@ const { saludo, campos, boton = 'Abrir WhatsApp con el mensaje', origen, respald
     <div class="campo">
       <label for={`f-${c.id}`}>{c.pregunta}</label>
       {c.largo
-        ? <textarea id={`f-${c.id}`} name={c.id} rows="3" data-etiqueta={c.etiqueta} aria-describedby={c.ayuda ? `a-${c.id}` : undefined}></textarea>
-        : <input id={`f-${c.id}`} name={c.id} type="text" autocomplete="off" data-etiqueta={c.etiqueta} aria-describedby={c.ayuda ? `a-${c.id}` : undefined} />}
+        ? <textarea id={`f-${c.id}`} name={c.id} rows="3" data-etiqueta={c.etiqueta} data-frase={c.frase} aria-describedby={c.ayuda ? `a-${c.id}` : undefined}></textarea>
+        : <input id={`f-${c.id}`} name={c.id} type="text" autocomplete="off" data-etiqueta={c.etiqueta} data-frase={c.frase} aria-describedby={c.ayuda ? `a-${c.id}` : undefined} />}
       {c.ayuda && <p class="ayuda" id={`a-${c.id}`}>{c.ayuda}</p>}
     </div>
   ))}
@@ -45,11 +46,15 @@ const { saludo, campos, boton = 'Abrir WhatsApp con el mensaje', origen, respald
         f.querySelectorAll('[data-etiqueta]').forEach(function (el) {
           var valor = '';
           if (el.tagName === 'FIELDSET') {
-            valor = Array.prototype.map.call(el.querySelectorAll('input:checked'), function (i) { return i.value; }).join(', ');
-          } else { valor = el.value.trim(); }
-          if (valor) lineas.push(el.getAttribute('data-etiqueta') + ': ' + valor);
+            // Varias casillas se dicen como en una frase: “invitaciones, meseros y recordatorios”.
+            var elegidas = Array.prototype.map.call(el.querySelectorAll('input:checked'), function (i) { return i.value.toLowerCase(); });
+            valor = elegidas.length > 1 ? elegidas.slice(0, -1).join(', ') + ' y ' + elegidas[elegidas.length - 1] : (elegidas[0] || '');
+          } else { valor = el.value.trim().replace(/[.\s]+$/, ''); }
+          if (!valor) return;
+          var frase = el.getAttribute('data-frase');
+          lineas.push(frase ? frase.replace('…', valor) : el.getAttribute('data-etiqueta') + ', ' + valor + '.');
         });
-        return lineas.join('\n');
+        return lineas.join(' ');
       }
       function pinta() { if (vista) vista.textContent = mensaje(); }
       f.addEventListener('input', pinta);

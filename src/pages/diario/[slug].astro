@@ -28,14 +28,14 @@ const jsonld = [{
 }];
 
 const cierres = {
-  encargo: { titulo: '¿Te pinto el tuyo?', texto: 'Cuéntame el lugar y para quién es. Con eso empezamos.', boton: 'Cuéntame tu lugar', href: wa(MENSAJES.lugar), segundo: { texto: 'Cómo funciona', href: '/encargos/' } },
-  medida: { titulo: '¿Dudas con tu pared?', texto: 'Mándame una foto y el ancho. Te digo qué medida le va.', boton: 'Mandar la foto', href: wa(MENSAJES.pared), segundo: { texto: 'Probar con mi sofá', href: '/encargos/que-medida-elegir/' } },
-  boda: { titulo: '¿Os casáis?', texto: 'Dime la fecha y el lugar, y qué necesitáis.', boton: 'Cuéntame vuestra boda', href: wa(MENSAJES.boda), segundo: { texto: 'Bodas en acuarela', href: '/bodas/' } },
+  encargo: { titulo: '¿Te pinto el tuyo?', texto: 'Cuéntame el lugar y para quién es, que con eso ya puedo empezar.', boton: 'Cuéntame tu lugar', href: wa(MENSAJES.lugar), segundo: { texto: 'Cómo funciona', href: '/encargos/' } },
+  medida: { titulo: '¿Dudas con tu pared?', texto: 'Mándame una foto de la pared y dime el ancho, y te digo qué medida le va.', boton: 'Mandar la foto', href: wa(MENSAJES.pared), segundo: { texto: 'Probar con mi sofá', href: '/encargos/que-medida-elegir/' } },
+  boda: { titulo: '¿Os casáis?', texto: 'Dime la fecha y el lugar, y qué necesitáis.', boton: 'Cuéntame vuestra boda', href: wa(MENSAJES.boda), segundo: { texto: 'Papelería de boda', href: '/bodas/' } },
   taller: { titulo: '¿Montamos el plan?', texto: 'Dime qué celebráis y cuántos sois.', boton: 'Cuéntame el plan', href: wa(MENSAJES.taller), segundo: { texto: 'Talleres en casa', href: '/talleres/' } },
 };
 const cierre = cierres[n.llamada];
 // El título de la pestaña no pasa de 70 caracteres: si no cabe el nombre completo, va la firma.
-const tituloPagina = `${n.titulo} · Carmen del Río`.length <= 70 ? `${n.titulo} · Carmen del Río` : `${n.titulo} · C.delri`.length <= 70 ? `${n.titulo} · C.delri` : n.titulo;
+const tituloPagina = `${n.titulo} | Carmen del Río`.length <= 70 ? `${n.titulo} | Carmen del Río` : `${n.titulo} | C.delri`.length <= 70 ? `${n.titulo} | C.delri` : n.titulo;
 ---
 <Base titulo={tituloPagina} descripcion={n.descripcion} imagen={compartir.src} imagenAlt={n.portada.alt} migas={migas} jsonld={jsonld}>
   <div class="contenedor cabeza">
@@ -57,7 +57,7 @@ const tituloPagina = `${n.titulo} · Carmen del Río`.length <= 70 ? `${n.titulo
       <div class="prosa cuerpo">
         <Content />
       </div>
-      <p class="reenviar nota"><a href={enviar(`${n.titulo}. Del diario de Carmen del Río: ${url}`)} rel="noopener" data-wa="nota-enviar">Enviar esta nota a alguien por WhatsApp</a></p>
+      <p class="reenviar nota"><a href={enviar(`${n.titulo}, del diario de Carmen del Río. ${url}`)} rel="noopener" data-wa="nota-enviar">Enviar esta nota a alguien por WhatsApp</a></p>
       <Pendiente titulo="Nota por confirmar">
         <p>Está escrita con lo que cuentan tus fichas y tus publicaciones. Si algo no es así, o lo dirías de otra manera, dímelo y lo cambio.</p>
       </Pendiente>

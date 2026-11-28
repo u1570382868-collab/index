@@ -20,25 +20,25 @@ const pintando = fotoDe('playa-os-castelos', 3);
 const mesa = fotoDe('orilla-viva', 4);
 
 const planes = [
-  { titulo: 'Cumpleaños', texto: 'En casa, con tu gente y con algo que hacer entre el aperitivo y la tarta. Cada invitado pinta el suyo.' },
-  { titulo: 'Celebraciones', texto: 'Una despedida, un aniversario, una reunión de familia. El recuerdo no es una foto: es un cuadro.' },
-  { titulo: 'Un plan con amigos', texto: 'De esos planes en Madrid que no piden reservar ni hacer cola. Una mesa, pintura y conversación.' },
+  { titulo: 'Cumpleaños', texto: 'Lo celebráis en casa, con tu gente, y el taller es lo que hacéis entre el aperitivo y la tarta. Cada invitado pinta su cuadro.' },
+  { titulo: 'Celebraciones', texto: 'Vale para una despedida, un aniversario o una reunión de familia, y cada uno se lleva de recuerdo el cuadro que ha pintado.' },
+  { titulo: 'Un plan con amigos', texto: 'Es un plan en Madrid para el que no hay que reservar ni hacer cola, porque solo hace falta una mesa, la pintura y ganas de charlar.' },
   { titulo: 'Eventos', texto: 'Si organizas algo para un grupo, cuéntamelo y vemos cómo encaja un taller.' },
 ];
 
 const pasos = [
-  { titulo: 'Me escribes con la idea', texto: 'Qué celebráis, cuántos sois, qué día os viene bien y en qué zona de Madrid.' },
-  { titulo: 'Te propongo el taller', texto: 'Qué pintamos, cuánto dura y cuánto cuesta. Te lo digo por mensaje, antes de cerrar nada.' },
-  { titulo: 'Voy a tu casa', texto: 'Ese día llego con el taller y lo montamos donde quepa el grupo.' },
-  { titulo: 'Cada uno se queda su cuadro', texto: 'Pintado por él y firmado por él.' },
+  { titulo: 'Me escribes con la idea', texto: 'Me cuentas qué celebráis, cuántos sois, qué día os viene bien y en qué zona de Madrid vivís.' },
+  { titulo: 'Te propongo el taller', texto: 'Te digo por mensaje qué pintaríamos, cuánto dura y cuánto cuesta, antes de cerrar nada.' },
+  { titulo: 'Voy a tu casa', texto: 'Ese día voy a tu casa y montamos el taller donde quepa el grupo.' },
+  { titulo: 'Cada uno se queda su cuadro', texto: 'Al terminar, cada persona se lleva a casa el cuadro que ha pintado.' },
 ];
 
 const campos: Campo[] = [
-  { id: 'fecha', etiqueta: 'Fecha', pregunta: '¿Qué día os gustaría?', ayuda: 'Una fecha o varias posibles.' },
-  { id: 'cuantos', etiqueta: 'Personas', pregunta: '¿Cuántos sois?' },
-  { id: 'ocasion', etiqueta: 'Qué celebramos', pregunta: '¿Qué plan es?', opciones: ['Cumpleaños', 'Celebración', 'Plan con amigos', 'Evento', 'Otra cosa'] },
-  { id: 'quienes', etiqueta: 'Quiénes', pregunta: '¿Quiénes pintan?', opciones: ['Adultos', 'Niños', 'De todo'] },
-  { id: 'zona', etiqueta: 'Zona', pregunta: '¿En qué zona de Madrid?', ayuda: 'El barrio o el municipio.' },
+  { id: 'fecha', etiqueta: 'Fecha', frase: 'Nos gustaría hacerlo ….', pregunta: '¿Qué día os gustaría?', ayuda: 'Puedes decirme una fecha o varias, por ejemplo el 14 o el 21 de marzo.' },
+  { id: 'cuantos', etiqueta: 'Personas', frase: 'Seremos ….', pregunta: '¿Cuántos sois?', ayuda: 'Por ejemplo, unas diez personas.' },
+  { id: 'ocasion', etiqueta: 'Qué celebramos', frase: 'Es para ….', pregunta: '¿Qué plan es?', opciones: ['Un cumpleaños', 'Una celebración', 'Un plan con amigos', 'Un evento', 'Otra cosa'] },
+  { id: 'quienes', etiqueta: 'Quiénes', frase: 'En el grupo hay ….', pregunta: '¿Quiénes pintan?', opciones: ['Adultos', 'Niños', 'De todo'] },
+  { id: 'zona', etiqueta: 'Zona', frase: 'Sería en ….', pregunta: '¿En qué zona de Madrid sería?', ayuda: 'Dime el barrio o el municipio.' },
 ];
 
 
@@ -47,12 +47,12 @@ const jsonld = [{
   '@type': 'Service', '@id': `${url}#servicio`, name: 'Talleres de pintura a domicilio en Madrid', serviceType: 'Taller de pintura para grupos', url,
   provider: { '@id': `${Astro.site!.href}#carmen` },
   areaServed: { '@type': 'City', name: 'Madrid' },
-  description: 'Talleres de pintura para grupos en casa del cliente, en Madrid: cumpleaños, celebraciones, planes con amigos y eventos.',
+  description: 'Talleres de pintura para grupos en casa del cliente, en Madrid, para cumpleaños, celebraciones, planes con amigos y eventos.',
 }];
 ---
 <Base
-  titulo="Taller de pintura a domicilio en Madrid para grupos · Carmen del Río"
-  descripcion="Un plan distinto en Madrid: voy a tu casa y pintamos en grupo. Para cumpleaños, celebraciones y tardes con amigos. Cada uno termina su cuadro."
+  titulo="Taller de pintura a domicilio en Madrid para grupos | Carmen del Río"
+  descripcion="Doy talleres de pintura a domicilio en Madrid. Voy a tu casa y pintamos en grupo en cumpleaños, celebraciones o tardes con amigos, y cada uno termina su cuadro."
   imagen="/compartir-talleres.jpg"
   imagenAlt="Carmen del Río en su estudio, con la paleta llena de pintura. Talleres de pintura en casa."
   migas={migas}
@@ -65,8 +65,8 @@ const jsonld = [{
 
   <section class="contenedor dos entrada">
     <div class="prosa">
-      <p class="entradilla">El plan va a tu casa. Tú juntas a tu gente, yo llevo el taller y cada uno termina su cuadro.</p>
-      <p>¿Hay mejor plan que pintar con amigas? Lo escribí en mayo de 2025, después de dar mi primer taller. Desde entonces los llevo a casa de quien me lo pide, en Madrid.</p>
+      <p class="entradilla">Voy a tu casa, en Madrid, a dar un taller de pintura para tu grupo. Tú reúnes a tu gente, pintamos juntos y cada uno termina su cuadro.</p>
+      <p>Di mi primer taller en mayo de 2025 y ese día escribí en Instagram “¿Hay mejor plan que pintar con amigas?”. Desde entonces los llevo a casa de quien me lo pide.</p>
       <p>Sirve para un cumpleaños, para una celebración o para una tarde en la que apetece hacer algo distinto sin salir de casa.</p>
       <div class="botones">
         <a class="boton" href="#cuentame">Cuéntame el plan</a>
@@ -87,7 +87,7 @@ const jsonld = [{
   </section>
 
   <section class="contenedor seccion-s" aria-labelledby="t-planes">
-    <h2 id="t-planes" class="titulo-seccion">Un plan en Madrid para cada excusa</h2>
+    <h2 id="t-planes" class="titulo-seccion">Un plan en Madrid para cumpleaños, celebraciones y grupos de amigos</h2>
     <ul class="planes" role="list">
       {planes.map((p) => (
         <li>
@@ -101,14 +101,14 @@ const jsonld = [{
   <section class="contenedor seccion-s" aria-labelledby="t-ventajas">
     <div class="dos">
       <div>
-        <h2 id="t-ventajas">Lo que lo hace plan</h2>
-        <p class="intro">Hay muchos planes en Madrid para un grupo. Casi todos empiezan igual: buscar sitio, reservar y llegar a la hora.</p>
+        <h2 id="t-ventajas">Por qué es un plan cómodo</h2>
+        <p class="intro">Hay muchos planes en Madrid para un grupo, pero casi todos obligan a buscar sitio, reservar y llegar a la hora.</p>
       </div>
       <ul class="ventajas" role="list">
-        <li><strong>Sin reservar.</strong> El sitio es tu salón.</li>
-        <li><strong>Sin desplazarse.</strong> La que cruza Madrid soy yo.</li>
-        <li><strong>Sin desconocidos.</strong> Pintáis solo vosotros.</li>
-        <li><strong>Con algo que llevarse.</strong> Cada uno, su cuadro.</li>
+        <li>No hay que reservar nada, porque el sitio es tu salón.</li>
+        <li>Nadie tiene que desplazarse, la que va hasta allí soy yo.</li>
+        <li>Es un taller privado, así que pintáis solo vosotros.</li>
+        <li>Cada uno se lleva a casa el cuadro que ha pintado.</li>
       </ul>
     </div>
   </section>
@@ -118,8 +118,8 @@ const jsonld = [{
       <div class="dos">
         <h2 id="t-casa">Por qué en tu casa</h2>
         <div class="prosa">
-          <p>Un taller de pintura suele ser en un local, a una hora fija y con gente que no conoces. Este es al revés: tu casa, tu hora y tu grupo.</p>
-          <p>No es una academia. Es un taller privado con una pintora que el resto del año pinta por encargo: playas, montañas y los lugares que le piden.</p>
+          <p>Un taller de pintura suele hacerse en un local, a una hora fija y con gente que no conoces. Este se hace en tu casa, el día y a la hora que os venga bien y solo con tu grupo.</p>
+          <p>No soy una academia, soy una pintora que el resto del año pinta por encargo playas, montañas y los lugares que le piden.</p>
           <p><a class="enlace-fuerte" href="/obra/">Ver lo que pinto</a></p>
         </div>
       </div>
@@ -135,16 +135,16 @@ const jsonld = [{
     <div class="dos">
       <div>
         <h2 id="t-como">Cómo se organiza</h2>
-        <p class="intro">Cuatro pasos y un grupo de WhatsApp menos: lo hablamos tú y yo.</p>
+        <p class="intro">Son cuatro pasos, y lo hablamos todo tú y yo por WhatsApp.</p>
         <figure class="mesa">
           <Imagen src={mesa.src} alt={mesa.alt} sizes="(min-width: 60rem) 30vw, 60vw" maximo={960} />
-          <figcaption class="nota">La mesa de mi estudio. La tuya quedará parecida.</figcaption>
+          <figcaption class="nota">Así está la mesa de mi estudio, y la de tu casa quedará parecida.</figcaption>
         </figure>
       </div>
       <div>
         <Pasos pasos={pasos} />
         <Pendiente titulo="Por confirmar de los talleres">
-          <p>Precio o cómo lo calculas, tamaño de grupo, duración, qué llevas tú y qué pone la casa, edades y hasta dónde te desplazas. Y fotos de un taller, con permiso de quien salga: ahora la página no enseña ninguna.</p>
+          <p>Precio o cómo lo calculas, tamaño de grupo, duración, qué llevas tú y qué pone la casa, edades y hasta dónde te desplazas. Y fotos de un taller, con permiso de quien salga, porque ahora la página no enseña ninguna.</p>
         </Pendiente>
       </div>
     </div>

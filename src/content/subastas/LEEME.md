@@ -55,7 +55,7 @@ Lo que sigue explica lo mismo a mano, campo a campo.
 | `entrega`, `pago` | Una frase cada una. Salen tal cual en la página |
 | `nota` | Cualquier aviso propio de esta subasta, o `null` |
 | `pujas` | Las pujas confirmadas (ver abajo) |
-| `actualizado` | Cuándo se apuntó la última puja. Sale como «Marcador puesto al día el…» |
+| `actualizado` | Cuándo se apuntó la última puja. Sale como “Marcador puesto al día el…” |
 | `adjudicada` | Al cerrar: `{ "importe": 230, "paleta": 3 }` |
 | `publicada` | `true` para que salga en la web. Con `false` solo se ve en la vista previa |
 
@@ -77,10 +77,10 @@ El orden da igual: la web las ordena sola. Al guardar el cambio en GitHub, la we
 ## Cerrar
 
 A la hora de cierre la página deja de admitir pujas sola. Después, con el resultado confirmado, se pone
-`"adjudicada": { "importe": 230, "paleta": 3 }` y la página enseña «Adjudicado por 230 €».
+`"adjudicada": { "importe": 230, "paleta": 3 }` y la página enseña “Adjudicado por 230 €”.
 En la ficha de la obra conviene cambiar el estado a `"vendida"`.
 
 ## Qué pasa en el resto de la web
 
 Mientras una subasta está abierta o a punto de abrir, sale sola en una franja arriba de todas las páginas,
-en la portada y en la ficha del cuadro. Al cerrar, desaparece de esos sitios y queda en «Subastas cerradas».
+en la portada y en la ficha del cuadro. Al cerrar, desaparece de esos sitios y queda en “Subastas cerradas”.

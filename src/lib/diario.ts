@@ -18,7 +18,7 @@ export interface Nota {
   llamada: Llamada;
   publicada: boolean;
   minutos: number;
-  /** Fichas de las que habla la nota: las de «obras» y las enlazadas en el texto. */
+  /** Fichas de las que habla la nota: las de “obras” y las enlazadas en el texto. */
   menciona: string[];
   /** El texto de la nota, en Markdown. */
   texto: string;
@@ -26,7 +26,7 @@ export interface Nota {
 }
 
 const archivos = import.meta.glob<MarkdownInstance<Record<string, any>>>('/src/content/diario/*.md', { eager: true });
-const falta = (slug: string, que: string): never => { throw new Error(`Nota «${slug}»: ${que}`); };
+const falta = (slug: string, que: string): never => { throw new Error(`Nota “${slug}”: ${que}`); };
 const foto = (slug: string, f: { obra: string; n?: number }) => (f?.obra ? fotoDe(f.obra, f.n ?? 1) : falta(slug, 'cada foto lleva la obra y el número: { obra: "orilla-viva", n: 1 }'));
 
 const todas: Nota[] = Object.entries(archivos)
@@ -34,7 +34,7 @@ const todas: Nota[] = Object.entries(archivos)
   .map(([ruta, m]) => {
     const slug = ruta.split('/').pop()!.replace('.md', '');
     const d = m.frontmatter;
-    for (const campo of ['titulo', 'descripcion', 'resumen', 'fecha', 'categoria', 'portada']) if (!d[campo]) falta(slug, `falta «${campo}» en la cabecera`);
+    for (const campo of ['titulo', 'descripcion', 'resumen', 'fecha', 'categoria', 'portada']) if (!d[campo]) falta(slug, `falta “${campo}” en la cabecera`);
     const crudo = m.rawContent();
     const palabras = crudo.split(/\s+/).filter(Boolean).length;
     const menciona = [...new Set([...(d.obras ?? []), ...[...crudo.matchAll(/\]\(\/obra\/([a-z0-9-]+)\/\)/g)].map((x) => x[1])])] as string[];
@@ -54,7 +54,7 @@ export const notas = todas.filter((n) => VISTA_PREVIA || n.publicada);
 export const notasDe = (obraSlug: string) => notas.filter((n) => n.menciona.includes(obraSlug));
 
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-/** «28 de noviembre de 2026» a partir de 2026-11-28. */
+/** “28 de noviembre de 2026” a partir de 2026-11-28. */
 export function fechaNota(iso: string): string {
   const [a, m, d] = iso.split('-').map(Number);
   return `${d} de ${MESES[m - 1]} de ${a}`;
