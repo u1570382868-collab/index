@@ -74,7 +74,7 @@ public/                   Icono, imagen para compartir, vídeo y los dos archivo
   "medidas": { "ancho": 150, "alto": 50, "paneles": 1 },   // en centímetros, de cada lienzo
   "estado": "vendida",             // disponible, reservada, vendida, encargo-entregado, obra-de-estudio o por-confirmar
   "precio": null,                  // solo si está disponible, con IVA
-  "ocasion": null,                 // «Regalo de boda», «Encargo»…
+  "ocasion": null,                 // «Regalo de boda», «Regalo de cumpleaños», «Encargo»… Escrita así, la ficha sale sola en su página de regalos
   "lugar": null,
   "historia": "Dos a cuatro frases de Carmen. Un salto de línea separa párrafos.",
   "colecciones": ["marinas"],      // la primera es la principal

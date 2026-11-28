@@ -115,20 +115,23 @@ export function textoTecnica(o: Obra): string {
   return o.tecnica ?? (o.soporte === 'lienzo' ? 'Pintura sobre lienzo' : 'Sobre papel');
 }
 
+/** Une con espacios duros «60 × 40 cm» para que una medida no se parta entre dos líneas. */
+export const sinPartir = (t: string) => t.replace(/(\d) × (\d)/g, '$1\u00a0×\u00a0$2').replace(/(\d) cm\b/g, '$1\u00a0cm');
+
 export function textoMedidas(o: Obra): string | null {
-  if (o.medidasTexto) return o.medidasTexto;
+  if (o.medidasTexto) return sinPartir(o.medidasTexto);
   if (!o.medidas) return null;
   const { ancho, alto, paneles } = o.medidas;
-  const base = `${ancho} × ${alto} cm`;
+  const base = sinPartir(`${ancho} × ${alto} cm`);
   return paneles > 1 ? `${base} cada ${o.soporte === 'lienzo' ? 'lienzo' : 'pieza'}` : base;
 }
 
 /** Medidas en corto, para las tarjetas: “3 de 60 × 60 cm”. */
 export function medidasCortas(o: Obra): string | null {
-  if (o.medidasTexto) return o.medidasTexto.split(',')[0];
+  if (o.medidasTexto) return sinPartir(o.medidasTexto.split(',')[0]);
   if (!o.medidas) return null;
   const { ancho, alto, paneles } = o.medidas;
-  return paneles > 1 ? `${paneles} de ${ancho} × ${alto} cm` : `${ancho} × ${alto} cm`;
+  return sinPartir(paneles > 1 ? `${paneles} de ${ancho} × ${alto} cm` : `${ancho} × ${alto} cm`);
 }
 
 export function textoFormato(o: Obra): string {

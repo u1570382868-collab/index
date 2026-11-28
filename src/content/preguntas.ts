@@ -14,7 +14,8 @@ export const ENCARGOS: Pregunta[] = [
   { p: '¿Va enmarcado?', r: 'No hace falta, porque pinto los cantos del lienzo para que se pueda colgar tal cual.' },
   { p: '¿Va firmado?', r: 'Sí, todos llevan mi firma, que es C.delri.' },
   { p: '¿Envías fuera de Madrid?', r: 'Yo estoy en Madrid, pero si vives fuera cuéntame dónde y vemos cómo hacértelo llegar.' },
-  { p: '¿Puede ser un regalo?', r: 'Sí, varios de mis encargos han sido regalos de boda y alguno de cumpleaños.', enlace: { href: '/encargos/regalo-de-boda/', texto: 'Un cuadro como regalo de boda' } },
+  { p: '¿Puede ser un regalo?', r: 'Sí, varios de mis encargos han sido regalos de boda y otros, de cumpleaños.', enlace: { href: '/encargos/regalo-de-boda/', texto: 'Un cuadro como regalo de boda' } },
+  { p: '¿Y para un cumpleaños?', r: 'Para regalar en un cumpleaños he pintado Covadonga, unos corzos en Asturias y la playa de Zarautz.', enlace: { href: '/encargos/regalo-de-cumpleanos/', texto: 'Un cuadro como regalo de cumpleaños' } },
   { p: '¿Y si lo quiero en acuarela?', r: 'También pinto en acuarela ciudades, fachadas y playas, sobre papel.', enlace: { href: '/acuarelas/', texto: 'Ver las acuarelas' } },
   { p: '¿Haces talleres?', r: 'Sí, voy a tu casa, en Madrid, para cumpleaños, celebraciones y planes con amigos.', enlace: { href: '/talleres/', texto: 'Talleres de pintura a domicilio' } },
 ];

@@ -78,5 +78,6 @@ export const GET: APIRoute = ({ site }) => {
     }),
     '',
   ];
-  return new Response(lineas.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  // En texto plano los espacios duros no hacen falta y a una máquina le estorban, así que salen como espacios normales.
+  return new Response(lineas.join('\n').replace(/\u00a0/g, ' '), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

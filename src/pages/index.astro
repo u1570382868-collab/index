@@ -95,6 +95,7 @@ const formatos = [
         </li>
       ))}
     </ul>
+    <p class="para-regalar">Si es para regalar, mira cómo se encarga un cuadro <a href="/encargos/regalo-de-boda/">para una boda</a> o <a href="/encargos/regalo-de-cumpleanos/">para un cumpleaños</a>.</p>
   </section>
 
   {recientes.length > 0 && (
@@ -232,6 +233,7 @@ const formatos = [
   .puerta p { max-width: 24rem; }
   .puerta-enlace { font-weight: 520; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; margin-top: 0.2rem; }
   .puerta:hover .puerta-enlace, .puerta:hover h3 a { color: var(--poso); }
+  .para-regalar { margin-top: clamp(1.5rem, 1rem + 2vw, 2.5rem); font-size: var(--t-20); max-width: 40rem; }
   @media (max-width: 39.99rem) {
     .puertas { gap: 0; }
     .puerta { grid-template-columns: 6.75rem minmax(0, 1fr); column-gap: 1rem; row-gap: 0.2rem; padding-block: 1.1rem; border-top: 1px solid var(--linea); }

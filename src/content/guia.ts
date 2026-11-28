@@ -15,6 +15,7 @@ export const SERVICIOS: Servicio[] = [
   { nombre: 'Cuadros personalizados por encargo', ruta: '/encargos/', texto: 'cómo se encarga un cuadro de un lugar, qué medidas pinta y qué conviene contarle.', catalogo: true },
   { nombre: 'Qué medida de cuadro elegir', ruta: '/encargos/que-medida-elegir/', texto: 'herramienta que dibuja a escala, sobre el ancho de un sofá, las medidas de cuadro que le van.' },
   { nombre: 'Un cuadro como regalo de boda', ruta: '/encargos/regalo-de-boda/', texto: 'un cuadro del lugar de los novios para regalar.' },
+  { nombre: 'Un cuadro como regalo de cumpleaños', ruta: '/encargos/regalo-de-cumpleanos/', texto: 'un cuadro de la playa, el pueblo o el monte de alguien para regalárselo en su cumpleaños.' },
   { nombre: 'Papelería de boda en acuarela', ruta: '/bodas/', texto: 'invitaciones, meseros y recordatorios pintados a mano.', catalogo: true },
   { nombre: 'Invitaciones de boda en acuarela', ruta: '/bodas/invitaciones/', texto: 'la iglesia y el lugar de la celebración, pintados para la invitación.' },
   { nombre: 'Meseros de boda y seating plan en acuarela', ruta: '/bodas/meseros-y-seating-plan/', texto: 'cada mesa, un lugar pintado en acuarela, e ideas para nombrar las mesas.' },
