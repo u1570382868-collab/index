@@ -1,0 +1,62 @@
+---
+// Tarjeta de una subasta: foto, fase, puja más alta y cuándo cierra. Se usa en /subastas/ y en la portada.
+import Imagen from './Imagen.astro';
+import { cuandoPartes, cuantasPujas, euros, faseDe, masAlta, type Subasta } from '../lib/subastas';
+import { imagenTarjeta, medidasCortas, textoTecnica } from '../lib/obras';
+
+interface Props { subasta: Subasta; nivel?: 'h2' | 'h3' }
+const { subasta: s, nivel = 'h3' } = Astro.props;
+const alta = masAlta(s);
+const img = imagenTarjeta(s.obra);
+const Titulo = nivel;
+const href = `/subastas/${s.slug}/`;
+const abre = cuandoPartes(s.abre);
+const cierra = cuandoPartes(s.cierra);
+---
+<article class="st" data-subasta data-abre={s.abre} data-cierra={s.cierra} data-fase={faseDe(s)}>
+  <a class="foto" href={href} tabindex="-1" aria-hidden="true">
+    <Imagen src={img.src} alt="" sizes="(min-width: 60rem) 34vw, 66vw" maximo={1280} />
+  </a>
+  <div class="texto">
+    <p>
+      <span class="fase"><span class="solo-abierta">Abierta</span><span class="solo-proxima">Próxima</span><span class="solo-cerrada">Cerrada</span></span>
+      {s.ejemplo && <span class="nota ejemplo">Ejemplo, con cifras inventadas</span>}
+    </p>
+    <Titulo class="titulo"><a href={href}>{s.obra.titulo}</a></Titulo>
+    <p class="nota cifras">{[textoTecnica(s.obra), medidasCortas(s.obra)].filter(Boolean).join(', ')}</p>
+    <dl class="cifras">
+      <div>
+        <dt>{alta ? 'Puja más alta' : 'Precio de salida'}</dt>
+        <dd class="importe">{euros(alta?.importe ?? s.salida)}</dd>
+        {alta && <dd class="nota">{cuantasPujas(s)}. Salió en {euros(s.salida)}</dd>}
+      </div>
+      <div>
+        <dt><span class="solo-abierta">Cierra</span><span class="solo-proxima">Abre</span><span class="solo-cerrada">Cerró</span></dt>
+        <dd class="fecha"><span class="solo-proxima">{abre.dia} <span class="junto">a las {abre.hora}</span></span><span class="no-proxima">{cierra.dia} <span class="junto">a las {cierra.hora}</span></span></dd>
+        <dd class="nota" data-cuenta></dd>
+      </div>
+    </dl>
+    <p class="accion">
+      <a class="boton" href={href}><span class="solo-abierta">Ver y pujar</span><span class="solo-proxima">Ver el cuadro</span><span class="solo-cerrada">Ver cómo acabó</span></a>
+    </p>
+  </div>
+</article>
+
+<style>
+  .st { display: grid; gap: 1.5rem; align-items: center; }
+  @media (min-width: 52rem) { .st { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 1rem + 4vw, 4.5rem); } }
+  .foto { display: block; background: var(--niebla-2); }
+  .foto :global(img) { width: 100%; height: auto; }
+  .texto { display: grid; gap: 0.75rem; align-content: start; }
+  .ejemplo { margin-left: 0.6rem; color: var(--poso); }
+  .titulo { font-size: var(--t-44); font-variation-settings: 'opsz' 96; font-weight: 380; line-height: 1.05; letter-spacing: -0.012em; }
+  .titulo a { color: var(--noche); text-decoration: none; }
+  .titulo a:hover { color: var(--poso); }
+  dl.cifras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.5rem; margin-top: 0.5rem; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); padding-block: 1rem; }
+  dt { font-size: var(--t-15); color: var(--tenue); }
+  .importe { font-family: var(--serif); font-variation-settings: 'opsz' 96; font-size: var(--t-44); font-weight: 380; line-height: 1.1; font-variant-numeric: lining-nums; }
+  .fecha { font-size: var(--t-20); line-height: 1.3; margin-top: 0.3rem; }
+  .fecha::first-letter { text-transform: uppercase; }
+  .accion { margin-top: 0.5rem; }
+  @media (max-width: 26rem) { dl.cifras { grid-template-columns: 1fr; gap: 1rem; } }
+</style>

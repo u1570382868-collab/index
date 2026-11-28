@@ -10,6 +10,7 @@ import {
   COLECCIONES, HUECO, anchoTotal, botonDe, imagenTarjeta, medidasCortas, obras, textoEstado, textoFormato, textoMedidas, textoTecnica, type Obra,
 } from '../../lib/obras';
 import { MENSAJES, fechaLarga, wa } from '../../lib/site';
+import { cuando, euros, faseDe, subastaViva } from '../../lib/subastas';
 
 export function getStaticPaths() {
   return obras.map((obra) => ({ params: { slug: obra.slug }, props: { obra } }));
@@ -74,6 +75,7 @@ const artwork: Record<string, unknown> = {
     offers: { '@type': 'Offer', price: obra.precio, priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url },
   } : {}),
 };
+const subasta = subastaViva(obra.slug);
 const pendientes = [...obra.pendiente, ...(obra.aprobada ? [] : ['Cuando la des por buena, la marco como aprobada y sale en la web publicada.'])];
 ---
 <Base titulo={titulo} descripcion={descripcion} imagen={compartir.src} imagenAlt={deTarjeta.alt} migas={migas} jsonld={[artwork]}>
@@ -109,8 +111,17 @@ const pendientes = [...obra.pendiente, ...(obra.aprobada ? [] : ['Cuando la des 
         {obra.estado === 'disponible' && obra.precio && <><dt>Precio</dt><dd>{obra.precio.toLocaleString('es-ES')} €, IVA incluido</dd></>}
       </dl>
 
+      {subasta && (
+        <div class="en-subasta" data-subasta data-abre={subasta.abre} data-cierra={subasta.cierra} data-fase={faseDe(subasta)}>
+          <p class="solo-abierta"><strong>Este cuadro está en subasta.</strong> Sale en {euros(subasta.salida)} y cierra el {cuando(subasta.cierra)}.</p>
+          <p class="solo-proxima"><strong>Este cuadro sale a subasta.</strong> Abre el {cuando(subasta.abre)}, desde {euros(subasta.salida)}.</p>
+          <p class="solo-cerrada"><strong>Este cuadro ha salido a subasta.</strong> La subasta ya ha cerrado.</p>
+          <p><a class="boton" href={`/subastas/${subasta.slug}/`}><span class="solo-abierta">Ver y pujar</span><span class="solo-proxima">Ver la subasta</span><span class="solo-cerrada">Ver cómo acabó</span></a></p>
+        </div>
+      )}
+
       <div class="botones">
-        <a class="boton" href={boton.href} rel="noopener" data-wa="ficha">{boton.texto}</a>
+        <a class:list={['boton', { linea: !!subasta }]} href={boton.href} rel="noopener" data-wa="ficha">{boton.texto}</a>
         {boton.texto !== 'Quiero algo parecido' && !esBoda && (
           <a class="boton linea" href={wa(MENSAJES.parecido(`${obra.titulo} (${obra.referencia})`))} rel="noopener" data-wa="ficha-parecido">Quiero algo parecido</a>
         )}
@@ -193,6 +204,8 @@ const pendientes = [...obra.pendiente, ...(obra.aprobada ? [] : ['Cuando la des 
   .ref { letter-spacing: 0.04em; margin-bottom: 0.5rem; }
   h1 { font-size: var(--t-64); }
   .historia { font-size: var(--t-20); line-height: 1.5; max-width: 34rem; }
+  .en-subasta { display: grid; gap: 0.9rem; padding-block: 1.1rem; border-top: 1px solid var(--noche); border-bottom: 1px solid var(--noche); }
+  .en-subasta p + p { margin-top: 0; }
   .escala-rej { display: grid; gap: 2rem; align-items: center; }
   @media (min-width: 56rem) { .escala-rej { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 4rem; } }
   .espacio { margin-top: 1rem; max-width: 30rem; }
