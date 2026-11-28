@@ -1,5 +1,4 @@
 ---
-import { getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Migas from '../../components/Migas.astro';
 import Imagen from '../../components/Imagen.astro';
@@ -7,9 +6,10 @@ import Escala from '../../components/Escala.astro';
 import Pendiente from '../../components/Pendiente.astro';
 import ObraTarjeta from '../../components/ObraTarjeta.astro';
 import {
-  COLECCIONES, HUECO, anchoTotal, botonDe, esGrande, imagenTarjeta, obras, paraMenores, tecnicaYMedidas, textoEstado, textoFormato, textoMedidas, textoTecnica, type Obra,
+  COLECCIONES, CONJUNTOS, HUECO, anchoTotal, botonDe, esConjunto, esGrande, imagenTarjeta, obras, paraMenores, tecnicaYMedidas, textoEstado, textoFormato, textoMedidas, textoTecnica, vecinas, type Obra,
 } from '../../lib/obras';
-import { MENSAJES, enviar, fechaLarga, wa } from '../../lib/site';
+import { MENSAJES, enLetras, enviar, fechaLarga, wa } from '../../lib/site';
+import { paraCompartir } from '../../lib/compartir';
 import { notasDe } from '../../lib/diario';
 import { piezaDe } from '../../content/bodas';
 import { cuando, euros, faseDe, subastaViva } from '../../lib/subastas';
@@ -59,7 +59,7 @@ const monta = (conLugar: boolean, conCiudad: boolean) => [
 const descripcion = [monta(true, true), monta(true, false), monta(false, false)].find((d) => d.length <= 160) ?? monta(false, false);
 
 const deTarjeta = imagenTarjeta(obra);
-const compartir = await getImage({ src: deTarjeta.src, width: Math.min(deTarjeta.src.width, 1200), format: 'jpg', quality: 86 });
+const compartir = await paraCompartir(deTarjeta.src);
 const migas = [
   { nombre: 'Obra', href: '/obra/' },
   ...(coleccion ? [{ nombre: coleccion.nombre, href: `/${coleccion.slug}/` }] : esBoda ? [{ nombre: 'Bodas', href: '/bodas/' }] : []),
@@ -98,6 +98,10 @@ const artwork: Record<string, unknown> = {
   } : {}),
 };
 const subasta = subastaViva(obra.slug);
+// Los dípticos y los trípticos enlazan con la página que los reúne. El dato «Formato» lleva a su parte y el enlace del final, al principio de la página.
+const conjunto = esConjunto(obra) ? `/${CONJUNTOS}/#${obra.formato === 'diptico' ? 'dipticos' : 'tripticos'}` : null;
+// El paso a la ficha anterior y a la siguiente sigue el orden del catálogo de /obra/.
+const { anterior, siguiente } = vecinas(obra);
 const enDiario = notasDe(obra.slug);
 const pendientes = [...obra.pendiente, ...(obra.aprobada ? [] : ['Cuando la des por buena, la marco como aprobada y sale en la web publicada.'])];
 ---
@@ -127,7 +131,7 @@ const pendientes = [...obra.pendiente, ...(obra.aprobada ? [] : ['Cuando la des 
         <dt>Año</dt><dd>{obra.anio}</dd>
         <dt>Técnica</dt><dd>{textoTecnica(obra)}</dd>
         {medidas && <><dt>Medidas</dt><dd>{medidas}</dd></>}
-        {esLienzo && <><dt>Formato</dt><dd>{textoFormato(obra)}</dd></>}
+        {esLienzo && <><dt>Formato</dt><dd>{conjunto ? <a href={conjunto}>{textoFormato(obra)}</a> : textoFormato(obra)}</dd></>}
         {obra.lugar && <><dt>Lugar</dt><dd>{obra.lugar}</dd></>}
         {obra.ocasion && <><dt>Ocasión</dt><dd>{obra.ocasion}</dd></>}
         {estado && <><dt>Estado</dt><dd>{estado}</dd></>}
@@ -188,7 +192,7 @@ const pendientes = [...obra.pendiente, ...(obra.aprobada ? [] : ['Cuando la des 
           <h2>Cuánto ocupa</h2>
           <p class="espacio">
             {obra.medidas.paneles > 1
-              ? `Son ${obra.medidas.paneles} lienzos de ${obra.medidas.ancho} × ${obra.medidas.alto} cm. Colgados en fila, con ${HUECO} cm entre ellos, ocupan ${anchoTotal(obra.medidas)} cm de pared.`
+              ? `Son ${enLetras(obra.medidas.paneles)} lienzos de ${obra.medidas.ancho} × ${obra.medidas.alto} cm. Colgados en fila, con ${HUECO} cm entre ellos, ocupan ${anchoTotal(obra.medidas)} cm de pared.`
               : `Mide ${obra.medidas.ancho} cm de ancho por ${obra.medidas.alto} cm de alto.`}
             {' '}Si dudas con el tamaño para tu casa, mándame una foto de la pared y lo vemos.
           </p>
@@ -208,6 +212,7 @@ const pendientes = [...obra.pendiente, ...(obra.aprobada ? [] : ['Cuando la des 
       <p class="volver">
         {coleccion && <a class="enlace-fuerte" href={`/${coleccion.slug}/`}>Ver {coleccion.h1.toLowerCase()}</a>}
         {esGrande(obra) && <a class="enlace-fuerte" href="/cuadros-grandes/">Ver cuadros grandes para el salón</a>}
+        {conjunto && <a class="enlace-fuerte" href={`/${CONJUNTOS}/`}>Ver dípticos y trípticos</a>}
         {pieza && <a class="enlace-fuerte" href={`/bodas/${pieza.slug}/`}>{pieza.h1}</a>}
         {obra.lugar && <a class="enlace-fuerte" href="/lugares/">Ver los lugares que he pintado</a>}
         {obra.ocasion === 'Regalo de boda' && <a class="enlace-fuerte" href="/encargos/regalo-de-boda/">Un cuadro como regalo de boda</a>}
@@ -216,6 +221,25 @@ const pendientes = [...obra.pendiente, ...(obra.aprobada ? [] : ['Cuando la des 
         <a class="enlace-fuerte" href="/obra/">Ver toda la obra</a>
       </p>
     </section>
+  )}
+
+  {(anterior || siguiente) && (
+    <nav class="contenedor paso" aria-label="Ficha anterior y siguiente">
+      <div class="paso-rej">
+        {anterior && (
+          <a class="ant" href={`/obra/${anterior.slug}/`} rel="prev">
+            <span class="nota">Anterior</span>
+            <span class="t">{anterior.titulo}</span>
+          </a>
+        )}
+        {siguiente && (
+          <a class="sig" href={`/obra/${siguiente.slug}/`} rel="next">
+            <span class="nota">Siguiente</span>
+            <span class="t">{siguiente.titulo}</span>
+          </a>
+        )}
+      </div>
+    </nav>
   )}
 </Base>
 
@@ -252,4 +276,17 @@ const pendientes = [...obra.pendiente, ...(obra.aprobada ? [] : ['Cuando la des 
   .espacio { margin-top: 1rem; max-width: 30rem; }
   .otras { margin-bottom: 2rem; }
   .volver { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin-top: 2.5rem; }
+  /* Paso a la ficha anterior y a la siguiente, en el orden del catálogo. */
+  .banda + .paso { margin-top: var(--aire-s); }
+  .paso-rej { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; border-top: 1px solid var(--noche); }
+  .paso a { display: grid; gap: 0.2rem; align-content: start; padding-block: 1.1rem 0.5rem; color: var(--noche); text-decoration: none; }
+  .paso .sig { grid-column: 2; justify-items: end; text-align: right; }
+  .paso .t { font-family: var(--serif); font-variation-settings: 'opsz' 30; font-size: var(--t-24); line-height: 1.2; text-wrap: balance; }
+  .paso a:hover .t { color: var(--poso); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  @media (max-width: 39.99rem) {
+    .paso-rej { grid-template-columns: 1fr; }
+    .paso .sig { grid-column: 1; justify-items: start; text-align: left; }
+    .paso .ant + .sig { border-top: 1px solid var(--linea); }
+    .paso a { padding-block: 0.9rem; }
+  }
 </style>

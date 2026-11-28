@@ -1,16 +1,17 @@
 ---
 // Mapa de línea de la España peninsular con un punto en cada lugar pintado.
 // Es un dibujo, no un mapa para tocar: los enlaces a cada lugar van en la lista de al lado.
+// Cada punto lleva el nombre de su lugar, para que la página pueda resaltarlo cuando se señala ese nombre en la lista.
 import { MAPA, proyecta } from '../content/lugares';
 
-interface Props { puntos: { lon: number; lat: number }[]; descripcion: string }
+interface Props { puntos: { nombre: string; lon: number; lat: number }[]; descripcion: string }
 const { puntos, descripcion } = Astro.props;
 ---
 <svg class="mapa" viewBox={`0 0 ${MAPA.ancho} ${MAPA.alto}`} role="img" aria-label={descripcion}>
   <path class="tierra" d={MAPA.contorno} />
   {puntos.map((p) => {
     const [x, y] = proyecta(p.lon, p.lat);
-    return <circle class="punto" cx={x} cy={y} r="7.5" />;
+    return <circle class="punto" cx={x} cy={y} r="7.5" data-lugar={p.nombre}><title>{p.nombre}</title></circle>;
   })}
 </svg>
 
@@ -19,4 +20,5 @@ const { puntos, descripcion } = Astro.props;
   .tierra { fill: var(--niebla-2); stroke: var(--pizarra); stroke-width: 1; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
   /* Algo transparentes, para que donde hay varios lugares juntos se vea más oscuro. */
   .punto { fill: var(--poso); fill-opacity: 0.74; }
+  .punto.activo { fill: var(--noche); fill-opacity: 1; stroke: var(--noche); stroke-width: 7; }
 </style>

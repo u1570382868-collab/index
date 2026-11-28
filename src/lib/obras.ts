@@ -80,10 +80,29 @@ export const obras: Obra[] = todas.filter((o) => VISTA_PREVIA || o.aprobada);
 
 export const lienzos = obras.filter((o) => o.soporte === 'lienzo');
 export const papel = obras.filter((o) => o.soporte === 'papel');
+
+/** El catálogo en el orden en que se enseña en /obra/: cuadros desde 2024, primeros encargos, acuarela y papel, y papelería de boda.
+ *  La página de la obra pinta estos cuatro grupos, y cada ficha usa el mismo orden para pasar a la anterior y a la siguiente. */
+const soloBoda = (o: Obra) => o.colecciones.includes('bodas') && !o.colecciones.includes('acuarelas');
+export const CATALOGO = {
+  recientes: lienzos.filter((o) => o.fecha >= '2024'),
+  primeros: lienzos.filter((o) => o.fecha < '2024'),
+  papel: papel.filter((o) => !soloBoda(o)),
+  boda: papel.filter(soloBoda),
+};
+const enOrden: Obra[] = [...CATALOGO.recientes, ...CATALOGO.primeros, ...CATALOGO.papel, ...CATALOGO.boda];
+/** La ficha anterior y la siguiente en el orden del catálogo. En la primera y en la última no se da la vuelta. */
+export function vecinas(o: Obra): { anterior: Obra | null; siguiente: Obra | null } {
+  const i = enOrden.findIndex((x) => x.slug === o.slug);
+  return { anterior: enOrden[i - 1] ?? null, siguiente: i < 0 ? null : enOrden[i + 1] ?? null };
+}
 export const obraPorSlug = (slug: string) => obras.find((o) => o.slug === slug);
-/** Las obras de una colección. “Cuadros grandes” no se apunta en las fichas: sale sola de las medidas. */
+/** Las obras de una colección. Dos no se apuntan en las fichas porque salen solas de sus datos:
+ *  “Cuadros grandes”, de las medidas, y “Dípticos y trípticos”, del formato. */
 export function obrasDe(coleccion: string): Obra[] {
-  return coleccion === GRANDES ? grandes() : obras.filter((o) => o.colecciones.includes(coleccion));
+  if (coleccion === GRANDES) return grandes();
+  if (coleccion === CONJUNTOS) return obras.filter(esConjunto);
+  return obras.filter((o) => o.colecciones.includes(coleccion));
 }
 export const dePortada = () => obras.filter((o) => o.portada !== null).sort((a, b) => a.portada! - b.portada!);
 
@@ -113,6 +132,10 @@ export const esGrande = (o: Obra) => o.soporte === 'lienzo' && o.formato !== 'se
 /** De más a menos ancho. */
 const grandes = () => obras.filter(esGrande).sort((a, b) => anchoTotal(b.medidas!) - anchoTotal(a.medidas!));
 
+// “Dípticos y trípticos”: los cuadros de dos y de tres lienzos. Las series y las parejas de acuarelas no entran.
+export const CONJUNTOS = 'dipticos-y-tripticos';
+export const esConjunto = (o: Obra) => o.soporte === 'lienzo' && (o.formato === 'diptico' || o.formato === 'triptico');
+
 const nombreFormato: Record<Formato, string> = { unica: 'Pieza única', diptico: 'Díptico', triptico: 'Tríptico', serie: 'Serie' };
 
 export function textoTecnica(o: Obra): string {
@@ -127,25 +150,25 @@ export function tecnicaYMedidas(o: Obra): string {
   return [tecnica, medidas].filter(Boolean).join(', ');
 }
 
-/** Une con espacios duros «60 × 40 cm» para que una medida no se parta entre dos líneas. */
-export const sinPartir = (t: string) => t.replace(/(\d) × (\d)/g, '$1\u00a0×\u00a0$2').replace(/(\d) cm\b/g, '$1\u00a0cm');
+// Las medidas se escriben con espacios normales. Al construir la web, scripts/espacios.mjs los cambia por espacios duros
+// en el texto de las páginas, para que «60 × 40 cm» no se parta entre dos líneas.
 
 export function textoMedidas(o: Obra): string | null {
-  if (o.medidasTexto) return sinPartir(o.medidasTexto);
+  if (o.medidasTexto) return o.medidasTexto;
   if (!o.medidas) return null;
   const { ancho, alto, paneles } = o.medidas;
-  const base = sinPartir(`${ancho} × ${alto} cm`);
+  const base = `${ancho} × ${alto} cm`;
   return paneles > 1 ? `${base} cada ${o.soporte === 'lienzo' ? 'lienzo' : 'pieza'}` : base;
 }
 
 /** Medidas en corto, para las tarjetas, como se dirían de palabra: “tres lienzos de 60 × 60 cm”. */
 export function medidasCortas(o: Obra): string | null {
-  if (o.medidasTexto) return sinPartir(o.medidasTexto.split(',')[0]);
+  if (o.medidasTexto) return o.medidasTexto.split(',')[0];
   if (!o.medidas) return null;
   const { ancho, alto, paneles } = o.medidas;
   const base = `${ancho} × ${alto} cm`;
-  if (paneles < 2) return sinPartir(base);
-  return sinPartir(`${enLetras(paneles)} ${o.soporte === 'lienzo' ? 'lienzos' : 'piezas'} de ${base}`);
+  if (paneles < 2) return base;
+  return `${enLetras(paneles)} ${o.soporte === 'lienzo' ? 'lienzos' : 'piezas'} de ${base}`;
 }
 
 export function textoFormato(o: Obra): string {
@@ -222,6 +245,11 @@ export const COLECCIONES: Coleccion[] = [
     slug: GRANDES, nombre: 'Grandes', h1: 'Cuadros grandes para el salón',
     titulo: 'Cuadros grandes y modernos para el salón | Carmen del Río',
     descripcion: 'Cuadros grandes para el salón, pintados a mano y con textura, desde piezas de 150 cm hasta trípticos que ocupan 190 cm de pared, cada uno con sus medidas.',
+  },
+  {
+    slug: CONJUNTOS, nombre: 'Dípticos y trípticos', h1: 'Dípticos y trípticos',
+    titulo: 'Cuadros dípticos y trípticos pintados a mano | Carmen del Río',
+    descripcion: 'Cuadros de dos y de tres lienzos pintados a mano, del díptico de 30 × 30 cm al tríptico de 60 × 90 cm, cada uno con sus medidas y lo que ocupa en la pared.',
   },
   {
     slug: 'acuarelas', nombre: 'Acuarelas', h1: 'Acuarelas',

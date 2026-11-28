@@ -98,7 +98,7 @@ export const subastaViva = (obraSlug: string) => vivas.find((s) => s.obra.slug =
 export const masAlta = (s: Subasta): Puja | null => s.pujas[0] ?? null;
 /** Lo mínimo que vale la siguiente puja. */
 export const minima = (s: Subasta) => (s.pujas.length ? s.pujas[0].importe + s.incremento : s.salida);
-export const euros = (n: number) => `${n.toLocaleString('es-ES')} €`;
+export const euros = (n: number) => `${n.toLocaleString('es-ES')} €`;
 export const cuantasPujas = (s: Subasta) => (s.pujas.length === 1 ? '1 puja' : `${s.pujas.length} pujas`);
 
 const partes = (iso: string, opciones: Intl.DateTimeFormatOptions) =>

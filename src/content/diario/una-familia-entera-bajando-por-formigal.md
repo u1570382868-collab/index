@@ -1,7 +1,7 @@
 ---
 titulo: "Padres, siete hijos y el perro esquiando en Formigal"
-descripcion: "Cuento cómo pinté a una familia entera esquiando en Formigal, con nueve esquiadores y un perro en un lienzo de 100 × 60 cm en el que manda la montaña."
-resumen: "El encargo era una familia entera esquiando junta, nueve esquiadores y un perro en un lienzo de 100 × 60 cm."
+descripcion: "Cuento cómo pinté a una familia entera esquiando en Formigal, con nueve esquiadores y un perro en un lienzo de 100 × 60 cm en el que manda la montaña."
+resumen: "El encargo era una familia entera esquiando junta, nueve esquiadores y un perro en un lienzo de 100 × 60 cm."
 fecha: 2026-11-28
 orden: 1
 categoria: Encargos
@@ -17,7 +17,7 @@ El encargo era pintar a una familia de esquiadores en Formigal, descendiendo la 
 
 ## Diez figuras y una montaña
 
-En un lienzo de 100 × 60 cm, diez figuras no pueden ser grandes, y tampoco hacía falta. La montaña ocupa casi todo el cuadro y la familia es una fila pequeña que baja por la pista.
+En un lienzo de 100 × 60 cm, diez figuras no pueden ser grandes, y tampoco hacía falta. La montaña ocupa casi todo el cuadro y la familia es una fila pequeña que baja por la pista.
 
 De cerca se pueden contar uno a uno, porque cada esquiador lleva su color, que es rojo, verde, amarillo o azul. A la derecha hay dos figuras paradas, con los esquís clavados en la nieve, y el perro, que es oscuro, va entre unos y otros.
 

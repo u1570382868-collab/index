@@ -1,5 +1,4 @@
 ---
-import { getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Migas from '../../components/Migas.astro';
 import Imagen from '../../components/Imagen.astro';
@@ -8,6 +7,7 @@ import Pendiente from '../../components/Pendiente.astro';
 import Cierre from '../../components/Cierre.astro';
 import { fechaNota, notas, type Nota } from '../../lib/diario';
 import { MENSAJES, enviar, wa } from '../../lib/site';
+import { paraCompartir } from '../../lib/compartir';
 
 export function getStaticPaths() {
   return notas.map((nota, i) => ({ params: { slug: nota.slug }, props: { nota, anterior: notas[i + 1] ?? null, siguiente: notas[i - 1] ?? null } }));
@@ -16,7 +16,7 @@ interface Props { nota: Nota; anterior: Nota | null; siguiente: Nota | null }
 const { nota: n, anterior, siguiente } = Astro.props;
 const { Content } = n;
 
-const compartir = await getImage({ src: n.portada.src, width: Math.min(n.portada.src.width, 1200), format: 'jpg', quality: 86 });
+const compartir = await paraCompartir(n.portada.src);
 const migas = [{ nombre: 'Diario', href: '/diario/' }, { nombre: n.titulo, href: `/diario/${n.slug}/` }];
 const url = new URL(`/diario/${n.slug}/`, Astro.site).href;
 const jsonld = [{
