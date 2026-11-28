@@ -16,6 +16,8 @@ Es un sitio estático hecho con [Astro](https://astro.build). Cada obra es un ar
 | Añadir una obra | Copiar un archivo de `src/content/obras/`, cambiar los datos y poner las fotos en `src/assets/obras/` |
 | Escribir una nota del diario | Seguir `src/content/diario/_LEEME.md` |
 | Cambiar o añadir una pregunta frecuente | Editar `src/content/preguntas.ts`: sale sola en su apartado y en la página de preguntas |
+| Cambiar el texto de invitaciones, meseros o recordatorios | Editar `src/content/bodas.ts`: cada pieza tiene su página en `/bodas/…` |
+| Cambiar cómo se presenta un servicio a buscadores y asistentes | Editar `src/content/guia.ts` (ver «Buscadores y asistentes con IA») |
 | Abrir una subasta, apuntar una puja o cerrarla | `npm run subasta -- ver` enseña las órdenes. Detalle en `src/content/subastas/LEEME.md` |
 
 ## Vista previa y web publicada
@@ -25,11 +27,21 @@ Es un sitio estático hecho con [Astro](https://astro.build). Cada obra es un ar
 
 En local, `npm run dev` enseña la vista previa. Para ver la versión publicada: `VISTA_PREVIA=0 npm run build && npm run preview`.
 
+## Buscadores y asistentes con IA
+
+- Cada página lleva su título y su descripción en la primera línea de `<Base …>`. Título de 70 caracteres como mucho; descripción entre 70 y 165.
+- `sitemap-index.xml` y `sitemap-imagenes.xml` se generan solos con todas las páginas y las fotos de las fichas.
+- `llms.txt` es la guía corta para asistentes con IA y `llms-full.txt` reúne todo el texto de la web en un documento. Los dos salen de las fichas, las preguntas, el diario y `src/content/guia.ts`: no se editan a mano.
+- Los datos de Carmen que leen los buscadores (nombre, firma, oficio, ciudad, contacto y servicios) están en `src/layouts/Base.astro` y se repiten, visibles, en «En pocas palabras» de `/sobre-carmen/`. Si cambia uno, se cambia en los dos sitios.
+- La colección «Cuadros grandes» no se apunta en las fichas: entran solos los lienzos que ocupan 120 cm de pared o más (`ANCHO_GRANDE` en `src/lib/obras.ts`).
+
 ## Dónde está cada cosa
 
 ```
 src/content/obras/        Una ficha por obra (datos)
-src/content/colecciones.ts  Textos de las cinco colecciones
+src/content/colecciones.ts  Textos de las seis colecciones
+src/content/bodas.ts      Invitaciones, meseros y recordatorios: el texto de cada página
+src/content/guia.ts       Los servicios en una línea, para llms.txt, llms-full.txt y los datos estructurados
 src/content/subastas/     Una subasta por archivo, con sus pujas (ver LEEME.md)
 src/content/diario/       Una nota por archivo, en Markdown (ver _LEEME.md)
 src/content/preguntas.ts  Las preguntas frecuentes, por tema

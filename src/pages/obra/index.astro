@@ -13,15 +13,25 @@ const papelSinBoda = papel.filter((o) => !o.colecciones.includes('bodas') || o.c
 const deBoda = papel.filter((o) => o.colecciones.includes('bodas') && !o.colecciones.includes('acuarelas'));
 const filtros = COLECCIONES.filter((c) => obrasDe(c.slug).length > 0);
 const sinAprobar = obras.filter((o) => !o.aprobada).length;
+const url = new URL('/obra/', Astro.site).href;
+const jsonld = obras.length ? [{
+  '@type': 'CollectionPage', '@id': `${url}#coleccion`, url, name: 'Cuadros originales y acuarelas de Carmen del Río', inLanguage: 'es',
+  about: { '@id': `${Astro.site!.href}#carmen` },
+  mainEntity: {
+    '@type': 'ItemList', numberOfItems: obras.length,
+    itemListElement: obras.map((o, i) => ({ '@type': 'ListItem', position: i + 1, name: o.titulo, url: new URL(`/obra/${o.slug}/`, Astro.site).href })),
+  },
+}] : [];
 ---
 <Base
   titulo="Obra: cuadros originales y acuarelas · Carmen del Río"
   descripcion="Todos mis cuadros y acuarelas desde 2022, con sus medidas, su técnica y para quién fueron. Si te gusta uno, te pinto algo parecido."
   migas={migas}
+  jsonld={jsonld}
 >
   <div class="contenedor cabeza">
     <Migas migas={migas} />
-    <h1>Obra</h1>
+    <h1>Cuadros originales y acuarelas</h1>
     <p class="entradilla estrecho">Cada cuadro con sus medidas, su técnica y la ocasión para la que lo pinté. Casi todos fueron encargos y hoy viven en casa de alguien.</p>
     <nav class="filtros" aria-label="Ver por tipo">
       <ul role="list">

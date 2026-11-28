@@ -81,7 +81,10 @@ export const obras: Obra[] = todas.filter((o) => VISTA_PREVIA || o.aprobada);
 export const lienzos = obras.filter((o) => o.soporte === 'lienzo');
 export const papel = obras.filter((o) => o.soporte === 'papel');
 export const obraPorSlug = (slug: string) => obras.find((o) => o.slug === slug);
-export const obrasDe = (coleccion: string) => obras.filter((o) => o.colecciones.includes(coleccion));
+/** Las obras de una colección. «Cuadros grandes» no se apunta en las fichas: sale sola de las medidas. */
+export function obrasDe(coleccion: string): Obra[] {
+  return coleccion === GRANDES ? grandes() : obras.filter((o) => o.colecciones.includes(coleccion));
+}
 export const dePortada = () => obras.filter((o) => o.portada !== null).sort((a, b) => a.portada! - b.portada!);
 
 /** Imagen de una ficha por su posición (1 es la primera). Sirve para usar fotos de obras en otras páginas. */
@@ -98,6 +101,13 @@ export const imagenTarjeta = (o: Obra) => o.imagenes[o.tarjeta] ?? o.imagenes[0]
 
 export const HUECO = 5; // centímetros entre lienzos al colgar un díptico o un tríptico
 export const anchoTotal = (m: Medidas) => m.ancho * m.paneles + HUECO * (m.paneles - 1);
+
+// «Cuadros grandes»: lienzos que ocupan 120 cm de pared o más, contando los huecos. Las series de lienzos pequeños no cuentan.
+export const GRANDES = 'cuadros-grandes';
+export const ANCHO_GRANDE = 120;
+export const esGrande = (o: Obra) => o.soporte === 'lienzo' && o.formato !== 'serie' && !!o.medidas && anchoTotal(o.medidas) >= ANCHO_GRANDE;
+/** De más a menos ancho. */
+const grandes = () => obras.filter(esGrande).sort((a, b) => anchoTotal(b.medidas!) - anchoTotal(a.medidas!));
 
 const nombreFormato: Record<Formato, string> = { unica: 'Pieza única', diptico: 'Díptico', triptico: 'Tríptico', serie: 'Serie' };
 
@@ -173,7 +183,7 @@ export interface Coleccion {
 export const COLECCIONES: Coleccion[] = [
   {
     slug: 'cuadros-con-textura', nombre: 'Con textura', h1: 'Cuadros con textura',
-    titulo: 'Cuadros con textura hechos a mano · Carmen del Río',
+    titulo: 'Cuadros con textura y relieve, hechos a mano · Carmen del Río',
     descripcion: 'Acrílico con relieve de harina, sal y arena. Cuadros con textura pintados a mano y encargos a medida desde mi estudio en Madrid.',
   },
   {
@@ -188,13 +198,18 @@ export const COLECCIONES: Coleccion[] = [
   },
   {
     slug: 'abstractos', nombre: 'Abstractos', h1: 'Cuadros abstractos',
-    titulo: 'Cuadros abstractos con textura · Carmen del Río',
+    titulo: 'Cuadros abstractos modernos con textura · Carmen del Río',
     descripcion: 'Horizontes y atardeceres abstractos en acrílico con relieve. Piezas únicas, dípticos y trípticos pintados a mano en Madrid.',
   },
   {
+    slug: GRANDES, nombre: 'Grandes', h1: 'Cuadros grandes para el salón',
+    titulo: 'Cuadros grandes y modernos para el salón · Carmen del Río',
+    descripcion: 'Cuadros grandes para el salón, pintados a mano y con textura: piezas de hasta 150 cm y trípticos que ocupan 190 cm de pared. Con sus medidas reales.',
+  },
+  {
     slug: 'acuarelas', nombre: 'Acuarelas', h1: 'Acuarelas',
-    titulo: 'Acuarelas de ciudades y lugares por encargo · Carmen del Río',
-    descripcion: 'Acuarelas de ciudades, iglesias y playas, del natural o por encargo, en papel o enmarcadas para regalar.',
+    titulo: 'Acuarelas personalizadas de ciudades y lugares · Carmen del Río',
+    descripcion: 'Acuarelas personalizadas de ciudades, iglesias y playas, pintadas a mano del natural o por encargo, en papel o enmarcadas para regalar.',
   },
 ];
 export const coleccionPorSlug = (slug: string) => COLECCIONES.find((c) => c.slug === slug);

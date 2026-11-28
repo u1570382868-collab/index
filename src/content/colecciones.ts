@@ -59,6 +59,19 @@ export const TEXTOS: Record<string, TextoColeccion> = {
     portada: { slug: 'horizonte-rojizo', n: 2 },
     cierre: { titulo: '¿Qué colores tiene tu pared?', texto: 'Con el ancho de la pared y los tonos de la habitación te propongo medida y formato.', boton: 'Cuéntame tu pared', mensaje: MENSAJES.lugar },
   },
+  'cuadros-grandes': {
+    entradilla: 'Para una pared grande: mis cuadros de 120 cm de ancho en adelante, de más a menos.',
+    parrafos: [
+      'Los conjuntos más anchos ocupan 190 cm de pared. Son trípticos: tres lienzos de 60 × 60 cm, como «Playa Os Castelos, Galicia», o de 60 × 75 cm, como las tres piezas que pinté para una cafetería de Madrid.',
+      'De una sola pieza, el más ancho es «Orilla viva»: 150 × 50 cm. «Navegar es necesario, vivir no» mide 130 × 75 cm y está colgado sobre un sofá. «Playa de Arnía, Cantabria», 130 × 73 cm.',
+      'Un díptico también llena una pared. Dos lienzos de 60 × 60 cm ocupan 125 cm, contando el hueco. Dos de 80 × 80 cm, 165 cm.',
+      'En cada ficha el cuadro sale dibujado a escala sobre un sofá de 200 cm, para que veas cuánto ocupa.',
+      'La regla que uso: el cuadro, o el conjunto, queda bien cuando ocupa entre dos tercios y tres cuartos del ancho del sofá.',
+      'La mayoría fueron encargos y casi todos tienen ya casa. Si te gusta uno, te pinto otro a la medida de tu pared.',
+    ],
+    portada: { slug: 'playa-os-castelos', n: 4 },
+    cierre: { titulo: '¿Cuánto mide tu pared?', texto: 'Dime el ancho del sofá o mándame una foto de la pared. Te digo qué medida le va.', boton: 'Mándame tu pared', mensaje: MENSAJES.pared },
+  },
   acuarelas: {
     entradilla: 'Llevo las acuarelas a todas partes.',
     parrafos: [

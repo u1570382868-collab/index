@@ -95,7 +95,10 @@ const reglas = [
         ))}
       </tbody>
     </table>
-    <p class="vuelta"><a class="enlace-fuerte" href="/encargos/">Cómo funciona un encargo</a></p>
+    <p class="vuelta">
+      <a class="enlace-fuerte" href="/cuadros-grandes/">Ver los cuadros grandes, de 120 cm en adelante</a>
+      <a class="enlace-fuerte" href="/encargos/">Cómo funciona un encargo</a>
+    </p>
   </section>
 
   <Cierre titulo="¿Dudas con tu pared?" texto="Mándame una foto y el ancho. Te digo qué medida le va." boton="Mandar la foto" href={wa(MENSAJES.pared)} origen="medidas-cierre" segundo={{ texto: 'Ver la obra', href: '/obra/' }} />
@@ -199,7 +202,7 @@ const reglas = [
   .medidas tbody th { font-family: var(--serif); font-variation-settings: 'opsz' 30; font-size: var(--t-20); }
   .medidas a { color: var(--noche); display: inline-block; padding-block: 0.3rem; }
   .medidas a:hover { color: var(--poso); }
-  .vuelta { margin-top: 2rem; }
+  .vuelta { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; }
   @media (max-width: 34rem) {
     .medidas thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .medidas tr { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--linea); }

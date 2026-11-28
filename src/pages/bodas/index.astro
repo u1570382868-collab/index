@@ -10,6 +10,7 @@ import { MENSAJES, wa } from '../../lib/site';
 import Dudas from '../../components/Dudas.astro';
 import NotasRelacionadas from '../../components/NotasRelacionadas.astro';
 import { BODAS } from '../../content/preguntas';
+import { PIEZAS } from '../../content/bodas';
 
 const migas = [{ nombre: 'Bodas', href: '/bodas/' }];
 const prioral = fotoDe('invitacion-iglesia-prioral', 1);
@@ -35,11 +36,15 @@ const jsonld = [{
   '@type': 'Service', '@id': `${url}#servicio`, name: 'Papelería de boda en acuarela', serviceType: 'Ilustración en acuarela para bodas', url,
   provider: { '@id': `${Astro.site!.href}#carmen` },
   description: 'Acuarelas de la iglesia y los lugares de la boda para invitaciones, meseros, seating plan y recordatorios.',
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog', name: 'Papelería de boda en acuarela',
+    itemListElement: PIEZAS.map((p) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', '@id': `${url}${p.slug}/#servicio`, name: p.servicio, url: `${url}${p.slug}/` } })),
+  },
 }];
 ---
 <Base
-  titulo="Invitaciones de boda en acuarela y meseros · Carmen del Río"
-  descripcion="Pinto a mano la iglesia y los lugares de vuestra boda para la invitación, los meseros y los recordatorios. También recordatorios de comunión."
+  titulo="Papelería de boda en acuarela: invitaciones y meseros · Carmen del Río"
+  descripcion="Papelería de boda pintada a mano: invitaciones originales con vuestra iglesia en acuarela, meseros y recordatorios. También recordatorios de comunión."
   imagen="/compartir-bodas.jpg"
   imagenAlt="Una iglesia pintada en acuarela para una invitación de boda. Vuestra boda en acuarela."
   migas={migas}
@@ -47,7 +52,7 @@ const jsonld = [{
 >
   <div class="contenedor titulo-pagina">
     <Migas migas={migas} />
-    <h1>Bodas en acuarela</h1>
+    <h1>Papelería de boda en acuarela</h1>
     <p class="entradilla medio">Pinto a mano la iglesia y los lugares de vuestra boda. Con esas acuarelas se hacen la invitación, los meseros y los recordatorios.</p>
     <nav aria-label="En esta página" class="indice">
       <ul role="list">
@@ -65,6 +70,7 @@ const jsonld = [{
       <p>La acuarela de vuestra iglesia y, si queréis, la del sitio de la celebración.</p>
       <p>Para una boda en Madrid pinté la parroquia de Santa Bárbara y la escalera del Real Casino. Para otra, en El Puerto de Santa María, la Iglesia Prioral: la invitación era un tríptico y, al cerrarla, las dos hojas formaban la fachada. Iba en sobre verde, con los nombres impresos.</p>
       <ul class="fichas" role="list">
+        <li><a class="enlace-fuerte" href="/bodas/invitaciones/">Todo sobre las invitaciones de boda en acuarela</a></li>
         {[enlace('invitacion-iglesia-prioral', 'Ver la invitación de la Iglesia Prioral'), enlace('invitacion-santa-barbara-real-casino', 'Ver Santa Bárbara y el Real Casino')].filter(Boolean).map((e) => (
           <li><a class="enlace-fuerte" href={e!.href}>{e!.texto}</a></li>
         ))}
@@ -83,6 +89,7 @@ const jsonld = [{
       <p>Cada mesa, un lugar. Los he pintado de temática extremeña, con Cáceres, Zafra, las migas y el jamón ibérico. De ciudades y monumentos. Y de montañas.</p>
       <p>Los de ciudades y los de montañas los hacemos entre dos: Almas de Norte y yo.</p>
       <ul class="fichas" role="list">
+        <li><a class="enlace-fuerte" href="/bodas/meseros-y-seating-plan/">Todo sobre los meseros y el seating plan</a></li>
         {[enlace('meseros-de-tematica-extremena', 'Ver los meseros extremeños'), enlace('meseros-y-recordatorios-de-ciudades', 'Ver los meseros de ciudades')].filter(Boolean).map((e) => (
           <li><a class="enlace-fuerte" href={e!.href}>{e!.texto}</a></li>
         ))}
@@ -103,6 +110,7 @@ const jsonld = [{
       <p>Y de Primera Comunión: el niño pintado de monaguillo por delante, con su nombre y la fecha, y una oración por detrás.</p>
       <p>Con las mismas acuarelas sale lo que haga falta: programas, menús, flores para decorar el papel.</p>
       <ul class="fichas" role="list">
+        <li><a class="enlace-fuerte" href="/bodas/recordatorios/">Todo sobre los recordatorios de comunión y de boda</a></li>
         {[enlace('recordatorios-de-primera-comunion', 'Ver los recordatorios de Primera Comunión'), enlace('flores-en-acuarela', 'Ver las flores en acuarela')].filter(Boolean).map((e) => (
           <li><a class="enlace-fuerte" href={e!.href}>{e!.texto}</a></li>
         ))}
