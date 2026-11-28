@@ -14,7 +14,7 @@
   "precio": null,
   "ocasion": "Boda",
   "lugar": null,
-  "historia": "Meseros de temática extremeña. Cada mesa lleva el nombre de un lugar, un plato o una fiesta de Extremadura: Cáceres, Zafra, Almendralejo, las migas, el jamón ibérico, el Carnaval de Badajoz.",
+  "historia": "Meseros de temática extremeña. Cada mesa lleva el nombre de un lugar, un plato o una fiesta de Extremadura, como Cáceres, Zafra, Almendralejo, las migas, el jamón ibérico o el Carnaval de Badajoz.",
   "colecciones": [
     "bodas"
   ],
@@ -22,7 +22,7 @@
     {
       "archivo": "meseros-de-tematica-extremena-01.jpg",
       "tipo": "obra",
-      "alt": "Una mano sostiene cuatro meseros en acuarela: migas extremeñas, pimentón de la Vera, cava extremeño y jamón ibérico",
+      "alt": "Una mano sostiene cuatro meseros en acuarela, los de las migas extremeñas, el pimentón de la Vera, el cava extremeño y el jamón ibérico",
       "pie": null
     },
     {
@@ -34,7 +34,7 @@
     {
       "archivo": "meseros-de-tematica-extremena-03.jpg",
       "tipo": "obra",
-      "alt": "Meseros de las mesas 4 y 5: una mujer con traje regional y una figura del Carnaval de Badajoz",
+      "alt": "Meseros de las mesas 4 y 5, con una mujer con traje regional y una figura del Carnaval de Badajoz",
       "pie": null
     },
     {

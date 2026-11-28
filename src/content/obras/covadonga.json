@@ -27,7 +27,7 @@
     {
       "archivo": "covadonga-01.jpg",
       "tipo": "obra",
-      "alt": "Díptico: a la izquierda la gruta en la roca y a la derecha la basílica rosada, sobre un agua verde y bajo un cielo dorado",
+      "alt": "Díptico con la gruta en la roca a la izquierda y la basílica rosada a la derecha, sobre un agua verde y bajo un cielo dorado",
       "pie": null
     },
     {
@@ -54,7 +54,7 @@
   "instagram": "DLhFmdnoiqy",
   "aprobada": true,
   "pendiente": [
-    "Falta la técnica: publicaste «lienzo».",
+    "Falta la técnica, porque publicaste solo “lienzo”.",
     "El título es el nombre del lugar. Ponle el tuyo si tiene."
   ]
 }

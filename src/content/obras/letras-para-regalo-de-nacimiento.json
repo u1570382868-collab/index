@@ -14,7 +14,7 @@
   "precio": null,
   "ocasion": "Regalo de nacimiento",
   "lugar": null,
-  "historia": "Encargos personalizados en acuarela para regalo de nacimiento: letras, oraciones, abecedarios.",
+  "historia": "Encargos personalizados en acuarela para regalo de nacimiento, con letras, oraciones y abecedarios.",
   "colecciones": [
     "acuarelas"
   ],
@@ -28,7 +28,7 @@
     {
       "archivo": "letras-para-regalo-de-nacimiento-02.jpg",
       "tipo": "obra",
-      "alt": "Dos cuadros enmarcados con paspartú rosa: las iniciales con el nombre y la fecha de nacimiento, y una oración ilustrada con una cuna",
+      "alt": "Dos cuadros enmarcados con paspartú rosa, uno con las iniciales, el nombre y la fecha de nacimiento, y otro con una oración ilustrada con una cuna",
       "pie": "Enmarcados, con el nombre y la fecha"
     },
     {

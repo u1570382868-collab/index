@@ -22,15 +22,15 @@ const formatos = [...vistos.values()].sort((a, b) => a.total - b.total || a.alto
 const nombre = (f: Formato) => `${f.paneles === 1 ? 'Una pieza' : f.paneles === 2 ? 'Díptico' : 'Tríptico'} de ${f.ancho} × ${f.alto} cm`;
 
 const reglas = [
-  { titulo: 'Dos tercios.', texto: 'El cuadro, o el conjunto, ocupa entre dos tercios y tres cuartos del ancho del mueble que tiene debajo. Con menos se queda perdido. Con más, se lo come.' },
-  { titulo: 'Un palmo de aire.', texto: 'Entre el respaldo y el cuadro, de 15 a 25 cm. Así el cuadro y el sofá se leen juntos.' },
-  { titulo: 'Los huecos cuentan.', texto: `En un díptico o un tríptico dejo ${HUECO} cm entre lienzos. Esos centímetros también ocupan pared.` },
-  { titulo: 'En una pared libre.', texto: 'El centro del cuadro va a la altura de los ojos, a unos 150 cm del suelo.' },
+  { titulo: 'La regla de los dos tercios', texto: 'El cuadro, o el conjunto de lienzos, queda bien cuando ocupa entre dos tercios y tres cuartos del ancho del mueble que tiene debajo. Si ocupa menos se queda perdido, y si ocupa más se come el sofá.' },
+  { titulo: 'Un palmo por encima del respaldo', texto: 'Entre el respaldo y el cuadro conviene dejar de 15 a 25 cm, para que el cuadro y el sofá se vean como un conjunto.' },
+  { titulo: 'Los huecos también cuentan', texto: `En un díptico o en un tríptico dejo ${HUECO} cm entre un lienzo y otro, y esos centímetros también ocupan pared.` },
+  { titulo: 'En una pared sin muebles', texto: 'El centro del cuadro va a la altura de los ojos, que son unos 150 cm desde el suelo.' },
 ];
 ---
 <Base
-  titulo="Qué medida de cuadro elegir para encima del sofá · Carmen del Río"
-  descripcion="Pon el ancho de tu sofá y mira, dibujadas a escala, las medidas de cuadro que le van. Con la regla de los dos tercios y medidas que ya he pintado."
+  titulo="Qué medida de cuadro elegir para encima del sofá | Carmen del Río"
+  descripcion="Pon el ancho de tu sofá y mira, dibujadas a escala, las medidas de cuadro que le van, con la regla de los dos tercios y con medidas que ya he pintado."
   imagen="/compartir-encargos.jpg"
   imagenAlt="Carmen del Río pintando un tríptico de mar. Un cuadro de tu lugar."
   migas={migas}
@@ -60,7 +60,7 @@ const reglas = [
         <p class="resumen" data-resumen aria-live="polite"></p>
       </div>
       <ul class="resultado" role="list" data-resultado></ul>
-      <p class="nota pie-dibujo">Dibujado a escala. Las medidas son de cuadros que ya he pintado: si la tuya no está, también se puede.</p>
+      <p class="nota pie-dibujo">El dibujo está a escala y las medidas son de cuadros que ya he pintado, pero si la tuya no está también la puedo hacer.</p>
     </div>
   </section>
 
@@ -68,14 +68,14 @@ const reglas = [
     <div class="dos">
       <div>
         <h2 id="t-reglas">Cuatro reglas para acertar</h2>
-        <p class="intro">Son las que uso cuando alguien me manda la foto de su pared.</p>
+        <p class="intro">Son las reglas más habituales para colgar un cuadro, y con ellas está hecho el dibujo de arriba.</p>
       </div>
       <div>
         <ul class="reglas" role="list">
-          {reglas.map((r) => <li><strong>{r.titulo}</strong> {r.texto}</li>)}
+          {reglas.map((r) => <li><h3>{r.titulo}</h3><p>{r.texto}</p></li>)}
         </ul>
         <Pendiente titulo="Reglas por confirmar">
-          <p>Son las habituales en decoración y las que ya usa el dibujo a escala de esta web. Dime si tú trabajas con otras: el hueco entre lienzos, el aire sobre el sofá o la altura en una pared libre.</p>
+          <p>Son las habituales en decoración y las que ya usa el dibujo a escala de esta web. Dime si tú trabajas con otras medidas para el hueco entre lienzos, el aire sobre el sofá o la altura en una pared libre.</p>
         </Pendiente>
       </div>
     </div>
@@ -101,7 +101,7 @@ const reglas = [
     </p>
   </section>
 
-  <Cierre titulo="¿Dudas con tu pared?" texto="Mándame una foto y el ancho. Te digo qué medida le va." boton="Mandar la foto" href={wa(MENSAJES.pared)} origen="medidas-cierre" segundo={{ texto: 'Ver la obra', href: '/obra/' }} />
+  <Cierre titulo="¿Dudas con tu pared?" texto="Mándame una foto de la pared y dime el ancho, y te digo qué medida le va." boton="Mandar la foto" href={wa(MENSAJES.pared)} origen="medidas-cierre" segundo={{ texto: 'Ver la obra', href: '/obra/' }} />
 </Base>
 
 <script is:inline>
@@ -145,7 +145,7 @@ const reglas = [
       });
       caben = caben.slice(0, 3).sort(function (a, b) { return Math.abs(a.total - ideal) - Math.abs(b.total - ideal); });
       if (!caben.length) {
-        lista.innerHTML = '<li class="m-sin"><p>Ninguna de las medidas que ya he pintado cae en ese ancho. Se hace a medida.</p><p><a class="boton" rel="noopener" data-wa="medidas-a-medida" href="' +
+        lista.innerHTML = '<li class="m-sin"><p>Ninguna de las medidas que ya he pintado encaja en ese ancho, pero te lo puedo hacer a medida.</p><p><a class="boton" rel="noopener" data-wa="medidas-a-medida" href="' +
           enlace('Hola Carmen, busco un cuadro para encima de un mueble de ' + W + ' cm de ancho. ¿Qué medida me propones?') + '">Preguntar por una medida</a></p></li>';
         return;
       }
@@ -154,7 +154,7 @@ const reglas = [
       lista.innerHTML = caben.map(function (f) {
         var mensaje = 'Hola Carmen, busco un cuadro para encima de un mueble de ' + W + ' cm de ancho. Me encaja ' + conArticulo(f) + (f.paneles > 1 ? ', ' + f.total + ' cm en total' : '') + '.';
         return '<li>' + dibujo(W, f, anchoLienzo, techo) + '<p class="m-nombre">' + esc(nombre(f)) + '</p><p class="nota">' + (f.paneles > 1 ? f.total + ' cm en total. ' : '') +
-          'Como <a href="/obra/' + esc(f.slug) + '/">«' + esc(f.titulo) + '»</a>.</p><p><a class="boton linea" rel="noopener" data-wa="medidas-pedir" href="' + enlace(mensaje) + '">Pedir esta medida</a></p></li>';
+          'Como <a href="/obra/' + esc(f.slug) + '/">“' + esc(f.titulo) + '”</a>.</p><p><a class="boton linea" rel="noopener" data-wa="medidas-pedir" href="' + enlace(mensaje) + '">Pedir esta medida</a></p></li>';
       }).join('');
     }
     function mueve(n) { var W = ancho(); campo.value = Math.min(400, Math.max(60, (W >= 60 && W <= 400 ? W : 200) + n)); pinta(); }
@@ -194,7 +194,7 @@ const reglas = [
   .reglas li { padding: 1.1rem 0; border-top: 1px solid var(--linea); max-width: 40rem; }
   .reglas li:first-child { border-top-color: var(--noche); }
   .reglas li:last-child { border-bottom: 1px solid var(--linea); }
-  .reglas strong { font-family: var(--serif); font-variation-settings: 'opsz' 30; font-size: var(--t-20); font-weight: 440; }
+  .reglas h3 { font-family: var(--serif); font-variation-settings: 'opsz' 30; font-size: var(--t-20); font-weight: 440; margin-bottom: 0.25rem; }
   .dos :global(.pendiente) { margin-top: 1.5rem; }
   .medidas { width: 100%; max-width: 54rem; border-collapse: collapse; }
   .medidas th, .medidas td { text-align: left; padding: 0.7rem 1rem 0.7rem 0; border-bottom: 1px solid var(--linea); font-size: var(--t-17); font-weight: 400; vertical-align: baseline; }

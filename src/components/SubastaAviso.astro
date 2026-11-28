@@ -8,8 +8,8 @@ const alta = s ? masAlta(s) : null;
 {s && !aqui && (
   <aside class="aviso-subasta" aria-label="Subasta" data-subasta data-abre={s.abre} data-cierra={s.cierra} data-fase={faseDe(s)}>
     <a href={`/subastas/${s.slug}/`} data-enlace="aviso-subasta">
-      <span class="solo-abierta">En subasta{s.ejemplo ? ' (ejemplo)' : ''}: «{s.obra.titulo}». {alta ? `Puja más alta, ${euros(alta.importe)}.` : `Sale en ${euros(s.salida)}.`} <span data-cuenta></span> <u>Ver y pujar</u></span>
-      <span class="solo-proxima">Próxima subasta{s.ejemplo ? ' (ejemplo)' : ''}: «{s.obra.titulo}». Abre el {cuando(s.abre)}. <u>Ver el cuadro</u></span>
+      <span class="solo-abierta">En subasta{s.ejemplo ? ' (ejemplo)' : ''}, “{s.obra.titulo}”. {alta ? `Puja más alta, ${euros(alta.importe)}.` : `Sale en ${euros(s.salida)}.`} <span data-cuenta></span> <u>Ver y pujar</u></span>
+      <span class="solo-proxima">Próxima subasta{s.ejemplo ? ' (ejemplo)' : ''}, “{s.obra.titulo}”. Abre el {cuando(s.abre)}. <u>Ver el cuadro</u></span>
     </a>
   </aside>
 )}

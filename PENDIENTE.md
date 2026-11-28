@@ -39,7 +39,7 @@ Archivo: `src/content/obras/que-grande-tu-mar-que-pequena-mi-barca.json` · Pág
 
 - [x] Ficha revisada y aprobada
 - [ ] Confirma que 60 × 80 cm es la medida de cada lienzo.
-- [ ] En el canto lo escribiste sin tildes. ¿En la web lo quieres igual o «Qué grande Tu mar, qué pequeña mi barca»?
+- [ ] En el canto lo escribiste sin tildes. ¿En la web lo quieres igual o “Qué grande Tu mar, qué pequeña mi barca”?
 - [ ] Si quien lo encargó te deja, cuenta por qué eligió esa frase.
 
 ## Familia de esquiadores en Formigal (CDR-2026-01)
@@ -54,8 +54,8 @@ Archivo: `src/content/obras/familia-de-esquiadores-en-formigal.json` · Página:
 Archivo: `src/content/obras/verso-l-alto.json` · Página: `/obra/verso-l-alto/`
 
 - [x] Ficha revisada y aprobada
-- [ ] Falta la técnica: publicaste solo la medida.
-- [ ] Faltan dos o tres frases tuyas: qué montaña es y por qué «Verso l’alto».
+- [ ] Falta la técnica, porque publicaste solo la medida.
+- [ ] Faltan dos o tres frases tuyas sobre qué montaña es y por qué se llama “Verso l’alto”.
 - [ ] Faltan dos o tres frases tuyas sobre esta obra.
 
 ## Santuario de Santo André de Teixido (CDR-2025-13)
@@ -85,7 +85,7 @@ Archivo: `src/content/obras/meseros-y-recordatorios-de-ciudades.json` · Página
 Archivo: `src/content/obras/navegar-es-necesario-vivir-no.json` · Página: `/obra/navegar-es-necesario-vivir-no/`
 
 - [x] Ficha revisada y aprobada
-- [ ] Falta la técnica: publicaste solo «lienzo».
+- [ ] Falta la técnica, porque publicaste solo “lienzo”.
 - [ ] Cuenta cuál era el significado, con permiso de quien lo encargó.
 - [ ] Confirma que hay permiso para enseñar la foto del salón.
 
@@ -128,7 +128,7 @@ Archivo: `src/content/obras/horizonte-rojizo.json` · Página: `/obra/horizonte-
 Archivo: `src/content/obras/covadonga.json` · Página: `/obra/covadonga/`
 
 - [x] Ficha revisada y aprobada
-- [ ] Falta la técnica: publicaste «lienzo».
+- [ ] Falta la técnica, porque publicaste solo “lienzo”.
 - [ ] El título es el nombre del lugar. Ponle el tuyo si tiene.
 
 ## Playa de Arnía, Cantabria (CDR-2025-04)
@@ -159,7 +159,7 @@ Archivo: `src/content/obras/playa-os-castelos.json` · Página: `/obra/playa-os-
 Archivo: `src/content/obras/cielo-abierto.json` · Página: `/obra/cielo-abierto/`
 
 - [x] Ficha revisada y aprobada
-- [ ] Faltan dos o tres frases tuyas: por qué «Cielo abierto».
+- [ ] Faltan dos o tres frases tuyas sobre por qué se llama “Cielo abierto”.
 - [ ] Faltan dos o tres frases tuyas sobre esta obra.
 
 ## Pinturas del otoño (CDR-2024-13)
@@ -181,7 +181,7 @@ Archivo: `src/content/obras/letras-para-regalo-de-nacimiento.json` · Página: `
 Archivo: `src/content/obras/playa-de-zarautz.json` · Página: `/obra/playa-de-zarautz/`
 
 - [x] Ficha revisada y aprobada
-- [ ] Falta la técnica: se ve relieve, pero no la escribiste.
+- [ ] Falta la técnica, se ve relieve pero no la escribiste.
 - [ ] Faltan dos o tres frases tuyas sobre esta obra.
 
 ## Acuarelas de verano en la playa (CDR-2024-10)

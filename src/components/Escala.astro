@@ -20,7 +20,7 @@ const y0 = ySofa - sobreSofa - alto;
 const medida = paneles > 1 ? `${paneles} lienzos de ${ancho} × ${alto} cm, ${total} cm en total` : `${ancho} × ${alto} cm`;
 ---
 <figure class:list={['escala', { compacto }]}>
-  <svg viewBox={`0 0 ${anchoLienzo} ${altoLienzo}`} role="img" aria-label={`«${titulo}» a escala sobre un sofá de 200 cm de ancho: ${medida}`}>
+  <svg viewBox={`0 0 ${anchoLienzo} ${altoLienzo}`} role="img" aria-label={`“${titulo}” a escala sobre un sofá de 200 cm de ancho, ${medida}`}>
     <line x1="0" y1={suelo} x2={anchoLienzo} y2={suelo} class="suelo" />
     {Array.from({ length: paneles }, (_, i) => (
       <rect x={x0 + i * (ancho + HUECO)} y={y0} width={ancho} height={alto} class="cuadro" />

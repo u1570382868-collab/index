@@ -21,7 +21,7 @@ interface Enlace { slug: string; texto: string }
 const ocasiones: { titulo: string; texto: string; foto: ReturnType<typeof fotoDe>; enlaces: Enlace[]; mas?: { href: string; texto: string } }[] = [
   {
     titulo: 'Regalo de boda',
-    texto: 'El sitio donde se prometieron, en dos lienzos. Un cielo con escayola. Unas acuarelas de Lovaina, enmarcadas.',
+    texto: 'He pintado el sitio donde se prometieron unos novios, un cielo hecho con escayola y unas acuarelas de Lovaina que entregué enmarcadas.',
     foto: fotoDe('santuario-de-santo-andre-de-teixido', 3),
     enlaces: [
       { slug: 'santuario-de-santo-andre-de-teixido', texto: 'Santo André de Teixido' },
@@ -32,7 +32,7 @@ const ocasiones: { titulo: string; texto: string; foto: ReturnType<typeof fotoDe
   },
   {
     titulo: 'Cumpleaños',
-    texto: 'Covadonga, con la gruta y la basílica. Unos corzos para un amante del campo. La playa de Zarautz.',
+    texto: 'Me han pedido Covadonga con la gruta y la basílica, unos corzos para un amante del campo y la playa de Zarautz.',
     foto: fotoDe('corzos-en-penamellera-baja', 1),
     enlaces: [
       { slug: 'covadonga', texto: 'Covadonga' },
@@ -42,7 +42,7 @@ const ocasiones: { titulo: string; texto: string; foto: ReturnType<typeof fotoDe
   },
   {
     titulo: 'Para tu casa',
-    texto: 'Un velero de 130 × 75 cm. Una barca varada en dos lienzos. Una familia entera esquiando, con el perro.',
+    texto: 'Para colgar en casa he pintado un velero de 130 × 75 cm, una barca varada en dos lienzos y una familia entera esquiando con su perro.',
     foto: fotoDe('familia-de-esquiadores-en-formigal', 3),
     enlaces: [
       { slug: 'navegar-es-necesario-vivir-no', texto: 'Navegar es necesario, vivir no' },
@@ -52,7 +52,7 @@ const ocasiones: { titulo: string; texto: string; foto: ReturnType<typeof fotoDe
   },
   {
     titulo: 'Para un negocio',
-    texto: 'Tres piezas para una cafetería nueva de Madrid, en tonos tierra y con referencias al arte rupestre.',
+    texto: 'Pinté tres piezas para una cafetería nueva de Madrid, en tonos tierra y con referencias al arte rupestre.',
     foto: fotoDe('tres-piezas-para-un-cafe-de-madrid', 2),
     enlaces: [{ slug: 'tres-piezas-para-un-cafe-de-madrid', texto: 'Tres piezas para un café de Madrid' }],
   },
@@ -70,10 +70,10 @@ const medidas = [
 ];
 
 const campos: Campo[] = [
-  { id: 'lugar', etiqueta: 'Lugar o motivo', pregunta: '¿Qué lugar o motivo quieres?', ayuda: 'Una playa, una casa, una montaña, una frase.' },
-  { id: 'cuando', etiqueta: 'Para cuándo', pregunta: '¿Para cuándo lo necesitas?', ayuda: 'Una fecha, o «sin prisa».' },
-  { id: 'donde', etiqueta: 'Dónde irá', pregunta: '¿Dónde irá colgado?', ayuda: 'Si sabes el ancho de la pared, dímelo.' },
-  { id: 'presupuesto', etiqueta: 'Presupuesto aproximado', pregunta: '¿Qué presupuesto aproximado tienes?', ayuda: 'Me ayuda a proponerte medida y formato.' },
+  { id: 'lugar', etiqueta: 'Lugar o motivo', frase: 'El lugar o el motivo es ….', pregunta: '¿Qué lugar o motivo quieres?', ayuda: 'Puede ser una playa, una casa, una montaña o una frase.' },
+  { id: 'cuando', etiqueta: 'Para cuándo', frase: 'Lo querría para ….', pregunta: '¿Para cuándo lo necesitas?', ayuda: 'Por ejemplo, el 15 de marzo, o cuando puedas si no tienes prisa.' },
+  { id: 'donde', etiqueta: 'Dónde irá', frase: 'Irá colgado en ….', pregunta: '¿Dónde irá colgado?', ayuda: 'Por ejemplo, el salón, encima de un sofá de dos metros.' },
+  { id: 'presupuesto', etiqueta: 'Presupuesto aproximado', frase: 'Mi presupuesto es de unos ….', pregunta: '¿Qué presupuesto aproximado tienes?', ayuda: 'Me sirve para proponerte medida y formato.' },
 ];
 
 
@@ -81,12 +81,12 @@ const url = new URL('/encargos/', Astro.site).href;
 const jsonld = [{
   '@type': 'Service', '@id': `${url}#servicio`, name: 'Cuadros por encargo', serviceType: 'Pintura por encargo', url,
   provider: { '@id': `${Astro.site!.href}#carmen` },
-  description: 'Cuadros con textura y acuarelas pintados a mano por encargo: un lugar, una medida y una ocasión.',
+  description: 'Cuadros con textura y acuarelas pintados a mano por encargo, a partir del lugar que elige cada cliente.',
 }];
 ---
 <Base
-  titulo="Cuadros personalizados por encargo, pintados a mano · Carmen del Río"
-  descripcion="Cuadros personalizados pintados a mano. Cuéntame el lugar y te lo pinto: cómo funciona un encargo, qué medidas hago y para qué ocasiones me los piden."
+  titulo="Cuadros personalizados por encargo, pintados a mano | Carmen del Río"
+  descripcion="Pinto cuadros personalizados por encargo. Aquí te cuento cómo funciona, qué medidas hago, para qué ocasiones me los piden y cómo pedirme el tuyo."
   imagen="/compartir-encargos.jpg"
   imagenAlt="Carmen del Río pintando un tríptico de mar. Un cuadro de tu lugar."
   migas={migas}
@@ -101,7 +101,7 @@ const jsonld = [{
     <div class="prosa">
       <p class="entradilla">Cuéntame el lugar y te lo pinto.</p>
       <p>Casi todo lo que ves en esta web empezó con un mensaje. Alguien quería una playa, una montaña o un sitio que solo significa algo para él, y me lo contó.</p>
-      <p>Pinto sobre lienzo, con acrílico y textura, en una pieza o en varias. Y en acuarela, cuando lo que quieres es una ciudad o una fachada.</p>
+      <p>Pinto sobre lienzo, con acrílico y textura, en una sola pieza o en varias, y también en acuarela cuando lo que quieres es una ciudad o una fachada.</p>
       {entregados > 0 && <p>En esta web hay {entregados} encargos entregados, cada uno con su medida, su técnica y su ocasión.</p>}
       <div class="botones">
         <a class="boton" href="#cuentame">Cuéntame tu lugar</a>
@@ -135,7 +135,7 @@ const jsonld = [{
     <div class="dos">
       <div>
         <h2 id="t-como">Cómo funciona</h2>
-        <p class="como-intro">Cuatro pasos, sin formularios. Hablamos por WhatsApp de principio a fin.</p>
+        <p class="como-intro">Son cuatro pasos y no hay formularios, lo hablamos todo por WhatsApp de principio a fin.</p>
       </div>
       <div>
         <Pasos />
@@ -150,7 +150,7 @@ const jsonld = [{
     <div class="contenedor">
       <div class="dos medidas-cabeza">
         <h2 id="t-medidas">Qué medidas hago</h2>
-        <p>He pintado desde 20 × 20 hasta 150 × 50 cm, y conjuntos de dos, tres y seis lienzos. Estas ocho medidas están dibujadas a escala sobre un sofá de 200 cm. Si la tuya no está, también se puede.</p>
+        <p>He pintado desde 20 × 20 hasta 150 × 50 cm, y también conjuntos de dos, de tres y de seis lienzos. Estas ocho medidas están dibujadas a escala encima de un sofá de 200 cm, y si la tuya no está entre ellas también la puedo hacer.</p>
       </div>
       <ul class="medidas" role="list">
         {medidas.map((m) => (
@@ -162,7 +162,7 @@ const jsonld = [{
         ))}
       </ul>
       <p class="prueba"><a class="enlace-fuerte" href="/encargos/que-medida-elegir/">Prueba con el ancho de tu sofá</a></p>
-      <Pendiente titulo="Faltan los precios «desde»">
+      <Pendiente titulo="Faltan los precios “desde”">
         <p>Un precio de partida por formato ayuda a que escriba quien no sabe si puede permitírselo. Cuando los tengas, los pongo bajo cada medida.</p>
       </Pendiente>
     </div>
@@ -172,7 +172,7 @@ const jsonld = [{
     <div class="dos">
       <div>
         <h2 id="t-cuentame">Cuéntame tu lugar</h2>
-        <p class="como-intro">Cuatro preguntas. Contesta las que sepas y el mensaje se escribe solo.</p>
+        <p class="como-intro">Son cuatro preguntas, contesta las que sepas y el mensaje se va escribiendo solo.</p>
       </div>
       <Compositor saludo="Hola Carmen, quiero encargarte un cuadro." campos={campos} origen="encargos-compositor" respaldo={MENSAJES.lugar} />
     </div>
@@ -188,7 +188,7 @@ const jsonld = [{
     </Pendiente>
   </section>
 
-  <Cierre titulo="¿Empezamos?" texto="Un mensaje con el lugar y la ocasión. Lo demás lo hablamos." boton="Cuéntame tu lugar" href={wa(MENSAJES.lugar)} origen="encargos-cierre" />
+  <Cierre titulo="¿Empezamos?" texto="Mándame un mensaje con el lugar y la ocasión, y lo demás lo vamos hablando." boton="Cuéntame tu lugar" href={wa(MENSAJES.lugar)} origen="encargos-cierre" />
 </Base>
 
 <style>

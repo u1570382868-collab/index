@@ -33,7 +33,7 @@
     {
       "archivo": "playa-de-zarautz-02.jpg",
       "tipo": "detalle",
-      "alt": "El mismo cuadro visto de lado: se aprecia el relieve de la espuma",
+      "alt": "El mismo cuadro visto de lado, donde se aprecia el relieve de la espuma",
       "pie": "De lado, para ver el relieve"
     },
     {
@@ -48,6 +48,6 @@
   "instagram": "DAoKdJRiqjT",
   "aprobada": true,
   "pendiente": [
-    "Falta la técnica: se ve relieve, pero no la escribiste."
+    "Falta la técnica, se ve relieve pero no la escribiste."
   ]
 }

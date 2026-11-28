@@ -37,13 +37,13 @@ const relacionadas = obras
 const [principal, ...resto] = obra.imagenes;
 
 const hechos = [textoTecnica(obra), medidasCortas(obra), obra.anio].filter(Boolean).join(', ');
-const titulo = `${obra.titulo} · Carmen del Río`;
+const titulo = `${obra.titulo} | Carmen del Río`;
 // Descripción para buscadores: hechos primero, sin repetir el lugar si ya va en el título, y por debajo de 160 caracteres.
 const min = (t: string) => t.toLowerCase();
 const lugarNuevo = obra.lugar && !min(obra.titulo).includes(min(obra.lugar.split(',')[0])) && !min(obra.lugar).includes(min(obra.titulo));
 const autora = esLienzo ? 'Cuadro pintado a mano por Carmen del Río' : 'Pintado a mano por Carmen del Río';
 const monta = (conLugar: boolean, conCiudad: boolean) => [
-  `${obra.titulo}: ${hechos.charAt(0).toLowerCase()}${hechos.slice(1)}.`,
+  `${obra.titulo}, ${hechos.charAt(0).toLowerCase()}${hechos.slice(1)}.`,
   conLugar && lugarNuevo ? `${obra.lugar}.` : '',
   obra.ocasion ? `${obra.ocasion}.` : '',
   `${autora}${conCiudad ? ' en Madrid' : ''}.`,
@@ -131,8 +131,8 @@ const pendientes = [...obra.pendiente, ...(obra.aprobada ? [] : ['Cuando la des 
           <a class="boton linea" href={wa(MENSAJES.parecido(`${obra.titulo} (${obra.referencia})`))} rel="noopener" data-wa="ficha-parecido">Quiero algo parecido</a>
         )}
       </div>
-      <p class="nota">El botón abre WhatsApp con el nombre de la obra ya escrito. Te contesto yo.</p>
-      <p class="nota"><a href={enviar(`«${obra.titulo}», de Carmen del Río: ${url}`)} rel="noopener" data-wa="ficha-enviar">Enviar esta ficha a alguien por WhatsApp</a></p>
+      <p class="nota">El botón abre WhatsApp con el nombre de la obra ya escrito y te contesto yo.</p>
+      <p class="nota"><a href={enviar(`“${obra.titulo}”, de Carmen del Río. ${url}`)} rel="noopener" data-wa="ficha-enviar">Enviar esta ficha a alguien por WhatsApp</a></p>
       {enDiario.length > 0 && (
         <div class="en-diario">
           <p class="nota">En el diario</p>
@@ -191,7 +191,7 @@ const pendientes = [...obra.pendiente, ...(obra.aprobada ? [] : ['Cuando la des 
         {coleccion && <a class="enlace-fuerte" href={`/${coleccion.slug}/`}>Ver {coleccion.h1.toLowerCase()}</a>}
         {esGrande(obra) && <a class="enlace-fuerte" href="/cuadros-grandes/">Ver cuadros grandes para el salón</a>}
         {pieza && <a class="enlace-fuerte" href={`/bodas/${pieza.slug}/`}>{pieza.h1}</a>}
-        {esBoda && <a class="enlace-fuerte" href="/bodas/">Ver bodas en acuarela</a>}
+        {esBoda && <a class="enlace-fuerte" href="/bodas/">Ver la papelería de boda</a>}
         <a class="enlace-fuerte" href="/obra/">Ver toda la obra</a>
       </p>
     </section>

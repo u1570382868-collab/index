@@ -24,7 +24,7 @@ const jsonld = obras.length ? [{
 }] : [];
 ---
 <Base
-  titulo="Obra: cuadros originales y acuarelas · Carmen del Río"
+  titulo="Cuadros originales y acuarelas, toda la obra | Carmen del Río"
   descripcion="Todos mis cuadros y acuarelas desde 2022, con sus medidas, su técnica y para quién fueron. Si te gusta uno, te pinto algo parecido."
   migas={migas}
   jsonld={jsonld}
@@ -32,7 +32,7 @@ const jsonld = obras.length ? [{
   <div class="contenedor cabeza">
     <Migas migas={migas} />
     <h1>Cuadros originales y acuarelas</h1>
-    <p class="entradilla estrecho">Cada cuadro con sus medidas, su técnica y la ocasión para la que lo pinté. Casi todos fueron encargos y hoy viven en casa de alguien.</p>
+    <p class="entradilla estrecho">Aquí está cada cuadro con sus medidas, su técnica y la ocasión para la que lo pinté. Casi todos fueron encargos y hoy están en casa de alguien.</p>
     <nav class="filtros" aria-label="Ver por tipo">
       <ul role="list">
         {filtros.map((c) => <li><a href={`/${c.slug}/`}>{c.nombre}</a></li>)}
@@ -64,7 +64,7 @@ const jsonld = obras.length ? [{
   {primeros.length > 0 && (
     <section class="contenedor seccion-s" aria-labelledby="t-primeros">
       <h2 id="t-primeros" class="rotulo">Primeros encargos, 2022 y 2023</h2>
-      <p class="estrecho intro">Dípticos y trípticos de mar, de atardecer y de desierto. Aquí empecé a mezclar el acrílico con harina, azúcar y sal gorda.</p>
+      <p class="estrecho intro">Son dípticos y trípticos de mar, de atardecer y de desierto, y con ellos empecé a mezclar el acrílico con harina, azúcar y sal gorda.</p>
       <div class="rejilla">
         {primeros.map((o) => <ObraTarjeta obra={o} />)}
       </div>
@@ -86,7 +86,7 @@ const jsonld = obras.length ? [{
       <div class="rejilla">
         {deBoda.map((o) => <ObraTarjeta obra={o} />)}
       </div>
-      <p class="mas"><a class="enlace-fuerte" href="/bodas/">Ver bodas en acuarela</a></p>
+      <p class="mas"><a class="enlace-fuerte" href="/bodas/">Ver la papelería de boda</a></p>
     </section>
   )}
 

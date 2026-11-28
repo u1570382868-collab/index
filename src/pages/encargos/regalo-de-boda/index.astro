@@ -13,22 +13,22 @@ const migas = [{ nombre: 'Encargos', href: '/encargos/' }, { nombre: 'Regalo de 
 const portada = fotoDe('santuario-de-santo-andre-de-teixido', 1);
 const deBoda = obras.filter((o) => o.ocasion === 'Regalo de boda');
 const campos: Campo[] = [
-  { id: 'lugar', etiqueta: 'Lugar', pregunta: '¿Qué lugar quieres regalar?', ayuda: 'Donde se prometieron, la iglesia, una playa, una ciudad.' },
-  { id: 'fecha', etiqueta: 'Fecha de la boda', pregunta: '¿Cuándo es la boda?' },
-  { id: 'tipo', etiqueta: 'Formato', pregunta: '¿Qué te imaginas?', opciones: ['Cuadro con textura', 'Acuarela enmarcada', 'No lo sé, aconséjame'] },
-  { id: 'presupuesto', etiqueta: 'Presupuesto aproximado', pregunta: '¿Qué presupuesto tenéis?', ayuda: 'Si es entre varios, el total.' },
+  { id: 'lugar', etiqueta: 'Lugar', frase: 'El lugar es ….', pregunta: '¿Qué lugar quieres regalar?', ayuda: 'Por ejemplo, donde se prometieron, la iglesia, una playa o una ciudad.' },
+  { id: 'fecha', etiqueta: 'Fecha de la boda', frase: 'La boda es ….', pregunta: '¿Cuándo es la boda?', ayuda: 'Por ejemplo, el 14 de junio.' },
+  { id: 'tipo', etiqueta: 'Formato', frase: 'Sobre el formato, ….', pregunta: '¿Qué te imaginas?', opciones: ['Cuadro con textura', 'Acuarela enmarcada', 'No lo sé, aconséjame'] },
+  { id: 'presupuesto', etiqueta: 'Presupuesto aproximado', frase: 'El presupuesto es de unos ….', pregunta: '¿Qué presupuesto tenéis?', ayuda: 'Si lo regaláis entre varios, decidme el total.' },
 ];
 ---
 <Base
-  titulo="Regalo de boda original: un cuadro personalizado · Carmen del Río"
-  descripcion="Un regalo de boda original y personalizado: el lugar donde se prometieron o donde se casan, pintado a mano. Ejemplos reales y cómo encargarlo."
+  titulo="Regalo de boda original, un cuadro personalizado | Carmen del Río"
+  descripcion="Un cuadro del lugar donde se prometieron o donde se casan es un regalo de boda original y personalizado. Mira los que ya he pintado y cómo encargarlo."
   imagen="/compartir-encargos.jpg"
   imagenAlt="Carmen del Río pintando un tríptico de mar. Un cuadro de tu lugar."
   migas={migas}
 >
   <div class="contenedor titulo-pagina">
     <Migas migas={migas} />
-    <h1>Un regalo de boda original: un cuadro de su lugar</h1>
+    <h1>Un cuadro de su lugar como regalo de boda original</h1>
   </div>
 
   <section class="contenedor dos ancho-foto entrada">
@@ -37,23 +37,24 @@ const campos: Campo[] = [
       <figcaption class="nota">Santuario de Santo André de Teixido, en dos lienzos.</figcaption>
     </figure>
     <div class="prosa">
-      <p class="entradilla">Unos novios se prometieron en Santo André de Teixido. Como regalo de boda, sus hermanos quisieron transformar ese momento en pintura.</p>
-      <p>Así empiezan casi todos los regalos de boda que pinto: con un lugar que solo significa algo para ellos.</p>
-      <p>Hasta ahora han sido ese santuario gallego; «Cielo abierto», con escayola; una orilla de 90 × 50 cm hecha con harina y sal; un horizonte rosa en dos lienzos; mis primeras montañas, en tres; y, en acuarela, la Biblioteca y el Ayuntamiento de Lovaina y la playa de Covas, en Viveiro.</p>
+      <p class="entradilla">Unos novios se prometieron en Santo André de Teixido y, como regalo de boda, sus hermanos quisieron transformar ese momento en pintura.</p>
+      <p>Casi todos los regalos de boda que pinto empiezan así, con un lugar que para los novios significa algo.</p>
+      <p>Hasta ahora he pintado ese santuario gallego, un cuadro con escayola que se llama “Cielo abierto”, una orilla de 90 × 50 cm hecha con harina y sal, un horizonte rosa en dos lienzos y mis primeras montañas, que fueron un tríptico. En acuarela he pintado la Biblioteca y el Ayuntamiento de Lovaina y la playa de Covas, en Viveiro.</p>
 
       <h2>Qué lugar elegir</h2>
+      <p>Si no sabes por dónde empezar, te doy algunas ideas.</p>
       <ul>
-        <li>Donde se prometieron.</li>
-        <li>La iglesia o el sitio de la celebración.</li>
-        <li>La playa o el pueblo de sus veranos.</li>
-        <li>La ciudad donde se conocieron.</li>
+        <li>El sitio donde se prometieron</li>
+        <li>La iglesia o el lugar de la celebración</li>
+        <li>La playa o el pueblo donde veranean</li>
+        <li>La ciudad donde se conocieron</li>
       </ul>
 
       <h2>Lienzo o acuarela</h2>
-      <p>El lienzo con textura es para una pared: un salón, una entrada. La acuarela es más pequeña, va enmarcada y encuentra sitio en cualquier casa recién estrenada.</p>
+      <p>El lienzo con textura es para una pared grande, como la del salón o la de la entrada. La acuarela es más pequeña, puede ir enmarcada y es fácil encontrarle sitio en una casa recién estrenada.</p>
       <p>Si lo regaláis entre varios, como aquellos hermanos, decidme el presupuesto total y os propongo medida.</p>
       <Pendiente titulo="Por confirmar">
-        <p>Con cuánta antelación hay que pedirlo para que llegue a la boda, y los precios «desde» de cada formato.</p>
+        <p>Con cuánta antelación hay que pedirlo para que llegue a la boda, y los precios “desde” de cada formato.</p>
       </Pendiente>
     </div>
   </section>
@@ -78,7 +79,7 @@ const campos: Campo[] = [
     </div>
   </section>
 
-  <Cierre titulo="Regala un lugar" texto="Dime cuál es y cuándo es la boda." boton="Escríbeme" href={wa(MENSAJES.regaloBoda)} origen="regalo-boda-cierre" segundo={{ texto: 'Cómo funciona un encargo', href: '/encargos/' }} />
+  <Cierre titulo="¿Quieres regalar un cuadro?" texto="Dime qué lugar es y cuándo es la boda." boton="Escríbeme" href={wa(MENSAJES.regaloBoda)} origen="regalo-boda-cierre" segundo={{ texto: 'Cómo funciona un encargo', href: '/encargos/' }} />
 </Base>
 
 <style>

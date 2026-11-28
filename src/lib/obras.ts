@@ -81,7 +81,7 @@ export const obras: Obra[] = todas.filter((o) => VISTA_PREVIA || o.aprobada);
 export const lienzos = obras.filter((o) => o.soporte === 'lienzo');
 export const papel = obras.filter((o) => o.soporte === 'papel');
 export const obraPorSlug = (slug: string) => obras.find((o) => o.slug === slug);
-/** Las obras de una colección. «Cuadros grandes» no se apunta en las fichas: sale sola de las medidas. */
+/** Las obras de una colección. “Cuadros grandes” no se apunta en las fichas: sale sola de las medidas. */
 export function obrasDe(coleccion: string): Obra[] {
   return coleccion === GRANDES ? grandes() : obras.filter((o) => o.colecciones.includes(coleccion));
 }
@@ -102,7 +102,7 @@ export const imagenTarjeta = (o: Obra) => o.imagenes[o.tarjeta] ?? o.imagenes[0]
 export const HUECO = 5; // centímetros entre lienzos al colgar un díptico o un tríptico
 export const anchoTotal = (m: Medidas) => m.ancho * m.paneles + HUECO * (m.paneles - 1);
 
-// «Cuadros grandes»: lienzos que ocupan 120 cm de pared o más, contando los huecos. Las series de lienzos pequeños no cuentan.
+// “Cuadros grandes”: lienzos que ocupan 120 cm de pared o más, contando los huecos. Las series de lienzos pequeños no cuentan.
 export const GRANDES = 'cuadros-grandes';
 export const ANCHO_GRANDE = 120;
 export const esGrande = (o: Obra) => o.soporte === 'lienzo' && o.formato !== 'serie' && !!o.medidas && anchoTotal(o.medidas) >= ANCHO_GRANDE;
@@ -123,7 +123,7 @@ export function textoMedidas(o: Obra): string | null {
   return paneles > 1 ? `${base} cada ${o.soporte === 'lienzo' ? 'lienzo' : 'pieza'}` : base;
 }
 
-/** Medidas en corto, para las tarjetas: «3 de 60 × 60 cm». */
+/** Medidas en corto, para las tarjetas: “3 de 60 × 60 cm”. */
 export function medidasCortas(o: Obra): string | null {
   if (o.medidasTexto) return o.medidasTexto.split(',')[0];
   if (!o.medidas) return null;
@@ -183,32 +183,32 @@ export interface Coleccion {
 export const COLECCIONES: Coleccion[] = [
   {
     slug: 'cuadros-con-textura', nombre: 'Con textura', h1: 'Cuadros con textura',
-    titulo: 'Cuadros con textura y relieve, hechos a mano · Carmen del Río',
-    descripcion: 'Acrílico con relieve de harina, sal y arena. Cuadros con textura pintados a mano y encargos a medida desde mi estudio en Madrid.',
+    titulo: 'Cuadros con textura y relieve, hechos a mano | Carmen del Río',
+    descripcion: 'Cuadros con textura pintados a mano, con un relieve hecho de acrílico, harina, sal y arena. También los pinto por encargo y a medida desde Madrid.',
   },
   {
     slug: 'marinas', nombre: 'Mar', h1: 'Cuadros de mar, barcos y playas',
-    titulo: 'Cuadros de mar, barcos y playas · Carmen del Río',
-    descripcion: 'Marinas con textura pintadas a mano: playas del Cantábrico, veleros y mares de niebla. Encarga la tuya.',
+    titulo: 'Cuadros de mar, barcos y playas | Carmen del Río',
+    descripcion: 'Marinas con textura pintadas a mano, con playas del Cantábrico, veleros y mares de niebla. Si quieres la tuya, te la pinto por encargo.',
   },
   {
     slug: 'paisajes', nombre: 'Montaña y campo', h1: 'Cuadros de paisajes y montañas',
-    titulo: 'Cuadros de paisajes y montañas pintados a mano · Carmen del Río',
-    descripcion: 'Montañas, valles y campo pintados a mano: Formigal, Covadonga, Asturias. Cuéntame tu lugar y te lo pinto.',
+    titulo: 'Cuadros de paisajes y montañas pintados a mano | Carmen del Río',
+    descripcion: 'Cuadros de montañas, valles y campo pintados a mano, como Formigal, Covadonga o los paisajes de Asturias. Cuéntame tu lugar y te lo pinto.',
   },
   {
     slug: 'abstractos', nombre: 'Abstractos', h1: 'Cuadros abstractos',
-    titulo: 'Cuadros abstractos modernos con textura · Carmen del Río',
-    descripcion: 'Horizontes y atardeceres abstractos en acrílico con relieve. Piezas únicas, dípticos y trípticos pintados a mano en Madrid.',
+    titulo: 'Cuadros abstractos modernos con textura | Carmen del Río',
+    descripcion: 'Cuadros abstractos de horizontes y atardeceres, en acrílico con relieve. Son piezas únicas, dípticos y trípticos pintados a mano en Madrid.',
   },
   {
     slug: GRANDES, nombre: 'Grandes', h1: 'Cuadros grandes para el salón',
-    titulo: 'Cuadros grandes y modernos para el salón · Carmen del Río',
-    descripcion: 'Cuadros grandes para el salón, pintados a mano y con textura: piezas de hasta 150 cm y trípticos que ocupan 190 cm de pared. Con sus medidas reales.',
+    titulo: 'Cuadros grandes y modernos para el salón | Carmen del Río',
+    descripcion: 'Cuadros grandes para el salón, pintados a mano y con textura, desde piezas de 150 cm hasta trípticos que ocupan 190 cm de pared, cada uno con sus medidas.',
   },
   {
     slug: 'acuarelas', nombre: 'Acuarelas', h1: 'Acuarelas',
-    titulo: 'Acuarelas personalizadas de ciudades y lugares · Carmen del Río',
+    titulo: 'Acuarelas personalizadas de ciudades y lugares | Carmen del Río',
     descripcion: 'Acuarelas personalizadas de ciudades, iglesias y playas, pintadas a mano del natural o por encargo, en papel o enmarcadas para regalar.',
   },
 ];

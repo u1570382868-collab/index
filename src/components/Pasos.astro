@@ -3,10 +3,10 @@
 interface Paso { titulo: string; texto: string }
 interface Props { pasos?: Paso[] }
 const porDefecto: Paso[] = [
-  { titulo: 'Me cuentas el lugar', texto: 'Por WhatsApp. Una playa, una casa, una montaña, una frase. Si tienes fotos, mándamelas, y dime qué es lo importante.' },
-  { titulo: 'Elegimos medida y formato', texto: 'Una pieza, un díptico o un tríptico, según la pared. Te digo el precio por mensaje, antes de empezar.' },
-  { titulo: 'Lo pinto por capas', texto: 'Primero la base, luego la textura, luego el detalle. Entre capa y capa, el cuadro seca.' },
-  { titulo: 'Te lo entrego firmado', texto: 'Con mi firma, C.delri, y el canto pintado, para colgarlo sin marco.' },
+  { titulo: 'Me cuentas el lugar', texto: 'Me escribes por WhatsApp y me cuentas qué quieres, que puede ser una playa, una casa, una montaña o una frase. Si tienes fotos mándamelas, y dime qué es lo que no puede faltar.' },
+  { titulo: 'Elegimos medida y formato', texto: 'Según la pared vemos si te conviene una pieza, un díptico o un tríptico, y te digo el precio por mensaje antes de empezar.' },
+  { titulo: 'Lo pinto por capas', texto: 'Empiezo por la base, después va la textura y al final el detalle, y entre una capa y otra dejo secar el cuadro.' },
+  { titulo: 'Te lo entrego firmado', texto: 'Lleva mi firma, C.delri, y los cantos pintados, así que lo puedes colgar sin marco.' },
 ];
 const { pasos = porDefecto } = Astro.props;
 ---

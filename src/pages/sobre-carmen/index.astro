@@ -22,7 +22,7 @@ const jsonld = [{ '@type': 'ProfilePage', '@id': `${url}#perfil`, url, name: 'So
 ---
 <Base
   titulo="Sobre Carmen del Río, pintora en Madrid"
-  descripcion="Pinto por encargo desde 2022: cuadros con textura, marinas y acuarelas. Quién soy, cómo trabajo y de dónde viene lo que pinto."
+  descripcion="Soy Carmen del Río y desde 2022 pinto por encargo cuadros con textura, marinas y acuarelas. Aquí cuento quién soy, cómo trabajo y de dónde viene lo que pinto."
   migas={migas}
   jsonld={jsonld}
 >
@@ -34,22 +34,22 @@ const jsonld = [{ '@type': 'ProfilePage', '@id': `${url}#perfil`, url, name: 'So
   <section class="contenedor dos ancho-foto entrada">
     <figure>
       <Imagen src={retrato.src} alt={retrato.alt} sizes="(min-width: 60rem) 42vw, 66vw" prioridad />
-      <figcaption class="nota">Con «Reflejos del atardecer», 2025.</figcaption>
+      <figcaption class="nota">Con “Reflejos del atardecer”, 2025.</figcaption>
     </figure>
     <div class="prosa">
       <p class="entradilla">Pinto en Madrid, casi siempre por encargo, y firmo como C.delri.</p>
 
       <h2>De la universidad al lienzo</h2>
-      <p>En marzo de 2022 escribí en Instagram que iba a dejar de usar la cuenta solo para los proyectos de la universidad. «Quiero que me sirva para compartir lo feliz que me hace el arte en todas sus formas».</p>
-      <p>Dos días después subí un lienzo de 50 × 40 cm hecho con acrílico, harina y azúcar. En junio entregué los primeros encargos: dípticos y trípticos de mar y de desierto. Desde entonces, casi todo lo que pinto tiene dueño antes de empezar.</p>
+      <p>En marzo de 2022 escribí en Instagram que iba a dejar de usar la cuenta solo para los proyectos de la universidad. “Quiero que me sirva para compartir lo feliz que me hace el arte en todas sus formas”.</p>
+      <p>Dos días después subí un lienzo de 50 × 40 cm hecho con acrílico, harina y azúcar, y en junio entregué los primeros encargos, que fueron dípticos y trípticos de mar y de desierto. Desde entonces, casi todo lo que pinto tiene dueño antes de empezar.</p>
       {encargos > 0 && <p>En esta web hay {encargos} de esos encargos, cada uno con su ficha.</p>}
 
       <h2>Lo que pinto</h2>
-      <p>El mar del norte es lo que más he pintado: Berria, Arnía, Zarautz, Andrín, Os Castelos. Después llegaron las montañas, las orillas africanas y, en 2026, tres piezas para una cafetería de Madrid.</p>
-      <p>Me encantan los encargos con significado. El sitio donde una pareja se prometió. Una familia entera esquiando, con el perro. Unos corzos para un amante del campo.</p>
+      <p>Lo que más he pintado es el mar del norte, en playas como Berria, Arnía, Zarautz, Andrín u Os Castelos. Después llegaron las montañas, las orillas africanas y, en 2026, tres piezas para una cafetería de Madrid.</p>
+      <p>Me encantan los encargos con significado, como el sitio donde una pareja se prometió, una familia entera esquiando con su perro o unos corzos para un amante del campo.</p>
 
       <h2>Arquitecta</h2>
-      <p>Estudié Arquitectura. De ahí vienen el cuaderno de viajes y las acuarelas de iglesias y fachadas que hoy van en invitaciones de boda.</p>
+      <p>Estudié Arquitectura, y de ahí vienen el cuaderno de viajes y las acuarelas de iglesias y fachadas que hoy van en invitaciones de boda.</p>
       <p><a class="enlace-fuerte" href={SITE.arquitectura} rel="noopener">Mi trabajo como arquitecta</a></p>
       <Pendiente titulo="Por confirmar">
         <p>Los datos de tu formación y sus fechas, cuándo empezaste a pintar, el primer encargo y por qué harina y sal. También vendría bien un retrato en el estudio que no sea un selfi.</p>
@@ -61,13 +61,13 @@ const jsonld = [{ '@type': 'ProfilePage', '@id': `${url}#perfil`, url, name: 'So
     <div class="contenedor dos">
       <div class="prosa">
         <h2 id="t-como" class="grande">Cómo pinto</h2>
-        <p>Con acrílico y con materiales de cocina: harina, azúcar, sal gorda. A veces arena o escayola. Nunca me canso de añadir capas.</p>
-        <p>Pinto también los cantos del lienzo, para que el cuadro se pueda colgar sin marco. Y firmo cada uno.</p>
+        <p>Pinto con acrílico y con cosas de la cocina, como harina, azúcar y sal gorda, y a veces también con arena o escayola. Nunca me canso de añadir capas.</p>
+        <p>Me gusta mucho pintar los bordes de los lienzos, y así el cuadro se puede colgar sin marco. Además, todos van firmados.</p>
         <figure class="firma">
-          <Imagen src={firma} alt="La firma «C.delri», pintada en ocre claro sobre el azul de un cuadro" sizes="12rem" maximo={400} />
-          <figcaption class="nota">La firma, en «Orilla viva».</figcaption>
+          <Imagen src={firma} alt="La firma “C.delri”, pintada en ocre claro sobre el azul de un cuadro" sizes="12rem" maximo={400} />
+          <figcaption class="nota">La firma, en “Orilla viva”.</figcaption>
         </figure>
-        <p>Pinto en casa. Un caballete, los lienzos apoyados en una balda y la paleta siempre a mano.</p>
+        <p>Pinto en casa, con un caballete, los lienzos apoyados en una balda y la paleta siempre a mano.</p>
         <p><a class="enlace-fuerte" href="/cuadros-con-textura/">Ver cuadros con textura</a></p>
       </div>
       <div class="mosaico">
@@ -80,18 +80,19 @@ const jsonld = [{ '@type': 'ProfilePage', '@id': `${url}#perfil`, url, name: 'So
 
   <section class="contenedor seccion cita">
     <blockquote>
-      <p>Pinto los lugares que me han habitado. No los que he visto: los que recuerdo.</p>
+      <p>A veces cuesta entregar los cuadros, les cojo cariño.</p>
+      <footer class="nota">Lo escribí en Instagram en mayo de 2026, cuando “Orilla viva” se iba a su nueva casa.</footer>
     </blockquote>
     <div class="cita-fotos">
       <figure><Imagen src={conLienzo.src} alt={conLienzo.alt} sizes="(min-width: 60rem) 20vw, 34vw" maximo={960} /></figure>
       <figure><Imagen src={mesa.src} alt={mesa.alt} sizes="(min-width: 60rem) 20vw, 34vw" maximo={960} /></figure>
-      <figure><Imagen src={estudio} alt="Lienzos apoyados en una balda y contra la pared: montañas nevadas, mares y una orilla con veleros" sizes="(min-width: 60rem) 20vw, 34vw" maximo={960} /></figure>
+      <figure><Imagen src={estudio} alt="Lienzos apoyados en una balda y contra la pared, con montañas nevadas, mares y una orilla con veleros" sizes="(min-width: 60rem) 20vw, 34vw" maximo={960} /></figure>
     </div>
     <div class="prosa">
       <h2>Talleres</h2>
-      <p>En mayo de 2025 di mi primer taller de pintura. ¿Hay mejor plan que pintar con amigas? Ahora los llevo a casa de quien me lo pide, en Madrid: cumpleaños, celebraciones y tardes con amigos. Mira los <a href="/talleres/">talleres a domicilio</a>.</p>
+      <p>En mayo de 2025 di mi primer taller de pintura, y pintar con amigas me pareció el mejor plan. Ahora los llevo a casa de quien me lo pide, en Madrid, para cumpleaños, celebraciones y tardes con amigos. Mira los <a href="/talleres/">talleres a domicilio</a>.</p>
       <h2>Dónde encontrarme</h2>
-      <p>En <a href={SITE.instagram} rel="noopener">Instagram, @c.delri</a>, enseño los procesos. Para encargos, mejor por WhatsApp.</p>
+      <p>En <a href={SITE.instagram} rel="noopener">Instagram, @c.delri</a>, enseño cómo voy pintando cada cuadro. Para los encargos es mejor que me escribas por WhatsApp.</p>
     </div>
   </section>
 
@@ -99,12 +100,12 @@ const jsonld = [{ '@type': 'ProfilePage', '@id': `${url}#perfil`, url, name: 'So
     <div class="dos">
       <div>
         <h2 id="t-datos">En pocas palabras</h2>
-        <p class="datos-intro">Lo esencial, de un vistazo.</p>
+        <p class="datos-intro">Aquí tienes mis datos de un vistazo.</p>
       </div>
       <dl class="datos">
         <dt>Nombre</dt><dd>Carmen del Río</dd>
         <dt>Firma</dt><dd>C.delri</dd>
-        <dt>Oficio</dt><dd>Pintora. También arquitecta</dd>
+        <dt>Oficio</dt><dd>Pintora y arquitecta</dd>
         <dt>Dónde</dt><dd>Madrid</dd>
         <dt>Encargos</dt><dd>Desde 2022</dd>
         <dt>Técnicas</dt><dd>Acrílico con textura sobre lienzo y acuarela sobre papel</dd>
@@ -128,6 +129,7 @@ const jsonld = [{ '@type': 'ProfilePage', '@id': `${url}#perfil`, url, name: 'So
   .mosaico .alta { grid-row: span 2; }
   .mosaico figure { background: var(--niebla); }
   .cita { display: grid; gap: clamp(2.5rem, 2rem + 3vw, 4.5rem); }
+  blockquote footer { margin-top: 1.25rem; }
   blockquote p { font-family: var(--serif); font-variation-settings: 'opsz' 144; font-weight: 340; font-size: var(--t-84); line-height: 1.03; letter-spacing: -0.02em; max-width: 16ch; text-wrap: balance; }
   .cita-fotos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: start; }
   @media (max-width: 36rem) { .cita-fotos { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cita-fotos figure:last-child { display: none; } }
