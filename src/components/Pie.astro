@@ -1,11 +1,13 @@
 ---
 import { MENU, MENSAJES, SITE, wa } from '../lib/site';
 import { COLECCIONES } from '../lib/obras';
+import Firma from './Firma.astro';
 const anio = new Date().getFullYear();
 ---
 <footer class="pie sobre-noche">
   <div class="contenedor rej">
     <div class="quien">
+      <Firma class="pie-firma" />
       <p class="nombre">Carmen del Río</p>
       <p class="nota">{SITE.frase}</p>
       <h2 class="rotulo hablamos">Hablamos</h2>
@@ -69,6 +71,8 @@ const anio = new Date().getFullYear();
   @media (min-width: 64rem) { .rej { grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(0, 1fr)); } }
   .hablamos { margin-top: 1.75rem; }
   .quien { max-width: 24rem; }
+  /* La C de su firma, en el crema con el que firma los cuadros. */
+  .quien :global(.pie-firma) { display: block; width: 3rem; height: 3rem; margin-bottom: 1rem; color: var(--firma); }
   .nombre { font-family: var(--serif); font-variation-settings: 'opsz' 60; font-size: var(--t-32); font-weight: 380; line-height: 1.1; margin-bottom: 0.75rem; white-space: nowrap; }
   .rotulo { font-family: var(--sans); font-size: var(--t-15); font-weight: 600; letter-spacing: 0; color: var(--nube); margin-bottom: 0.5rem; }
   ul { display: grid; }

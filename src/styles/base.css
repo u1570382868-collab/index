@@ -14,6 +14,7 @@
   --arena: #A7876D;        /* detalles sin texto */
   --arena-clara: #C9B39F;  /* acento sobre fondo noche */
   --nube: #C9CDD0;         /* texto secundario sobre fondo noche */
+  --firma: #D8C8A4;        /* el crema de su firma, el del logo. Solo para la marca */
 
   --serif: 'Fraunces Variable', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
   --sans: 'Hanken Grotesk Variable', 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif;

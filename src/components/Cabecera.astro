@@ -1,11 +1,12 @@
 ---
 import { MENU, MENSAJES, wa } from '../lib/site';
+import Firma from './Firma.astro';
 const ruta = Astro.url.pathname;
 const activo = (href: string) => (ruta === href || (href !== '/' && ruta.startsWith(href)) ? 'page' : undefined);
 ---
 <header class="cabecera">
   <div class="contenedor cab">
-    <a class="marca" href="/" aria-label="Carmen del Río, inicio">Carmen del Río</a>
+    <a class="marca" href="/" aria-label="Carmen del Río, inicio"><Firma class="marca-firma" />Carmen del Río</a>
     <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
     <nav id="menu" class="menu" aria-label="Principal">
       <ul role="list">
@@ -38,6 +39,8 @@ const activo = (href: string) => (ruta === href || (href !== '/' && ruta.startsW
   .cabecera { border-bottom: 1px solid var(--linea); background: var(--niebla); }
   .cab { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.5rem; flex-wrap: wrap; }
   .marca { font-family: var(--serif); font-variation-settings: 'opsz' 36; font-size: 1.45rem; font-weight: 420; letter-spacing: -0.01em; color: var(--noche); text-decoration: none; padding-block: 0.6rem; }
+  .marca { display: inline-flex; align-items: center; gap: 0.55rem; }
+  .marca :global(.marca-firma) { height: 1.2em; width: 1.2em; color: var(--pizarra); flex: none; }
   .marca:hover { color: var(--poso); }
   .menu ul { display: flex; align-items: center; gap: clamp(0.5rem, 2vw, 1.75rem); }
   .menu a:not(.boton) { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: 0.25rem; color: var(--noche); text-decoration: none; font-size: var(--t-17); }

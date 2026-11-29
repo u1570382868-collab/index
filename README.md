@@ -125,7 +125,7 @@ Cuando Carmen tenga los archivos del móvil o fotos nuevas, se sustituyen con el
 
 ## El logo
 
-Es la C y el punto de la firma de Carmen, sacados de su firma en “Orilla viva”. En Google y en la pestaña del navegador va en azul sin fondo, y en el móvil y en los perfiles, en crema sobre azul. Las versiones, los colores y qué hacer si se cambia están en `marca/LEEME.md`.
+Es la C y el punto de la firma de Carmen, sacados de su firma en “Orilla viva”. En Google y en la pestaña del navegador va en azul sin fondo, y en el móvil y en los perfiles, en crema sobre azul. En la web sale junto al nombre en la cabecera y encima del nombre en el pie (`src/components/Firma.astro`). Las versiones, los colores y qué hacer si se cambia están en `marca/LEEME.md`.
 
 ## Normas de la casa
 
