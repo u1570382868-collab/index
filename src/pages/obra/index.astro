@@ -29,9 +29,9 @@ const jsonld = obras.length ? [{
 >
   <div class="contenedor cabeza">
     <Migas migas={migas} />
-    <h1>Cuadros originales y acuarelas</h1>
-    <p class="entradilla estrecho">Aquí está cada cuadro con sus medidas, su técnica y la ocasión para la que lo pinté. Casi todos fueron encargos y hoy están en casa de alguien.</p>
-    <nav class="filtros" aria-label="Ver por tipo">
+    {/* Como la sala de una galería: un rótulo pequeño sobre un filete y debajo los cuadros, sin más texto. */}
+    <h1 class="titulo-seccion">Cuadros originales y acuarelas</h1>
+    <nav class="indice-salas filtros" aria-label="Ver por tipo">
       <ul role="list">
         {filtros.map((c) => <li><a href={`/${c.slug}/`}>{c.nombre}</a></li>)}
         <li><a href="/bodas/">Bodas</a></li>
@@ -52,9 +52,9 @@ const jsonld = obras.length ? [{
   )}
 
   {recientes.length > 0 && (
-    <section class="contenedor seccion-s" aria-labelledby="t-lienzos">
-      <h2 id="t-lienzos" class="rotulo">Cuadros</h2>
-      <div class="rejilla">
+    <section class="contenedor seccion-s primera" aria-labelledby="t-lienzos">
+      <h2 id="t-lienzos" class="oculto-visual">Cuadros</h2>
+      <div class="rejilla alta">
         {recientes.map((o, i) => <ObraTarjeta obra={o} prioridad={i < 3} />)}
       </div>
     </section>
@@ -62,9 +62,9 @@ const jsonld = obras.length ? [{
 
   {primeros.length > 0 && (
     <section class="contenedor seccion-s" aria-labelledby="t-primeros">
-      <h2 id="t-primeros" class="rotulo">Primeros encargos, 2022 y 2023</h2>
+      <h2 id="t-primeros" class="titulo-seccion">Primeros encargos, 2022 y 2023</h2>
       <p class="estrecho intro">Son <a href="/dipticos-y-tripticos/">dípticos y trípticos</a> de mar, de atardecer y de desierto, y con ellos empecé a mezclar el acrílico con harina, azúcar y sal gorda.</p>
-      <div class="rejilla">
+      <div class="rejilla alta">
         {primeros.map((o) => <ObraTarjeta obra={o} />)}
       </div>
     </section>
@@ -72,8 +72,8 @@ const jsonld = obras.length ? [{
 
   {papelSinBoda.length > 0 && (
     <section class="contenedor seccion-s" aria-labelledby="t-papel">
-      <h2 id="t-papel" class="rotulo">Acuarela y papel</h2>
-      <div class="rejilla">
+      <h2 id="t-papel" class="titulo-seccion">Acuarela y papel</h2>
+      <div class="rejilla alta">
         {papelSinBoda.map((o) => <ObraTarjeta obra={o} />)}
       </div>
     </section>
@@ -81,8 +81,8 @@ const jsonld = obras.length ? [{
 
   {deBoda.length > 0 && (
     <section class="contenedor seccion-s" aria-labelledby="t-boda">
-      <h2 id="t-boda" class="rotulo">Papelería de boda y celebraciones</h2>
-      <div class="rejilla">
+      <h2 id="t-boda" class="titulo-seccion">Papelería de boda y celebraciones</h2>
+      <div class="rejilla alta">
         {deBoda.map((o) => <ObraTarjeta obra={o} />)}
       </div>
       <p class="mas"><a class="enlace-fuerte" href="/bodas/">Ver la papelería de boda</a></p>
@@ -103,13 +103,20 @@ const jsonld = obras.length ? [{
 </Base>
 
 <style>
-  .cabeza { padding-top: 1.5rem; display: grid; gap: 1.5rem; }
-  h1 { margin-top: clamp(1rem, 3vw, 2.5rem); }
-  .filtros ul { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .filtros a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 1rem; border: 1px solid var(--bruma); color: var(--noche); text-decoration: none; font-size: var(--t-15); }
-  .filtros a:hover { background: var(--noche); border-color: var(--noche); color: var(--niebla); }
-  .rotulo { font-size: var(--t-32); margin-bottom: 2rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--noche); }
-  .intro { margin: -0.75rem 0 2.5rem; color: var(--tenue); }
+  /* minmax(0, 1fr): la fila de filtros se desliza dentro de su sitio y no ensancha la página en el móvil. */
+  .cabeza { padding-top: clamp(3rem, 2rem + 4vw, 6.5rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .cabeza h1 { margin-bottom: 0.25rem; }
+  /* Los tipos de obra, discretos, para quien quiera ir a una parte. */
+  .filtros a { color: var(--tenue); }
+  /* En el móvil los tipos van en una sola línea que se pasa de lado, para que los cuadros empiecen antes. */
+  @media (max-width: 47.99rem) {
+    .filtros { margin-inline: calc(-1 * var(--margen)); }
+    .filtros ul { flex-wrap: nowrap; overflow-x: auto; padding-inline: var(--margen); scrollbar-width: none; gap: 0 1.5rem; }
+    .filtros ul::-webkit-scrollbar { display: none; }
+    .filtros li { flex: none; }
+  }
+  .primera { padding-top: 1.75rem; }
+  .intro { margin: -1.25rem 0 2.5rem; color: var(--tenue); font-size: var(--t-15); }
   .mas { margin-top: 2.5rem; }
   .cierre { display: grid; gap: 1rem; max-width: 38rem; }
 </style>

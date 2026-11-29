@@ -4,8 +4,8 @@
   "lang": "es",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#ECEDED",
-  "theme_color": "#ECEDED",
+  "background_color": "#F2F3F1",
+  "theme_color": "#F2F3F1",
   "icons": [
     { "src": "/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },

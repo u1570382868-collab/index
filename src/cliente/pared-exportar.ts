@@ -44,22 +44,23 @@ export async function componer(c: Composicion): Promise<Blob> {
   // Franja con el título y la web, en las tipografías de la página.
   ctx.fillStyle = niebla; ctx.fillRect(0, H, W, franja);
   const margen = franja * 0.42;
-  const serif = Math.round(franja * 0.36), sans = Math.round(franja * 0.3);
+  // Una sola letra, como en la web: fina para el título y en mayúsculas pequeñas para la firma.
+  const grande = Math.round(franja * 0.36), sans = Math.round(franja * 0.3);
   try {
-    await Promise.all([document.fonts.load(`400 ${serif}px "Fraunces Variable"`), document.fonts.load(`500 ${sans}px "Hanken Grotesk Variable"`)]);
+    await Promise.all([document.fonts.load(`300 ${grande}px "Lato"`), document.fonts.load(`400 ${sans}px "Lato"`)]);
   } catch { /* si la tipografía no está, se usa la del sistema */ }
   ctx.textBaseline = 'middle';
-  ctx.font = `500 ${sans}px "Hanken Grotesk Variable", system-ui, sans-serif`;
+  ctx.font = `400 ${sans}px "Lato", system-ui, sans-serif`;
   // La firma nunca ocupa más de dos quintos del ancho.
   const anchoFirma = Math.min(ctx.measureText(c.firma).width, W * 0.4);
   ctx.fillStyle = tenue; ctx.textAlign = 'right';
   ctx.fillText(c.firma, W - margen, H + franja / 2, anchoFirma);
   // El título se encoge si no cabe al lado de la firma.
-  let tam = serif;
+  let tam = grande;
   const cabe = W - margen * 3 - anchoFirma;
   ctx.textAlign = 'left'; ctx.fillStyle = noche;
   do {
-    ctx.font = `400 ${tam}px "Fraunces Variable", Georgia, serif`;
+    ctx.font = `300 ${tam}px "Lato", system-ui, sans-serif`;
     if (ctx.measureText(c.pie).width <= cabe) break;
     tam -= 1;
   } while (tam > 10);

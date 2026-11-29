@@ -142,12 +142,28 @@ Cuando Carmen tenga los archivos del móvil o fotos nuevas, se sustituyen con el
 
 Es la C y el punto de la firma de Carmen, sacados de su firma en “Orilla viva”. En Google y en la pestaña del navegador va en azul sin fondo, y en el móvil y en los perfiles, en crema sobre azul. En la web sale junto al nombre en la cabecera y encima del nombre en el pie (`src/components/Firma.astro`). Las versiones, los colores y qué hacer si se cambia están en `marca/LEEME.md`.
 
+## El estilo
+
+Desde el 29 de noviembre de 2026 la web tiene estilo de galería, el que pidió Pelayo tomando como referencia la web de otra artista y el que prefiere Carmen. Pelayo pidió igualarlo todo lo posible. No se ha copiado de ella ni textos ni fotos ni código, solo el estilo, medido en su web.
+
+- Letra Lato, fina en lo grande. El menú y los botones van en mayúsculas de 12 px y los rótulos de sección en mayúsculas de 11 px, sobre un filete negro de un píxel. El texto seguido, a 15 px. Las citas de Carmen van en Cormorant Garamond, una letra con remates.
+- Fondo de pared de sala (`--niebla`), texto casi negro y un tostado (`--arena-texto`) para la página en la que se está y algún acento. Hojas claras con filete negro (`.panel` y `.banda`) para separar tramos. Están en `src/styles/base.css`.
+- Cabecera con un filete de lado a lado y debajo el menú repartido a partes iguales, con el nombre y la C de la firma en el centro. En la portada, en pantalla ancha, va encima de las fotos sin fondo y lo recupera al bajar. En el móvil, tres rayas a la izquierda y el nombre a la derecha.
+- Sin migas de pan a la vista. Siguen en los datos estructurados de cada página.
+- Botones de recuadro fino con el texto en mayúsculas pequeñas, que se rellenan al pasar por encima.
+- Rejillas solo con fotos, sin pie, cuatro por fila en pantalla ancha y dos en el móvil, con mucho aire. El título y las medidas van dentro del enlace, ocultos a la vista, para los lectores de pantalla y los buscadores. Con ratón, al pasar por encima se ve un detalle o el cuadro colgado, salvo en las piezas para un niño. Si un cuadro está disponible o reservado, lo dice una etiqueta sobre la foto.
+- La portada son dos mitades a toda la pantalla, el vídeo de Carmen pintando y la textura de un cuadro de cerca, que se acerca muy despacio. El vídeo se mueve solo, sin sonido, cuando termina de cargar la página y mientras se ve, salvo si el sistema pide menos movimiento o el móvil va en ahorro de datos, y siempre tiene un botón para pararlo. Es un recorte de su vídeo de Instagram, solo la parte en la que pinta (fotogramas 281 a 386, a 0,8 de velocidad, sin sonido), y su póster es el primer fotograma de ese recorte. Debajo van el título de la página como rótulo, ocho cuadros, Carmen a sangre en blanco y negro con su frase, y después qué pinta, la materia, cómo es un encargo y el diario.
+- En la ficha, la cartela va a la izquierda y se queda quieta mientras pasan las fotos, grandes y una debajo de otra, a la derecha. En el móvil las fotos se pasan de lado y la cartela va debajo en letra grande. El título de la obra va en mayúsculas finas y cursiva, como en las cartelas de galería, y es la única cursiva de la web.
+- La página de obra es como una sala, con un rótulo, los tipos de obra en pequeño y los cuadros en 2 por 3.
+- Pie mínimo, con una línea de enlaces y la firma de la casa. «Escríbeme» flota abajo solo en el móvil.
+- Contacto y Sobre Carmen siguen la misma idea, con una foto de Carmen y hojas claras con filete.
+
 ## Normas de la casa
 
 1. Ningún dato entra en una ficha si Carmen no lo ha escrito o confirmado. Lo que falta se deja vacío.
 2. El nombre o la casa de un cliente solo aparecen con su permiso.
 3. Los textos los firma Carmen y tienen que sonar a ella. Las reglas están en «Cómo se escribe».
-4. Esquinas rectas. Nada por debajo de 13 px.
+4. Esquinas rectas. El texto seguido nunca por debajo de 13 px. Solo las mayúsculas del menú, los botones y los rótulos bajan a 12 y 11 px, como en una galería.
 5. Sin cookies ni analítica mientras no se decida lo contrario. Si se añade, se actualiza `/privacidad/`.
 
 ## Cómo se escribe
@@ -159,7 +175,7 @@ Los textos tienen que leerse como los escribiría Carmen a mano, no como un anun
 - Sin dos puntos ni punto y coma en el texto. Lo que se enumera va dentro de la frase, con comas y con «como» o «por ejemplo».
 - Sin frases sueltas de dos o tres palabras puestas para hacer efecto, y sin contraponer «no es esto, es lo otro».
 - Nada cursi ni de anuncio. Si un adjetivo no aporta un dato, sobra.
-- Sin rayas largas, sin cursivas y sin números romanos.
+- Sin rayas largas, sin cursivas y sin números romanos. La única cursiva es la del título de cada obra en su ficha, que es parte del diseño y no del texto.
 - Los títulos de los cuadros van entre comillas inglesas, “así”, como los escribe Carmen.
 - Solo hechos que Carmen haya contado o que estén en una ficha. Cuando se cita algo que ella escribió, se dice dónde y cuándo.
 - Los títulos de las páginas terminan en « | Carmen del Río».

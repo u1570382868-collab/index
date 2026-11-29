@@ -5,7 +5,8 @@ import Imagen from '../../components/Imagen.astro';
 import { fotoDe } from '../../lib/obras';
 import { MENSAJES, SITE, wa } from '../../lib/site';
 const migas = [{ nombre: 'Contacto', href: '/contacto/' }];
-const foto = fotoDe('familia-de-esquiadores-en-formigal', 3);
+// Como en el contacto de una galería: una foto de la artista y, al lado, una hoja con lo necesario para escribirle.
+const foto = fotoDe('reflejos-del-atardecer', 3);
 ---
 <Base
   titulo="Contacto | Carmen del Río"
@@ -16,8 +17,8 @@ const foto = fotoDe('familia-de-esquiadores-en-formigal', 3);
     <Migas migas={migas} />
     <h1>Escríbeme</h1>
   </div>
-  <section class="contenedor dos entrada">
-    <div class="prosa">
+  <section class="contenedor contacto">
+    <div class="panel hoja">
       <p class="entradilla">Lo mejor es que me escribas por WhatsApp, que te contesto yo.</p>
       <div class="botones">
         <a class="boton" href={wa(MENSAJES.general)} rel="noopener" data-wa="contacto">Abrir WhatsApp</a>
@@ -25,7 +26,7 @@ const foto = fotoDe('familia-de-esquiadores-en-formigal', 3);
       </div>
       <p class="cifras">Mi número es el {SITE.telefono} y estoy en Madrid.</p>
 
-      <h2>Qué contarme</h2>
+      <h2 class="rotulo">Qué contarme</h2>
       <ul>
         <li>El lugar o el motivo</li>
         <li>Para quién es y para cuándo</li>
@@ -34,13 +35,22 @@ const foto = fotoDe('familia-de-esquiadores-en-formigal', 3);
       </ul>
       <p>Si prefieres ir por partes, hay preguntas guiadas para <a href="/encargos/#cuentame">un cuadro</a>, para <a href="/encargos/regalo-de-boda/">un regalo de boda</a> o <a href="/encargos/regalo-de-cumpleanos/">de cumpleaños</a>, para <a href="/bodas/#cuentame">la papelería de vuestra boda</a> y para <a href="/talleres/#cuentame">un taller en casa</a>. Y si quieres pujar por un cuadro, mira las <a href="/subastas/">subastas</a>.</p>
     </div>
-    <figure>
-      <Imagen src={foto.src} alt={foto.alt} sizes="(min-width: 60rem) 44vw, 66vw" prioridad maximo={1280} />
+    <figure class="foto">
+      <Imagen src={foto.src} alt={foto.alt} sizes="(min-width: 60rem) 52vw, 100vw" prioridad maximo={1440} />
     </figure>
   </section>
 </Base>
 
 <style>
-  .entrada { padding-top: clamp(2rem, 1rem + 3vw, 3.5rem); }
-  .entrada figure { max-width: 30rem; }
+  .contacto { display: grid; gap: 2rem; padding-top: clamp(2rem, 1rem + 3vw, 3.5rem); }
+  @media (min-width: 60rem) {
+    .contacto { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2.5rem, 4vw, 4rem); align-items: start; }
+    .contacto .foto { grid-column: 1; grid-row: 1; }
+    .contacto .hoja { grid-column: 2; grid-row: 1; }
+  }
+  .hoja { display: grid; gap: 1.25rem; padding: clamp(1.5rem, 1rem + 2.5vw, 3rem); align-content: start; }
+  .hoja p + p { margin-top: 0; }
+  .hoja .rotulo { margin-top: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--linea); }
+  .hoja ul { padding-left: 1.1rem; display: grid; gap: 0.3rem; }
+  .foto :global(img) { width: 100%; height: auto; }
 </style>

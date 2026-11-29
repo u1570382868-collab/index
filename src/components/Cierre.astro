@@ -3,7 +3,7 @@
 interface Props { titulo: string; texto?: string; boton: string; href: string; origen: string; segundo?: { texto: string; href: string } }
 const { titulo, texto, boton, href, origen, segundo } = Astro.props;
 ---
-<section class="cierre sobre-noche">
+<section class="cierre">
   <div class="contenedor dentro">
     <h2>{titulo}</h2>
     <div class="lado">
@@ -18,10 +18,11 @@ const { titulo, texto, boton, href, origen, segundo } = Astro.props;
 </section>
 
 <style>
-  .cierre { padding-block: var(--aire); }
+  /* Cierre claro: una frase grande y fina, y el botón de WhatsApp. */
+  .cierre { padding-block: var(--aire); border-top: 1px solid var(--noche); }
   .dentro { display: grid; gap: 2rem; align-items: end; }
   @media (min-width: 56rem) { .dentro { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 4rem; } }
-  h2 { font-size: var(--t-64); }
+  h2 { font-size: var(--t-64); max-width: 18ch; }
   .lado { display: grid; gap: 1.25rem; }
-  .lado > p:first-child { font-size: var(--t-20); line-height: 1.5; }
+  .lado > p:first-child { font-size: var(--t-20); line-height: 1.55; }
 </style>

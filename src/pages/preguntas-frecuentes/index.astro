@@ -26,7 +26,7 @@ const jsonld = [faq(url, TEMAS.flatMap((t) => t.preguntas.map((d) => ({ p: `${t.
 
   <section class="contenedor entrada">
     <p class="entradilla estrecho">Aquí contesto {todas.length} preguntas sobre los encargos, las bodas, los talleres y las subastas. Si la tuya no está, escríbeme.</p>
-    <nav class="temas" aria-label="Temas">
+    <nav class="indice-salas" aria-label="Temas">
       <ul role="list">
         {TEMAS.map((t) => <li><a href={`#${t.id}`}>{t.titulo}</a></li>)}
       </ul>
@@ -53,9 +53,6 @@ const jsonld = [faq(url, TEMAS.flatMap((t) => t.preguntas.map((d) => ({ p: `${t.
 
 <style>
   .entrada { padding-top: clamp(1.5rem, 1rem + 2vw, 2.5rem); padding-bottom: var(--aire-s); display: grid; gap: 1.5rem; }
-  .temas ul { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .temas a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 1rem; border: 1px solid var(--bruma); color: var(--noche); text-decoration: none; font-size: var(--t-15); }
-  .temas a:hover { background: var(--noche); border-color: var(--noche); color: var(--niebla); }
   .entrada :global(.pendiente) { max-width: 42rem; }
   .tema { scroll-margin-top: 1rem; }
   .tema .dos { padding-block: var(--aire-s); border-top: 1px solid var(--linea); }
