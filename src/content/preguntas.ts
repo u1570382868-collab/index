@@ -1,5 +1,7 @@
 // Preguntas típicas, por tema. Es el único sitio donde se escriben: de aquí salen las de cada apartado y la página de preguntas frecuentes.
 // Solo llevan lo que se sabe. Lo que depende de Carmen (precios, plazos, envíos) lo dice así y manda a WhatsApp.
+import { GRUPO, PRECIO_DESDE, TALLER } from './talleres';
+
 export interface Pregunta { p: string; r: string; enlace?: { href: string; texto: string } }
 export interface Tema { id: string; titulo: string; pagina: { href: string; texto: string }; preguntas: Pregunta[] }
 
@@ -27,13 +29,21 @@ export const BODAS: Pregunta[] = [
   { p: '¿Puedes pintar cualquier iglesia o lugar?', r: 'Sí, los pinto a partir de fotos, y ya he pintado iglesias, ciudades, monumentos y paisajes.' },
   { p: '¿Con cuánto tiempo hay que pedirlo?', r: 'Cuanto antes mejor, así que decidme la fecha de la boda y qué necesitáis, y os digo si llego.' },
   { p: '¿Y un cuadro como regalo de boda?', r: 'También lo pinto, y es un cuadro sobre lienzo del lugar que elijáis para los novios.', enlace: { href: '/encargos/regalo-de-boda/', texto: 'Cómo se encarga' } },
+  { p: '¿Y un plan para la despedida?', r: 'También doy talleres de pintura en casa, que son un plan tranquilo para la despedida de soltera.', enlace: { href: '/talleres/despedida-de-soltera/', texto: 'Taller para despedidas de soltera' } },
 ];
 
 export const TALLERES: Pregunta[] = [
+  { p: '¿Cuánto cuesta?', r: `El taller cuesta ${PRECIO_DESDE}, con todo el material. El precio cerrado te lo digo por mensaje antes de reservar.` },
+  { p: '¿Cuánto dura?', r: `Dura ${TALLER.duracion}, y si lo necesitáis más corto o más largo lo hablamos.` },
+  { p: '¿Para cuántas personas es?', r: `Es para grupos ${GRUPO}. Si sois menos o sois más, cuéntamelo y vemos cómo hacerlo.` },
+  { p: '¿Qué incluye?', r: 'Llevo yo todo el material, con un lienzo para cada persona, las pinturas y los pinceles. Tú pones la mesa, las sillas y lo que queráis beber.' },
   { p: '¿Hace falta saber pintar?', r: 'No hace falta, es un plan para pasarlo bien y yo os voy guiando.' },
   { p: '¿Dónde se hace?', r: 'En tu casa, en Madrid, y si tienes otro sitio en mente cuéntamelo.' },
-  { p: '¿Cuánto cuesta?', r: 'Depende de cuántos seáis y de lo que pintemos, y te lo digo por mensaje antes de cerrar la fecha.' },
-  { p: '¿Qué hay que tener en casa?', r: 'Solo sitio para sentar al grupo, y lo demás te lo cuento cuando concretemos.' },
+  { p: '¿Qué hay que tener en casa?', r: 'Una mesa donde quepa el grupo y sillas para todos, porque el material lo llevo yo.' },
+  { p: '¿Sirve para un cumpleaños?', r: 'Sí, desde el primer taller pienso que es un plan perfecto para un cumpleaños en casa.', enlace: { href: '/talleres/cumpleanos/', texto: 'Taller de pintura para cumpleaños' } },
+  { p: '¿Y para una despedida de soltera?', r: 'Sí, es un plan tranquilo para hacer en casa con la novia.', enlace: { href: '/talleres/despedida-de-soltera/', texto: 'Taller para despedidas de soltera' } },
+  { p: '¿Lo haces para empresas?', r: 'Sí, voy a la oficina o al sitio que elijáis y pinta todo el equipo.', enlace: { href: '/talleres/empresas/', texto: 'Taller para empresas y equipos' } },
+  { p: '¿Pueden pintar niños?', r: 'Sí, también doy talleres con niños, para cumpleaños infantiles y tardes en familia.', enlace: { href: '/talleres/ninos/', texto: 'Mira los talleres con niños' } },
   { p: '¿Buscabas clases de pintura en Madrid?', r: 'Esto es una clase de una tarde, en grupo y en casa. Si lo que quieres es aprender poco a poco, escríbeme y vemos si encaja.' },
   { p: '¿Se puede regalar?', r: 'Sí, dime para quién es y qué celebra y lo organizamos.' },
   { p: '¿Y si prefiero un cuadro hecho por ti?', r: 'Entonces lo que necesitas es un encargo.', enlace: { href: '/encargos/', texto: 'Mira cómo funcionan' } },

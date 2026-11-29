@@ -1,0 +1,23 @@
+---
+// Lo que lleva Carmen a un taller y lo que pone la casa. Las dos listas están en src/content/talleres.ts.
+import { INCLUYE } from '../content/talleres';
+---
+<div class="incluye">
+  <div>
+    <h3>Lo llevo yo</h3>
+    <ul role="list">{INCLUYE.carmen.map((t) => <li>{t}</li>)}</ul>
+  </div>
+  <div>
+    <h3>Lo pones tú</h3>
+    <ul role="list">{INCLUYE.casa.map((t) => <li>{t}</li>)}</ul>
+  </div>
+</div>
+
+<style>
+  .incluye { display: grid; gap: 2rem; }
+  @media (min-width: 40rem) { .incluye { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; } }
+  h3 { font-size: var(--t-24); margin-bottom: 0.5rem; }
+  li { padding: 0.8rem 0; border-top: 1px solid var(--linea); line-height: 1.4; }
+  li:first-child { border-top-color: var(--noche); }
+  li:last-child { border-bottom: 1px solid var(--linea); }
+</style>

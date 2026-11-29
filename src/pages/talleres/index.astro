@@ -6,11 +6,14 @@ import Pasos from '../../components/Pasos.astro';
 import Compositor, { type Campo } from '../../components/Compositor.astro';
 import Pendiente from '../../components/Pendiente.astro';
 import Cierre from '../../components/Cierre.astro';
+import TallerIncluye from '../../components/TallerIncluye.astro';
+import TallerPrecios from '../../components/TallerPrecios.astro';
 import { fotoDe } from '../../lib/obras';
-import { MENSAJES, wa } from '../../lib/site';
+import { MENSAJES, faq, wa } from '../../lib/site';
 import Dudas from '../../components/Dudas.astro';
 import NotasRelacionadas from '../../components/NotasRelacionadas.astro';
 import { TALLERES } from '../../content/preguntas';
+import { CONFIRMAR_TALLERES, GRUPO, OCASIONES, PRECIO_DESDE, TALLER } from '../../content/talleres';
 import retrato from '../../assets/carmen/carmen-paleta-selfi.jpg';
 import paleta from '../../assets/carmen/paleta.jpg';
 import pinceles from '../../assets/carmen/pinceles-al-sol.jpg';
@@ -18,41 +21,52 @@ import pinceles from '../../assets/carmen/pinceles-al-sol.jpg';
 const migas = [{ nombre: 'Talleres', href: '/talleres/' }];
 const pintando = fotoDe('playa-os-castelos', 3);
 const mesa = fotoDe('orilla-viva', 4);
+const mayus = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
-const planes = [
-  { titulo: 'Cumpleaños', texto: 'Lo celebráis en casa, con tu gente, y el taller es lo que hacéis entre el aperitivo y la tarta. Cada invitado pinta su cuadro.' },
-  { titulo: 'Celebraciones', texto: 'Vale para una despedida, un aniversario o una reunión de familia, y cada uno se lleva de recuerdo el cuadro que ha pintado.' },
-  { titulo: 'Un plan con amigos', texto: 'Es un plan en Madrid para el que no hay que reservar ni hacer cola, porque solo hace falta una mesa, la pintura y ganas de charlar.' },
-  { titulo: 'Eventos', texto: 'Si organizas algo para un grupo, cuéntamelo y vemos cómo encaja un taller.' },
+// Lo que cambia entre ir a un taller con entrada y que el taller venga a casa.
+const compara = [
+  { que: 'Dónde', local: 'Vais vosotros hasta el local', casa: 'Voy yo a tu casa' },
+  { que: 'Cuándo', local: 'A la hora de la sesión', casa: 'El día y a la hora que os venga bien' },
+  { que: 'Con quién', local: 'Con quien haya comprado entrada', casa: 'Solo con tu grupo' },
+  { que: 'Qué se bebe', local: 'Lo que entra en la entrada', casa: 'Lo que queráis, que estáis en casa' },
 ];
 
 const pasos = [
   { titulo: 'Me escribes con la idea', texto: 'Me cuentas qué celebráis, cuántos sois, qué día os viene bien y en qué zona de Madrid vivís.' },
-  { titulo: 'Te propongo el taller', texto: 'Te digo por mensaje qué pintaríamos, cuánto dura y cuánto cuesta, antes de cerrar nada.' },
-  { titulo: 'Voy a tu casa', texto: 'Ese día voy a tu casa y montamos el taller donde quepa el grupo.' },
-  { titulo: 'Cada uno se queda su cuadro', texto: 'Al terminar, cada persona se lleva a casa el cuadro que ha pintado.' },
+  { titulo: 'Cerramos fecha y precio', texto: 'Te digo por mensaje qué pintaríamos y el precio cerrado para tu grupo, antes de reservar nada.' },
+  { titulo: 'Voy a tu casa con todo', texto: 'Ese día llego con los lienzos, las pinturas y los pinceles, y montamos el taller en la mesa donde quepa el grupo.' },
+  { titulo: 'Pintáis y os quedáis el cuadro', texto: `Pintamos ${TALLER.duracion}, yo os voy guiando, y al terminar cada persona se queda con el cuadro que ha pintado.` },
 ];
 
 const campos: Campo[] = [
   { id: 'fecha', etiqueta: 'Fecha', frase: 'Nos gustaría hacerlo ….', pregunta: '¿Qué día os gustaría?', ayuda: 'Puedes decirme una fecha o varias, por ejemplo el 14 o el 21 de marzo.' },
-  { id: 'cuantos', etiqueta: 'Personas', frase: 'Seremos ….', pregunta: '¿Cuántos sois?', ayuda: 'Por ejemplo, unas diez personas.' },
-  { id: 'ocasion', etiqueta: 'Qué celebramos', frase: 'Es para ….', pregunta: '¿Qué plan es?', opciones: ['Un cumpleaños', 'Una celebración', 'Un plan con amigos', 'Un evento', 'Otra cosa'] },
+  { id: 'cuantos', etiqueta: 'Personas', frase: 'Seremos ….', pregunta: '¿Cuántos sois?', ayuda: `Los grupos son ${GRUPO}.` },
+  { id: 'ocasion', etiqueta: 'Qué celebramos', frase: 'Es para ….', pregunta: '¿Qué plan es?', opciones: ['Un cumpleaños', 'Una despedida', 'Un plan con amigos', 'Un equipo de trabajo', 'Otra cosa'] },
   { id: 'quienes', etiqueta: 'Quiénes', frase: 'En el grupo hay ….', pregunta: '¿Quiénes pintan?', opciones: ['Adultos', 'Niños', 'De todo'] },
   { id: 'zona', etiqueta: 'Zona', frase: 'Sería en ….', pregunta: '¿En qué zona de Madrid sería?', ayuda: 'Dime el barrio o el municipio.' },
 ];
-
 
 const url = new URL('/talleres/', Astro.site).href;
 const jsonld = [{
   '@type': 'Service', '@id': `${url}#servicio`, name: 'Talleres de pintura a domicilio en Madrid', serviceType: 'Taller de pintura para grupos', url,
   provider: { '@id': `${Astro.site!.href}#carmen` },
   areaServed: { '@type': 'City', name: 'Madrid' },
-  description: 'Talleres de pintura para grupos en casa del cliente, en Madrid, para cumpleaños, celebraciones, planes con amigos y eventos.',
-}];
+  description: `Talleres de pintura privados para grupos ${GRUPO}, en casa del cliente, en Madrid. Duran ${TALLER.duracion} y Carmen lleva todo el material.`,
+  offers: {
+    '@type': 'Offer', url, priceCurrency: 'EUR', price: TALLER.precio,
+    description: `${mayus(PRECIO_DESDE)}, con todo el material. Grupos ${GRUPO}.`,
+    priceSpecification: { '@type': 'UnitPriceSpecification', minPrice: TALLER.precio, priceCurrency: 'EUR', unitText: 'persona' },
+    eligibleQuantity: { '@type': 'QuantitativeValue', minValue: TALLER.minimo, maxValue: TALLER.maximo, unitText: 'personas' },
+  },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog', name: 'Talleres según la ocasión',
+    itemListElement: OCASIONES.map((o) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: o.servicio, url: new URL(`/talleres/${o.slug}/`, Astro.site).href } })),
+  },
+}, faq(url, TALLERES.filter((d) => !d.enlace))];
 ---
 <Base
   titulo="Taller de pintura a domicilio en Madrid para grupos | Carmen del Río"
-  descripcion="Doy talleres de pintura a domicilio en Madrid. Voy a tu casa y pintamos en grupo en cumpleaños, celebraciones o tardes con amigos, y cada uno termina su cuadro."
+  descripcion={`Doy talleres de pintura a domicilio en Madrid. Voy a tu casa con todo el material, pintáis ${TALLER.duracion} y cada uno termina su cuadro, ${PRECIO_DESDE}.`}
   imagen="/compartir-talleres.jpg"
   imagenAlt="Carmen del Río en su estudio, con la paleta llena de pintura. Talleres de pintura en casa."
   migas={migas}
@@ -65,19 +79,20 @@ const jsonld = [{
 
   <section class="contenedor dos entrada">
     <div class="prosa">
-      <p class="entradilla">Voy a tu casa, en Madrid, a dar un taller de pintura para tu grupo. Tú reúnes a tu gente, pintamos juntos y cada uno termina su cuadro.</p>
+      <p class="entradilla">Voy a tu casa, en Madrid, con todo el material, y doy un taller de pintura para tu grupo. Pintáis {TALLER.duracion} y cada uno termina su cuadro.</p>
       <p>Di mi primer taller en mayo de 2025 y ese día escribí en Instagram “¿Hay mejor plan que pintar con amigas?”. Desde entonces los llevo a casa de quien me lo pide.</p>
-      <p>Sirve para un cumpleaños, para una celebración o para una tarde en la que apetece hacer algo distinto sin salir de casa.</p>
+      <p>Es un taller privado, para grupos {GRUPO}, y cuesta {PRECIO_DESDE}. Tú pones la mesa y yo llevo los lienzos, las pinturas y los pinceles.</p>
       <div class="botones">
-        <a class="boton" href="#cuentame">Cuéntame el plan</a>
+        <a class="boton" href="#cuentame">Pedir fecha</a>
         <a class="boton linea" href={wa(MENSAJES.taller)} rel="noopener" data-wa="talleres">Escribir por WhatsApp</a>
       </div>
       <dl class="datos resumen">
         <dt>Dónde</dt><dd>En tu casa, en Madrid</dd>
-        <dt>Para quién</dt><dd>Grupos de amigos, familias y eventos</dd>
-        <dt>Qué pintamos</dt><dd>Lo decidimos según el grupo y la ocasión</dd>
+        <dt>Cuánto dura</dt><dd>{mayus(TALLER.duracion)}</dd>
+        <dt>Para cuántos</dt><dd>Grupos {GRUPO}</dd>
+        <dt>Qué llevo yo</dt><dd>Todo el material</dd>
         <dt>Qué te llevas</dt><dd>Tu cuadro, pintado por ti</dd>
-        <dt>Precio</dt><dd>Según cuántos seáis. Te lo digo por mensaje</dd>
+        <dt>Precio</dt><dd>{mayus(PRECIO_DESDE)}</dd>
       </dl>
     </div>
     <figure>
@@ -87,52 +102,65 @@ const jsonld = [{
   </section>
 
   <section class="contenedor seccion-s" aria-labelledby="t-planes">
-    <h2 id="t-planes" class="titulo-seccion">Un plan en Madrid para cumpleaños, celebraciones y grupos de amigos</h2>
+    <h2 id="t-planes" class="titulo-seccion">Un taller para cada plan</h2>
     <ul class="planes" role="list">
-      {planes.map((p) => (
+      {OCASIONES.map((o) => (
         <li>
-          <h3>{p.titulo}</h3>
-          <p>{p.texto}</p>
+          <h3><a href={`/talleres/${o.slug}/`}>{o.menu}</a></h3>
+          <p>{o.tarjeta}</p>
         </li>
       ))}
+      <li>
+        <h3>Un plan con amigos</h3>
+        <p>Para una tarde en la que apetece hacer algo distinto sin salir de casa, sin reservar y sin hacer cola.</p>
+      </li>
     </ul>
   </section>
 
-  <section class="contenedor seccion-s" aria-labelledby="t-ventajas">
-    <div class="dos">
+  <section class="banda seccion" aria-labelledby="t-incluye">
+    <div class="contenedor dos">
       <div>
-        <h2 id="t-ventajas">Por qué es un plan cómodo</h2>
-        <p class="intro">Hay muchos planes en Madrid para un grupo, pero casi todos obligan a buscar sitio, reservar y llegar a la hora.</p>
+        <h2 id="t-incluye">Qué incluye</h2>
+        <p class="intro">No tienes que comprar nada. Yo llego con el material para todos y vosotros ponéis el sitio.</p>
+        <div class="bloque"><TallerIncluye /></div>
       </div>
-      <ul class="ventajas" role="list">
-        <li>No hay que reservar nada, porque el sitio es tu salón.</li>
-        <li>Nadie tiene que desplazarse, la que va hasta allí soy yo.</li>
-        <li>Es un taller privado, así que pintáis solo vosotros.</li>
-        <li>Cada uno se lleva a casa el cuadro que ha pintado.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="banda seccion" aria-labelledby="t-casa">
-    <div class="contenedor">
-      <div class="dos">
-        <h2 id="t-casa">Por qué en tu casa</h2>
-        <div class="prosa">
-          <p>Un taller de pintura suele hacerse en un local, a una hora fija y con gente que no conoces. Este se hace en tu casa, el día y a la hora que os venga bien y solo con tu grupo.</p>
-          <p>El taller lo doy yo, que el resto del año pinto por encargo playas, montañas y los lugares que me piden.</p>
-          <p><a class="enlace-fuerte" href="/obra/">Ver lo que pinto</a></p>
-        </div>
-      </div>
-      <div class="tira">
-        <figure><Imagen src={retrato} alt="Carmen del Río sonríe en su estudio con la paleta llena de pintura en la mano" sizes="(min-width: 60rem) 30vw, 34vw" maximo={960} /></figure>
-        <figure><Imagen src={paleta} alt="Una mano sostiene un papel usado como paleta, con azules y blancos" sizes="(min-width: 60rem) 30vw, 34vw" maximo={767} /></figure>
-        <figure><Imagen src={pinceles} alt="Botes con pinceles en una mesa, con el sol entrando por la ventana" sizes="(min-width: 60rem) 30vw, 34vw" maximo={960} /></figure>
+      <div>
+        <h2 id="t-precio" class="segundo">Cuánto cuesta</h2>
+        <p class="intro">El precio va por persona, así que depende de cuántos seáis.</p>
+        <div class="bloque"><TallerPrecios /></div>
       </div>
     </div>
   </section>
 
-  <section class="contenedor seccion" aria-labelledby="t-como">
-    <div class="dos">
+  <section class="contenedor seccion" aria-labelledby="t-casa">
+    <div class="dos conmesa">
+      <div>
+        <h2 id="t-casa">Con entrada en un local o en tu casa</h2>
+        <p class="intro">En Madrid hay talleres de pintura a los que se va con entrada. El mío es privado y se hace en tu casa.</p>
+        <p class="quien">Lo doy yo, que el resto del año pinto por encargo playas, montañas y los lugares que me piden.</p>
+        <p><a class="enlace-fuerte" href="/obra/">Ver lo que pinto</a></p>
+      </div>
+      <table class="compara">
+        <caption class="oculto-visual">Diferencias entre un taller con entrada en un local y un taller en tu casa</caption>
+        <thead>
+          <tr><td></td><th scope="col">Con entrada</th><th scope="col">En tu casa</th></tr>
+        </thead>
+        <tbody>
+          {compara.map((c) => (
+            <tr><th scope="row">{c.que}</th><td>{c.local}</td><td class="mio">{c.casa}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <div class="tira">
+      <figure><Imagen src={retrato} alt="Carmen del Río sonríe en su estudio con la paleta llena de pintura en la mano" sizes="(min-width: 60rem) 30vw, 34vw" maximo={960} /></figure>
+      <figure><Imagen src={paleta} alt="Una mano sostiene un papel usado como paleta, con azules y blancos" sizes="(min-width: 60rem) 30vw, 34vw" maximo={767} /></figure>
+      <figure><Imagen src={pinceles} alt="Botes con pinceles en una mesa, con el sol entrando por la ventana" sizes="(min-width: 60rem) 30vw, 34vw" maximo={960} /></figure>
+    </div>
+  </section>
+
+  <section class="banda seccion" aria-labelledby="t-como">
+    <div class="contenedor dos">
       <div>
         <h2 id="t-como">Cómo se organiza</h2>
         <p class="intro">Son cuatro pasos, y lo hablamos todo tú y yo por WhatsApp.</p>
@@ -144,14 +172,14 @@ const jsonld = [{
       <div>
         <Pasos pasos={pasos} />
         <Pendiente titulo="Por confirmar de los talleres">
-          <p>Precio o cómo lo calculas, tamaño de grupo, duración, qué llevas tú y qué pone la casa, edades y hasta dónde te desplazas. Y fotos de un taller, con permiso de quien salga, porque ahora la página no enseña ninguna.</p>
+          <p>{CONFIRMAR_TALLERES}</p>
         </Pendiente>
       </div>
     </div>
   </section>
 
-  <section class="banda seccion" id="cuentame" aria-labelledby="t-cuentame">
-    <div class="contenedor dos">
+  <section class="contenedor seccion" id="cuentame" aria-labelledby="t-cuentame">
+    <div class="dos">
       <div>
         <h2 id="t-cuentame">Cuéntame el plan</h2>
         <p class="intro">Contesta lo que sepas. El mensaje se escribe solo y lo mandas tú por WhatsApp.</p>
@@ -167,30 +195,36 @@ const jsonld = [{
     <Dudas preguntas={TALLERES} todas="/preguntas-frecuentes/" />
   </section>
 
-  <Cierre titulo="¿Montamos el plan?" texto="Dime qué celebráis y cuántos sois." boton="Cuéntame el plan" href={wa(MENSAJES.taller)} origen="talleres-cierre" segundo={{ texto: 'Un cuadro como regalo de cumpleaños', href: '/encargos/regalo-de-cumpleanos/' }} />
+  <Cierre titulo="¿Montamos el plan?" texto="Dime qué celebráis y cuántos sois." boton="Pedir fecha" href={wa(MENSAJES.taller)} origen="talleres-cierre" segundo={{ texto: 'Un cuadro como regalo de cumpleaños', href: '/encargos/regalo-de-cumpleanos/' }} />
 </Base>
 
 <style>
   .entrada { padding-top: clamp(2rem, 1rem + 3vw, 3.5rem); padding-bottom: var(--aire-s); }
   .entrada .botones { margin-top: 0.5rem; }
   .resumen { margin-top: 1.25rem; }
-  .planes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0 2.5rem; }
+  .planes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr)); gap: 0 2rem; }
   .planes li { padding: 1.4rem 0; border-top: 1px solid var(--linea); display: grid; gap: 0.5rem; align-content: start; }
-  .planes h3 { font-size: var(--t-32); font-variation-settings: 'opsz' 72; font-weight: 380; letter-spacing: -0.01em; line-height: 1.1; }
+  .planes h3 { font-size: var(--t-24); font-variation-settings: 'opsz' 48; font-weight: 400; letter-spacing: -0.005em; line-height: 1.15; }
+  .planes h3 a { color: var(--noche); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; text-decoration-color: var(--arena); display: inline-block; padding-block: 0.3rem; }
+  .planes h3 a:hover { color: var(--poso); text-decoration-color: var(--poso); }
+  .intro { font-size: var(--t-20); margin-top: 1rem; max-width: 26rem; }
+  .bloque { margin-top: 2rem; }
+  @media (max-width: 59.99rem) { .segundo { margin-top: 1rem; } }
+  .quien { margin-top: 1.25rem; max-width: 26rem; }
+  .quien + p { margin-top: 0.75rem; }
+  .compara { width: 100%; border-collapse: collapse; align-self: start; }
+  .compara th, .compara td { text-align: left; vertical-align: top; padding: 0.9rem 0.75rem 0.9rem 0; border-bottom: 1px solid var(--linea); font-weight: 400; line-height: 1.4; }
+  .compara thead th { font-size: var(--t-15); color: var(--tenue); border-bottom-color: var(--noche); padding-block: 0.55rem; }
+  .compara thead td { border-bottom-color: var(--noche); padding: 0; }
+  .compara tbody th { font-size: var(--t-15); color: var(--tenue); width: 22%; }
+  .compara td { width: 36%; color: var(--tenue); }
+  .compara .mio { width: 42%; color: var(--noche); font-weight: 520; }
+  .compara thead th:last-child { color: var(--noche); font-weight: 600; }
+  @media (min-width: 60rem) { .conmesa { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); } }
   .tira { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: clamp(2rem, 1rem + 3vw, 3.5rem); }
   .tira figure { aspect-ratio: 4 / 5; overflow: hidden; background: var(--niebla); }
   .tira :global(picture), .tira :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .intro { font-size: var(--t-20); margin-top: 1rem; max-width: 26rem; }
-  .ventajas { display: grid; }
-  .ventajas li { padding: 1.1rem 0; border-top: 1px solid var(--linea); font-size: var(--t-20); line-height: 1.4; }
-  .ventajas li:first-child { border-top-color: var(--noche); }
-  .ventajas li:last-child { border-bottom: 1px solid var(--linea); }
-  .ventajas strong { font-family: var(--serif); font-variation-settings: 'opsz' 30; font-weight: 440; }
   .mesa { margin-top: 2.5rem; max-width: 22rem; }
   .dos :global(.pendiente) { margin-top: 1.5rem; }
-  .dudas { display: grid; max-width: 46rem; }
-  .dudas dt { font-family: var(--serif); font-variation-settings: 'opsz' 30; font-size: var(--t-24); line-height: 1.25; padding-top: 1.25rem; border-top: 1px solid var(--linea); }
-  .dudas dt:first-child { border-top: 0; padding-top: 0; }
-  .dudas dd { padding: 0.4rem 0 1.25rem; max-width: 38rem; }
   #cuentame { scroll-margin-top: 1rem; }
 </style>

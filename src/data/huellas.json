@@ -8,7 +8,7 @@
   "fecha": "2026-11-28"
  },
  "/bodas/": {
-  "huella": "77b1dd0823922826",
+  "huella": "fe9e1db58eb21a38",
   "fecha": "2026-11-29"
  },
  "/bodas/invitaciones/": {
@@ -76,8 +76,8 @@
   "fecha": "2026-11-28"
  },
  "/": {
-  "huella": "0c7bdeca8d9a6a08",
-  "fecha": "2026-11-28"
+  "huella": "3459834e7d068533",
+  "fecha": "2026-11-29"
  },
  "/lugares/": {
   "huella": "55327c7d331882a3",
@@ -288,7 +288,7 @@
   "fecha": "2026-11-28"
  },
  "/preguntas-frecuentes/": {
-  "huella": "4b0f8edba6289b60",
+  "huella": "d04a77c2b14a17cf",
   "fecha": "2026-11-29"
  },
  "/privacidad/": {
@@ -303,8 +303,24 @@
   "huella": "20cbd4a2e7867976",
   "fecha": "2026-11-28"
  },
+ "/talleres/cumpleanos/": {
+  "huella": "8e137bbcb53bbe42",
+  "fecha": "2026-11-29"
+ },
+ "/talleres/despedida-de-soltera/": {
+  "huella": "68b568791995d631",
+  "fecha": "2026-11-29"
+ },
+ "/talleres/empresas/": {
+  "huella": "58cf854c49b44ec6",
+  "fecha": "2026-11-29"
+ },
  "/talleres/": {
-  "huella": "478d4ed938db044f",
-  "fecha": "2026-11-28"
+  "huella": "f03b75710bfceed8",
+  "fecha": "2026-11-29"
+ },
+ "/talleres/ninos/": {
+  "huella": "b91a52a678523318",
+  "fecha": "2026-11-29"
  }
 }

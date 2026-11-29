@@ -1,0 +1,172 @@
+---
+// Página propia de cada ocasión de taller: cumpleaños, despedidas de soltera, empresas y talleres con niños.
+// El texto de cada una está en src/content/talleres.ts.
+import Base from '../../layouts/Base.astro';
+import Migas from '../../components/Migas.astro';
+import Imagen from '../../components/Imagen.astro';
+import Compositor from '../../components/Compositor.astro';
+import Dudas from '../../components/Dudas.astro';
+import Pendiente from '../../components/Pendiente.astro';
+import Cierre from '../../components/Cierre.astro';
+import TallerIncluye from '../../components/TallerIncluye.astro';
+import TallerPrecios from '../../components/TallerPrecios.astro';
+import { GRUPO, OCASIONES, PRECIO_DESDE, TALLER, type Ocasion } from '../../content/talleres';
+import { fotoDe } from '../../lib/obras';
+import { faq, wa } from '../../lib/site';
+import pinceles from '../../assets/carmen/pinceles-al-sol.jpg';
+import paleta from '../../assets/carmen/paleta.jpg';
+import lienzos from '../../assets/carmen/estudio-lienzos.jpg';
+
+export function getStaticPaths() {
+  return OCASIONES.map((ocasion) => ({ params: { ocasion: ocasion.slug }, props: { ocasion } }));
+}
+interface Props { ocasion: Ocasion }
+const { ocasion: o } = Astro.props;
+
+// Todavía no hay fotos de un taller con permiso de quien sale, así que cada página abre con una foto del estudio y lo dice en el pie.
+const mesa = fotoDe('orilla-viva', 4);
+const FOTOS = {
+  pinceles: { src: pinceles, alt: 'Botes con pinceles en una mesa, con el sol entrando por la ventana', pie: 'Los pinceles de mi estudio.', maximo: 960 },
+  paleta: { src: paleta, alt: 'Una mano sostiene un papel usado como paleta, con azules y blancos, sobre un cuadro de mar', pie: 'Mi paleta, con los azules de un cuadro de mar.', maximo: 767 },
+  mesa: { src: mesa.src, alt: mesa.alt, pie: 'La mesa de mi estudio, con un cuadro a medias.', maximo: 960 },
+  lienzos: { src: lienzos, alt: 'Lienzos apoyados en una balda y contra la pared, con montañas nevadas, mares y una orilla con veleros', pie: 'Lienzos en mi estudio.', maximo: 960 },
+};
+const foto = FOTOS[o.portada];
+const otras = OCASIONES.filter((x) => x.slug !== o.slug);
+const mayus = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+const migas = [{ nombre: 'Talleres', href: '/talleres/' }, { nombre: o.menu, href: `/talleres/${o.slug}/` }];
+const url = new URL(`/talleres/${o.slug}/`, Astro.site).href;
+const jsonld: Record<string, unknown>[] = [{
+  '@type': 'Service', '@id': `${url}#servicio`, name: o.servicio, serviceType: 'Taller de pintura para grupos', url, description: o.descripcion,
+  provider: { '@id': `${Astro.site!.href}#carmen` },
+  areaServed: { '@type': 'City', name: 'Madrid' },
+  ...(o.conPrecio ? {
+    offers: {
+      '@type': 'Offer', url, priceCurrency: 'EUR', price: TALLER.precio,
+      description: `${mayus(PRECIO_DESDE)}, con todo el material. Grupos ${GRUPO}.`,
+      priceSpecification: { '@type': 'UnitPriceSpecification', minPrice: TALLER.precio, priceCurrency: 'EUR', unitText: 'persona' },
+      eligibleQuantity: { '@type': 'QuantitativeValue', minValue: TALLER.minimo, maxValue: TALLER.maximo, unitText: 'personas' },
+    },
+  } : {}),
+}];
+// Las preguntas que se contestan con texto, sin enlace, van también en datos para buscadores.
+const sinEnlace = o.dudas.filter((d) => !d.enlace);
+if (sinEnlace.length) jsonld.push(faq(url, sinEnlace));
+---
+<Base titulo={o.titulo} descripcion={o.descripcion} imagen="/compartir-talleres.jpg" imagenAlt="Carmen del Río en su estudio, con la paleta llena de pintura. Talleres de pintura en casa." migas={migas} jsonld={jsonld}>
+  <div class="contenedor titulo-pagina">
+    <Migas migas={migas} />
+    <h1>{o.h1}</h1>
+  </div>
+
+  <section class="contenedor dos entrada">
+    <div class="prosa">
+      <p class="entradilla">{o.entradilla}</p>
+      {o.parrafos.map((t) => <p>{t}</p>)}
+      <div class="botones">
+        <a class="boton" href="#cuentame">Pedir fecha</a>
+        <a class="boton linea" href={wa(o.mensaje)} rel="noopener" data-wa={`talleres-${o.slug}`}>Escribir por WhatsApp</a>
+      </div>
+      <dl class="datos resumen">
+        <dt>Dónde</dt><dd>{o.slug === 'empresas' ? 'En vuestra oficina o donde elijáis, en Madrid' : 'En tu casa, en Madrid'}</dd>
+        {o.conPrecio && <><dt>Cuánto dura</dt><dd>{mayus(TALLER.duracion)}</dd></>}
+        {o.conPrecio && <><dt>Para cuántos</dt><dd>Grupos {GRUPO}</dd></>}
+        <dt>Qué llevo yo</dt><dd>Todo el material</dd>
+        <dt>Qué se lleva cada uno</dt><dd>El cuadro que ha pintado</dd>
+        <dt>Precio</dt><dd>{o.conPrecio ? mayus(PRECIO_DESDE) : 'Según cuántos sean y la edad. Te lo digo por mensaje'}</dd>
+      </dl>
+    </div>
+    <figure>
+      <Imagen src={foto.src} alt={foto.alt} sizes="(min-width: 60rem) 44vw, 66vw" prioridad maximo={foto.maximo} />
+      <figcaption class="nota">{foto.pie}</figcaption>
+    </figure>
+  </section>
+
+  <section class="banda seccion" aria-labelledby="t-lista">
+    <div class="contenedor dos">
+      <div>
+        <h2 id="t-lista">{o.lista.titulo}</h2>
+        <p class="intro">{o.lista.intro}</p>
+      </div>
+      <ul class="puntos" role="list">
+        {o.lista.puntos.map((x) => (
+          <li>
+            <h3>{x.t}</h3>
+            <p>{x.d}{x.enlace && <>{' '}<a href={x.enlace.href}>{x.enlace.texto}</a>.</>}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="contenedor seccion" aria-labelledby="t-incluye">
+    <div class="dos">
+      <div>
+        <h2 id="t-incluye">Qué incluye</h2>
+        <p class="intro">No tienes que comprar nada. Yo llego con el material para todos y vosotros ponéis el sitio.</p>
+        <div class="bloque"><TallerIncluye /></div>
+      </div>
+      <div>
+        <h2 id="t-precio" class="segundo">Cuánto cuesta</h2>
+        {o.conPrecio ? (
+          <>
+            <p class="intro">El precio va por persona, así que depende de cuántos seáis.</p>
+            <div class="bloque"><TallerPrecios /></div>
+          </>
+        ) : (
+          <p class="intro">Con niños el precio y la duración dependen de cuántos sean y de la edad que tengan. Te lo digo por mensaje antes de cerrar la fecha.</p>
+        )}
+        <Pendiente titulo="Por confirmar">
+          <p>{o.confirmar}</p>
+        </Pendiente>
+      </div>
+    </div>
+  </section>
+
+  <section class="banda seccion" id="cuentame" aria-labelledby="t-cuentame">
+    <div class="contenedor dos">
+      <div>
+        <h2 id="t-cuentame">Cuéntame el plan</h2>
+        <p class="intro">Contesta lo que sepas. El mensaje se escribe solo y lo mandas tú por WhatsApp.</p>
+        <p class="como"><a class="enlace-fuerte" href="/talleres/#t-como">Cómo se organiza un taller</a></p>
+      </div>
+      <Compositor saludo={o.saludo} campos={o.campos} origen={`talleres-${o.slug}-compositor`} respaldo={o.mensaje} herramienta={o.herramienta} />
+    </div>
+  </section>
+
+  <section class="contenedor seccion-s" aria-labelledby="t-dudas">
+    <h2 id="t-dudas" class="titulo-seccion">Dudas</h2>
+    <Dudas preguntas={o.dudas} todas="/preguntas-frecuentes/#talleres" />
+  </section>
+
+  <section class="contenedor seccion-s" aria-labelledby="t-otras">
+    <h2 id="t-otras" class="titulo-seccion">Más talleres</h2>
+    <ul class="otras" role="list">
+      {otras.map((x) => <li><a href={`/talleres/${x.slug}/`}>{x.h1}</a></li>)}
+      <li><a href="/talleres/">Talleres de pintura a domicilio en Madrid</a></li>
+    </ul>
+  </section>
+
+  <Cierre titulo={o.cierre.titulo} texto={o.cierre.texto} boton="Pedir fecha" href={wa(o.mensaje)} origen={`talleres-${o.slug}-cierre`} segundo={{ texto: 'Todos los talleres', href: '/talleres/' }} />
+</Base>
+
+<style>
+  .entrada { padding-top: clamp(2rem, 1rem + 3vw, 3.5rem); padding-bottom: var(--aire-s); }
+  .entrada .botones { margin-top: 0.5rem; }
+  .entrada figure { max-width: 34rem; }
+  .resumen { margin-top: 1.25rem; }
+  .intro { font-size: var(--t-20); margin-top: 1rem; max-width: 26rem; }
+  .bloque { margin-top: 2rem; }
+  @media (max-width: 59.99rem) { .segundo { margin-top: 1rem; } }
+  .como { margin-top: 1.25rem; }
+  .puntos { display: grid; }
+  .puntos li { padding: 1.1rem 0; border-top: 1px solid var(--linea); max-width: 40rem; }
+  .puntos li:first-child { border-top-color: var(--noche); }
+  .puntos li:last-child { border-bottom: 1px solid var(--linea); }
+  .puntos h3 { font-family: var(--serif); font-variation-settings: 'opsz' 30; font-size: var(--t-20); font-weight: 440; margin-bottom: 0.25rem; }
+  .dos :global(.pendiente) { margin-top: 1.5rem; }
+  .otras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 0 2rem; }
+  .otras a { display: flex; align-items: center; min-height: 3.5rem; border-bottom: 1px solid var(--linea); font-family: var(--serif); font-variation-settings: 'opsz' 30; font-size: var(--t-24); line-height: 1.2; color: var(--noche); text-decoration: none; padding-block: 0.5rem; }
+  .otras a:hover { color: var(--poso); }
+  #cuentame { scroll-margin-top: 1rem; }
+</style>

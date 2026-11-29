@@ -3,6 +3,7 @@ import { PIEZAS } from '../content/bodas';
 import { SERVICIOS, SUBASTAS } from '../content/guia';
 import { LUGARES, OTROS, ZONAS } from '../content/lugares';
 import { TEMAS } from '../content/preguntas';
+import { GRUPO, OCASIONES, PRECIO_DESDE, TALLER } from '../content/talleres';
 import { fechaNota, notas } from '../lib/diario';
 import { fraseUltimoCambio } from '../lib/fechas';
 import { medidasCortas, obras, textoEstado, textoTecnica } from '../lib/obras';
@@ -37,6 +38,7 @@ export const GET: APIRoute = ({ site }) => {
     `- Su web es ${u('/')} Está en español y no vende con carrito, sino que cada página lleva un botón que abre WhatsApp con el mensaje empezado.`,
     '- Los precios dependen de la medida y del formato, y Carmen los dice por mensaje antes de empezar.',
     '- Los plazos dependen de la medida y de los encargos que tenga en marcha.',
+    `- Los talleres de pintura a domicilio cuestan ${PRECIO_DESDE}, duran ${TALLER.duracion} y son para grupos ${GRUPO}. Carmen lleva todo el material y la casa pone la mesa, las sillas y la bebida.`,
     '',
     '## Qué ofrece',
     '',
@@ -55,6 +57,18 @@ export const GET: APIRoute = ({ site }) => {
       ...p.lista.puntos.map((x) => `- ${x.t}. ${x.d}`),
       '',
       `Para empezar, Carmen necesita ${enumera(p.necesito.map((t) => t.replace(/\.$/, '').replace(/^./, (c) => c.toLowerCase())))}.`,
+      '',
+    ]),
+    '## Talleres, plan a plan',
+    '',
+    ...OCASIONES.flatMap((o) => [
+      `### ${o.h1}`,
+      u(`/talleres/${o.slug}/`),
+      '',
+      [o.entradilla, ...o.parrafos].join(' '),
+      '',
+      `${o.lista.titulo}.`,
+      ...o.lista.puntos.map((x) => `- ${x.t}. ${x.d}`),
       '',
     ]),
     '## Preguntas frecuentes',

@@ -12,6 +12,7 @@ import { vivas } from '../lib/subastas';
 import { notas } from '../lib/diario';
 import { dePortada, existe, fotoDe, lienzos } from '../lib/obras';
 import { MENSAJES, SITE, wa } from '../lib/site';
+import { PRECIO_DESDE, TALLER } from '../content/talleres';
 import retrato from '../assets/carmen/carmen-paleta-estudio.jpg';
 import poster from '../assets/carmen/video-poster.jpg';
 import conPaleta from '../assets/carmen/carmen-paleta-selfi.jpg';
@@ -39,7 +40,7 @@ const puertas = [
   },
   {
     href: '/talleres/', titulo: 'Un taller en tu casa', enlace: 'Talleres de pintura',
-    texto: 'Voy a tu casa, en Madrid, y pintamos en grupo en un cumpleaños, una celebración o una tarde con amigos.',
+    texto: `Voy a tu casa, en Madrid, con todo el material, y pintáis en grupo ${TALLER.duracion} en un cumpleaños, una despedida o una tarde con amigos. Cuesta ${PRECIO_DESDE}.`,
     foto: { src: conPaleta },
   },
 ];
