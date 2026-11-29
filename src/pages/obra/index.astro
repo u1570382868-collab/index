@@ -103,7 +103,8 @@ const jsonld = obras.length ? [{
 </Base>
 
 <style>
-  .cabeza { padding-top: clamp(3rem, 2rem + 4vw, 6.5rem); display: grid; gap: 0; }
+  /* minmax(0, 1fr): la fila de filtros se desliza dentro de su sitio y no ensancha la página en el móvil. */
+  .cabeza { padding-top: clamp(3rem, 2rem + 4vw, 6.5rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
   .cabeza h1 { margin-bottom: 0.25rem; }
   /* Los tipos de obra, discretos, para quien quiera ir a una parte. */
   .filtros a { color: var(--tenue); }

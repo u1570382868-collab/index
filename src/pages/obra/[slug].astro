@@ -277,7 +277,8 @@ const pared = enPared(obra.slug) ? `/encargos/en-tu-pared/?obra=${obra.slug}` : 
     .ficha-info.fija { position: sticky; top: var(--arriba); }
     .ficha-fotos { display: grid; gap: 1.875rem; }
   }
-  .ampliar { display: block; cursor: zoom-in; }
+  /* relative: así el texto oculto de cada foto se queda dentro del carrusel y la página no se ensancha en el móvil. */
+  .ampliar { display: block; position: relative; cursor: zoom-in; }
   .ampliar :global(img) { width: 100%; height: auto; }
   figcaption { margin-top: 0.6rem; }
   @media (max-width: 59.99rem) {
