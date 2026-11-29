@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { SERVICIOS, SUBASTAS } from '../content/guia';
 import { LUGARES, ZONAS } from '../content/lugares';
 import { COLECCIONES, obras, obrasDe, tecnicaYMedidas } from '../lib/obras';
-import { dia, vivas } from '../lib/subastas';
+import { cierreEfectivo, dia, vivas } from '../lib/subastas';
 import { SITE, enumera } from '../lib/site';
 import { notas } from '../lib/diario';
 import { fraseUltimoCambio } from '../lib/fechas';
@@ -27,7 +27,7 @@ export const GET: APIRoute = ({ site }) => {
     '## Qué ofrece',
     '',
     ...SERVICIOS.map((s) => `- [${s.nombre}](${u(s.ruta)}): ${s.texto}`),
-    `- [${SUBASTAS.nombre}](${u(SUBASTAS.ruta)}): ${SUBASTAS.texto}${reales.length ? ` En subasta: ${reales.map((s) => `“${s.obra.titulo}”, hasta el ${dia(s.cierra)}`).join('; ')}.` : ''}`,
+    `- [${SUBASTAS.nombre}](${u(SUBASTAS.ruta)}): ${SUBASTAS.texto}${reales.length ? ` En subasta: ${reales.map((s) => `“${s.obra.titulo}”, hasta el ${dia(cierreEfectivo(s))}`).join('; ')}.` : ''}`,
     '',
     '## La obra',
     '',

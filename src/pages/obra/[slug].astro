@@ -12,7 +12,7 @@ import { MENSAJES, enLetras, enviar, fechaLarga, wa } from '../../lib/site';
 import { paraCompartir } from '../../lib/compartir';
 import { notasDe } from '../../lib/diario';
 import { piezaDe } from '../../content/bodas';
-import { cuando, euros, faseDe, subastaViva } from '../../lib/subastas';
+import { atributos, cierreEfectivo, cuando, euros, subastaViva } from '../../lib/subastas';
 
 export function getStaticPaths() {
   return obras.map((obra) => ({ params: { slug: obra.slug }, props: { obra } }));
@@ -139,11 +139,12 @@ const pendientes = [...obra.pendiente, ...(obra.aprobada ? [] : ['Cuando la des 
       </dl>
 
       {subasta && (
-        <div class="en-subasta" data-subasta data-abre={subasta.abre} data-cierra={subasta.cierra} data-fase={faseDe(subasta)}>
-          <p class="solo-abierta"><strong>Este cuadro está en subasta.</strong> Sale en {euros(subasta.salida)} y cierra el {cuando(subasta.cierra)}.</p>
+        <div class="en-subasta" {...atributos(subasta)}>
+          <p class="solo-abierta"><strong>Este cuadro está en subasta.</strong> Sale en {euros(subasta.salida)} y cierra el {cuando(cierreEfectivo(subasta))}.</p>
+          <p class="solo-cerrando"><strong>La subasta de este cuadro está en el cierre.</strong> Estoy confirmando el resultado.</p>
           <p class="solo-proxima"><strong>Este cuadro sale a subasta.</strong> Abre el {cuando(subasta.abre)}, desde {euros(subasta.salida)}.</p>
           <p class="solo-cerrada"><strong>Este cuadro ha salido a subasta.</strong> La subasta ya ha cerrado.</p>
-          <p><a class="boton" href={`/subastas/${subasta.slug}/`}><span class="solo-abierta">Ver y pujar</span><span class="solo-proxima">Ver la subasta</span><span class="solo-cerrada">Ver cómo acabó</span></a></p>
+          <p><a class="boton" href={`/subastas/${subasta.slug}/`}><span class="solo-abierta">Ver y pujar</span><span class="solo-proxima">Ver la subasta</span><span class="solo-cerrando">Ver cómo va</span><span class="solo-cerrada">Ver cómo acabó</span></a></p>
         </div>
       )}
 

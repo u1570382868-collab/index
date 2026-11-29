@@ -24,7 +24,8 @@ Es un sitio estático hecho con [Astro](https://astro.build). Cada obra es un ar
 | Comprobar que un texto nuevo suena a Carmen | Leer «Cómo se escribe» y pasar `npm run estilo` después de `npm run build` |
 | Que los buscadores sepan qué páginas he cambiado | Antes de subir, `VISTA_PREVIA=0 npm run build && npm run huellas`, y subir también `src/data/huellas.json` (ver «Buscadores y asistentes con IA») |
 | Que un díptico o un tríptico nuevo salga en su página | Nada: basta con que la ficha diga `"formato": "diptico"` o `"triptico"`. Si cambia la medida más pequeña o la más grande, se repasa el texto de `src/content/colecciones.ts` |
-| Abrir una subasta, apuntar una puja o cerrarla | `npm run subasta -- ver` enseña las órdenes. Detalle en `src/content/subastas/LEEME.md` |
+| Abrir una subasta, apuntar una puja o cerrarla | `npm run subasta -- ver` y las demás órdenes de `src/content/subastas/LEEME.md`. Cada orden escribe los mensajes de WhatsApp y calcula las pujas máximas y la prórroga de 10 minutos. Las pujas máximas nunca se guardan en el repositorio |
+| Cambiar la escala de pujas o los minutos de prórroga | `ESCALA` y `PRORROGA_MIN` en `src/lib/subastas.ts` y lo mismo en `scripts/subasta.mjs`. Las normas y las preguntas se ponen al día solas |
 
 ## Vista previa y web publicada
 

@@ -6,7 +6,7 @@ import Pasos from '../../components/Pasos.astro';
 import Pendiente from '../../components/Pendiente.astro';
 import Cierre from '../../components/Cierre.astro';
 import SubastaTarjeta from '../../components/SubastaTarjeta.astro';
-import { cerradas, dia, euros, masAlta, vivas } from '../../lib/subastas';
+import { ESCALA, PRORROGA_MIN, cerradas, cierreEfectivo, dia, euros, masAlta, vivas } from '../../lib/subastas';
 import { MENSAJES, wa } from '../../lib/site';
 import Dudas from '../../components/Dudas.astro';
 import { SUBASTAS } from '../../content/preguntas';
@@ -16,25 +16,36 @@ const migas = [{ nombre: 'Subastas', href: '/subastas/' }];
 
 const pasos = [
   { titulo: 'Miras el cuadro', texto: 'En su página están las fotos, las medidas, el precio de salida y el día de cierre.' },
-  { titulo: 'Pujas por WhatsApp', texto: 'Escribes tu importe, el botón abre WhatsApp con el mensaje ya hecho y lo mandas tú.' },
-  { titulo: 'Te confirmo la puja', texto: 'Te doy un número de paleta y tu puja sale en el marcador de la subasta.' },
-  { titulo: 'Al cierre gana la puja más alta', texto: 'Le escribo a quien gana para acordar el pago y la entrega.' },
+  { titulo: 'Pujas o me dejas tu máxima', texto: 'Escribes tu importe y el botón abre WhatsApp con el mensaje hecho. Si no vas a estar pendiente, me dejas tu puja máxima y pujo yo por ti.' },
+  { titulo: 'Te confirmo y te aviso', texto: 'Te doy un número de paleta, tu puja sale en el marcador y te escribo si alguien te supera.' },
+  { titulo: 'Gana la puja más alta', texto: `Si entra una puja en los últimos ${PRORROGA_MIN} minutos el cierre se alarga, y al terminar te mando por escrito el resultado, el pago y la entrega.` },
 ];
 
 const normas = [
-  { titulo: 'Cada subasta lleva sus datos a la vista.', texto: 'Son el precio de salida, cuánto hay que subir como mínimo, el día y la hora de cierre, y cómo se paga y se entrega el cuadro.' },
-  { titulo: 'Se puja por WhatsApp y sin registro.', texto: 'Tu puja vale cuando yo te la confirmo, y para pujar hay que ser mayor de edad.' },
-  { titulo: 'Gana la puja más alta confirmada antes del cierre.', texto: 'Cuenta la hora a la que me llega tu mensaje y, si dos pujas son iguales, vale la que llegó primero.' },
-  { titulo: 'El precio es tu puja.', texto: 'No cobro comisiones y, si el cuadro hay que enviarlo, el envío se suma al precio y su importe viene indicado en la subasta.' },
-  { titulo: 'Pujar es un compromiso.', texto: 'Si ganas, el cuadro es tuyo por ese importe, así que puja solo si lo quieres de verdad.' },
+  { titulo: 'Cada subasta lleva sus datos a la vista.', texto: 'Son el precio de salida, la hora de cierre, cómo se paga y cómo se entrega el cuadro.' },
+  { titulo: 'Se puja por WhatsApp y sin registro.', texto: 'Tu puja vale cuando te la confirmo y te doy un número de paleta. Para pujar hay que ser mayor de edad.' },
+  { titulo: 'Cada puja sube un mínimo.', texto: 'El mínimo depende del precio al que va el cuadro y viene en la tabla. Puedes subir más si quieres.' },
+  { titulo: 'Puedes dejarme tu puja máxima.', texto: 'Me dices hasta cuánto llegarías y pujo por ti solo lo justo para que vayas ganando. Tu máxima no la sabe nadie más y no sale en la web.' },
+  { titulo: `El cierre se alarga si hay pujas al final.`, texto: `Si entra una puja en los últimos ${PRORROGA_MIN} minutos, el cierre pasa a ${PRORROGA_MIN} minutos después de esa puja, y así hasta que pasen ${PRORROGA_MIN} minutos sin pujas. Nadie gana por pujar en el último segundo.` },
+  { titulo: 'Gana la puja más alta.', texto: 'Cuenta la hora a la que me llega tu mensaje. Si dos pujas son iguales, gana la que llegó primero, también si una de ellas era una puja máxima.' },
+  { titulo: 'El precio es tu puja.', texto: 'No cobro comisiones. Si el cuadro hay que enviarlo, el envío se suma al precio y su importe viene indicado en la subasta.' },
+  { titulo: 'Pujar es un compromiso.', texto: 'Si ganas, te mando por escrito el resultado y pagas en el plazo que diga la subasta. Si no se paga a tiempo, puedo ofrecer el cuadro a la segunda puja más alta.' },
+  { titulo: 'Tienes 14 días para devolverlo.', texto: 'Cuentan desde que lo recibes. Te devuelvo lo que pagaste, y el envío de vuelta corre de tu cuenta.' },
   { titulo: 'Tu nombre no aparece en la web.', texto: 'Solo se ven el importe, la hora y un número de paleta.' },
 ];
+
+// La escala de la regla de los mínimos, en filas.
+const escala = ESCALA.map((e, i) => ({
+  precio: i === 0 ? `Por debajo de ${euros(e.hasta)}` : e.hasta === Infinity ? `Desde ${euros(ESCALA[i - 1].hasta)}` : `De ${euros(ESCALA[i - 1].hasta)} a ${euros(e.hasta - 1)}`,
+  sube: euros(e.sube),
+}));
 
 
 const resultado = (s: (typeof cerradas)[number]) => {
   const alta = masAlta(s);
   if (s.adjudicada) return `Adjudicado por ${euros(s.adjudicada.importe)}`;
-  return alta ? `Puja más alta, ${euros(alta.importe)}` : 'Cerró sin pujas';
+  if (!alta) return 'Cerró sin pujas';
+  return s.desierta ? 'Terminó sin venta' : `Puja más alta, ${euros(alta.importe)}`;
 };
 ---
 <Base
@@ -56,7 +67,7 @@ const resultado = (s: (typeof cerradas)[number]) => {
       {vivas.length === 0 && (
         <div class="vacio">
           <p><strong>Ahora no hay ninguna subasta abierta.</strong></p>
-          <p>{cerradas.length > 0 ? `La última cerró el ${dia(cerradas[0].cierra)}. Si quieres que te avise de la próxima, escríbeme.` : 'Todavía no he abierto la primera. Si quieres que te avise cuando llegue, escríbeme.'}</p>
+          <p>{cerradas.length > 0 ? `La última cerró el ${dia(cierreEfectivo(cerradas[0]))}. Si quieres que te avise de la próxima, escríbeme.` : 'Todavía no he abierto la primera. Si quieres que te avise cuando llegue, escríbeme.'}</p>
         </div>
       )}
       <div class="botones">
@@ -96,14 +107,20 @@ const resultado = (s: (typeof cerradas)[number]) => {
     <div class="contenedor dos">
       <div>
         <h2 id="t-normas">Las normas</h2>
-        <p class="intro">Son seis y caben en una pantalla.</p>
+        <p class="intro">Son diez, y están pensadas para que la subasta sea limpia aunque se puje por WhatsApp.</p>
+        <table class="escala" id="escala">
+          <caption>Cuánto sube cada puja como mínimo</caption>
+          <thead><tr><th scope="col">Si la puja más alta va</th><th scope="col">La siguiente sube</th></tr></thead>
+          <tbody>{escala.map((f) => <tr><th scope="row">{f.precio}</th><td class="cifras">{f.sube}</td></tr>)}</tbody>
+        </table>
+        <p class="nota escala-nota">Si una subasta fija otro mínimo, lo dice en su página.</p>
       </div>
       <div>
         <ul class="normas" role="list">
           {normas.map((n) => <li><strong>{n.titulo}</strong> {n.texto}</li>)}
         </ul>
-        <Pendiente titulo="Normas propuestas, por confirmar">
-          <p>Las he escrito yo para que la subasta funcione por WhatsApp. Cámbialas si alguna no te encaja. Para abrir la primera faltan estos datos, qué cuadro sale, precio de salida, cuánto se sube como mínimo, día y hora de apertura y de cierre, cómo se paga y en qué plazo, entrega o envío y quién lo paga, y qué pasa si alguien quiere devolverlo.</p>
+        <Pendiente titulo="Normas por confirmar">
+          <p>El método lo eligió Pelayo el 29 de noviembre, con puja máxima, prórroga de diez minutos y catorce días para devolver hasta que lo confirme una asesoría. Antes de la primera subasta, la asesoría tiene que decir si puedes vender en subasta tal como estás dada de alta, porque la Ley 7/1996 la limita a empresas que se dedican a subastar o al comercio al por menor, si se aplican los catorce días y cómo se factura. Faltan además qué cuadro sale, precio de salida, día y hora de apertura y de cierre, plazo de pago y envío.</p>
         </Pendiente>
       </div>
     </div>
@@ -116,7 +133,7 @@ const resultado = (s: (typeof cerradas)[number]) => {
         {cerradas.map((s) => (
           <li>
             <a href={`/subastas/${s.slug}/`}>{s.obra.titulo}</a>
-            <span class="nota">Cerró el {dia(s.cierra)}{s.ejemplo ? '. Ejemplo' : ''}</span>
+            <span class="nota">Cerró el {dia(cierreEfectivo(s))}{s.ejemplo ? '. Ejemplo' : ''}</span>
             <span class="cifras">{resultado(s)}</span>
           </li>
         ))}
@@ -148,6 +165,13 @@ const resultado = (s: (typeof cerradas)[number]) => {
   .normas li:first-child { border-top-color: var(--noche); }
   .normas li:last-child { border-bottom: 1px solid var(--linea); }
   .normas strong { font-family: var(--serif); font-variation-settings: 'opsz' 30; font-size: var(--t-20); font-weight: 440; }
+  .escala { width: 100%; max-width: 26rem; border-collapse: collapse; margin-top: 2rem; }
+  .escala caption { text-align: left; font-size: var(--t-15); font-weight: 600; padding-bottom: 0.6rem; }
+  .escala th, .escala td { text-align: left; font-weight: 400; padding: 0.65rem 0; border-bottom: 1px solid var(--linea); }
+  .escala thead th { font-size: var(--t-13); color: var(--tenue); border-bottom-color: var(--noche); padding-block: 0.4rem; }
+  .escala td { text-align: right; font-family: var(--serif); font-variation-settings: 'opsz' 30; font-size: var(--t-20); white-space: nowrap; }
+  .escala thead th:last-child { text-align: right; }
+  .escala-nota { margin-top: 0.75rem; max-width: 26rem; }
   .dos :global(.pendiente) { margin-top: 1.5rem; }
   .cerradas { display: grid; }
   .cerradas li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) minmax(0, 1.2fr); gap: 0.25rem 1.5rem; align-items: baseline; padding: 0.85rem 0; border-bottom: 1px solid var(--linea); }
@@ -155,5 +179,5 @@ const resultado = (s: (typeof cerradas)[number]) => {
   .cerradas a:hover { color: var(--poso); }
   .cerradas .cifras { text-align: right; }
   @media (max-width: 40rem) { .cerradas li { grid-template-columns: 1fr; } .cerradas .cifras { text-align: left; } }
-  #como, #normas, #en-subasta { scroll-margin-top: 1rem; }
+  #como, #normas, #en-subasta, #escala { scroll-margin-top: 1rem; }
 </style>

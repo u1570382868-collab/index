@@ -158,13 +158,17 @@ a:hover { color: var(--poso); }
 .campo .ayuda { font-size: var(--t-13); color: var(--tenue); }
 
 /* ---------- subastas ---------- */
-/* Cada subasta lleva su fase en data-fase. La pone el servidor al construir y la corrige el navegador con la hora real. */
-[data-fase='proxima'] .solo-abierta, [data-fase='proxima'] .solo-cerrada,
-[data-fase='abierta'] .solo-proxima, [data-fase='abierta'] .solo-cerrada,
-[data-fase='cerrada'] .solo-proxima, [data-fase='cerrada'] .solo-abierta { display: none !important; }
+/* Cada subasta lleva su fase en data-fase. La pone el servidor al construir y la corrige el navegador con la hora real.
+   «cerrando» es el rato entre la hora de cierre y el momento en que Carmen confirma el resultado. */
+[data-fase='proxima'] .solo-abierta, [data-fase='proxima'] .solo-cerrada, [data-fase='proxima'] .solo-cerrando,
+[data-fase='abierta'] .solo-proxima, [data-fase='abierta'] .solo-cerrada, [data-fase='abierta'] .solo-cerrando,
+[data-fase='cerrando'] .solo-proxima, [data-fase='cerrando'] .solo-abierta, [data-fase='cerrando'] .solo-cerrada,
+[data-fase='cerrada'] .solo-proxima, [data-fase='cerrada'] .solo-abierta, [data-fase='cerrada'] .solo-cerrando { display: none !important; }
 [data-fase='proxima'] .no-proxima, [data-fase='cerrada'] .no-cerrada { display: none !important; }
+/* Lo que vale desde la hora de cierre, esté o no confirmado el resultado. */
+[data-fase='proxima'] .tras-cierre, [data-fase='abierta'] .tras-cierre { display: none !important; }
 .fase { display: inline-block; font-size: var(--t-13); font-weight: 600; line-height: 1.2; padding: 0.3rem 0.55rem; border: 1px solid var(--noche); color: var(--noche); }
-[data-fase='abierta'] .fase { background: var(--noche); color: var(--niebla); }
+[data-fase='abierta'] .fase, [data-fase='cerrando'] .fase { background: var(--noche); color: var(--niebla); }
 [data-fase='cerrada'] .fase { border-color: var(--bruma); color: var(--tenue); }
 .paleta { display: inline-block; min-width: 1.7em; padding: 0.05em 0.35em; border: 1px solid currentColor; text-align: center; font-variant-numeric: tabular-nums lining-nums; line-height: 1.35; }
 .aviso-subasta { background: var(--noche); color: var(--niebla); font-size: var(--t-15); line-height: 1.4; text-align: center; }
