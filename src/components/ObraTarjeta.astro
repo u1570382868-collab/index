@@ -4,32 +4,32 @@ import type { Obra } from '../lib/obras';
 import { estadoCorto, imagenTarjeta, paraMenores, tecnicaYMedidas } from '../lib/obras';
 import { VISTA_PREVIA } from '../lib/site';
 
-interface Props { obra: Obra; sizes?: string; prioridad?: boolean; nivel?: 'h2' | 'h3' }
-const { obra, sizes = '(min-width: 72rem) 18rem, (min-width: 48rem) 31vw, 47vw', prioridad = false, nivel = 'h3' } = Astro.props;
+interface Props { obra: Obra; sizes?: string; prioridad?: boolean }
+const { obra, sizes = '(min-width: 72rem) 20rem, (min-width: 48rem) 31vw, 47vw', prioridad = false } = Astro.props;
 const img = imagenTarjeta(obra);
 // Al pasar el ratón se ve otra foto del mismo cuadro, un detalle o el cuadro colgado. Solo en pantallas con ratón,
 // y nunca en piezas para un niño, porque en alguna foto se lee el nombre que lleva.
 const otra = paraMenores(obra) ? undefined
   : obra.imagenes.find((i) => i !== img && (i.tipo === 'detalle' || i.tipo === 'pared')) ?? obra.imagenes.find((i) => i !== img);
-// En la tarjeta solo se dice el estado si se puede comprar o está apartada. El resto está en la ficha.
+// Solo se avisa si se puede comprar o está apartado. El resto está en la ficha.
 const estado = obra.estado === 'disponible' || obra.estado === 'reservada' ? estadoCorto(obra) : null;
-const Titulo = nivel;
 ---
 <article class="tarjeta">
-  <a class="foto" href={`/obra/${obra.slug}/`} tabindex="-1" aria-hidden="true">
+  {/* Como en una sala, la tarjeta es solo la foto. El título y las medidas van en el enlace para quien lee con lector de pantalla y para los buscadores, y en la ficha a la vista. */}
+  <a class="foto" href={`/obra/${obra.slug}/`}>
     <Imagen src={img.src} alt="" sizes={sizes} prioridad={prioridad} maximo={960} />
-    {otra && <span class="otra"><Imagen src={otra.src} alt="" sizes={sizes} maximo={960} /></span>}
+    {otra && <span class="otra" aria-hidden="true"><Imagen src={otra.src} alt="" sizes={sizes} maximo={960} /></span>}
+    <span class="oculto-visual">{obra.titulo}. {tecnicaYMedidas(obra)}{estado && `. ${estado}`}</span>
+    {estado && <span class="estado" aria-hidden="true">{estado}</span>}
   </a>
-  <div class="texto">
-    <Titulo class="titulo"><a href={`/obra/${obra.slug}/`}>{obra.titulo}</a></Titulo>
-    <p class="nota cifras">{tecnicaYMedidas(obra)}{estado && `. ${estado}`}</p>
-    {VISTA_PREVIA && obra.provisional && <p class="nota provisional">Título provisional</p>}
-  </div>
+  {VISTA_PREVIA && <p class="nota previa">{obra.titulo}{obra.provisional && ', título provisional'}</p>}
 </article>
 
 <style>
-  /* Todas las fotos con la misma proporción, recortadas por el centro, como en la pared de una sala. */
-  .foto { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: var(--niebla-2); }
+  /* Todas las fotos con la misma proporción, recortadas por el centro, como en la pared de una sala.
+     En el móvil, más altas que anchas (2 por 3). En pantalla ancha, 3 por 4, salvo en las rejillas «altas». */
+  .foto { position: relative; display: block; aspect-ratio: 2 / 3; overflow: hidden; background: var(--niebla-2); }
+  @media (min-width: 48rem) { .foto { aspect-ratio: 3 / 4; } :global(.rejilla.alta) .foto { aspect-ratio: 2 / 3; } }
   .foto :global(picture), .foto :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .otra { position: absolute; inset: 0; opacity: 0; transition: opacity 0.5s ease; }
   @media (hover: hover) and (pointer: fine) {
@@ -38,10 +38,7 @@ const Titulo = nivel;
   /* Sin ratón no se usa, y así el móvil ni siquiera la descarga. */
   @media (hover: none), (pointer: coarse) { .otra { display: none; } }
   @media (prefers-reduced-motion: reduce) { .otra { transition: none; } }
-  .texto { display: grid; gap: 0.15rem; }
-  .titulo { font-size: var(--t-15); font-weight: 400; line-height: 1.4; letter-spacing: 0.01em; }
-  .titulo a { color: var(--noche); text-decoration: none; }
-  .titulo a:hover { color: var(--arena-texto); }
-  .texto :global(.nota) { font-size: var(--t-13); line-height: 1.4; }
-  .provisional { color: var(--poso); }
+  .foto:focus-visible { outline-offset: 3px; }
+  .estado { position: absolute; left: 0.6rem; bottom: 0.6rem; padding: 0.3rem 0.55rem; background: var(--niebla); color: var(--noche); font-size: var(--rotulo); letter-spacing: var(--rotulo-espacio); text-transform: uppercase; line-height: 1.2; }
+  .previa { font-size: var(--t-13); margin-top: 0.4rem; color: var(--poso); }
 </style>

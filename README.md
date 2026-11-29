@@ -144,15 +144,18 @@ Es la C y el punto de la firma de Carmen, sacados de su firma en “Orilla viva�
 
 ## El estilo
 
-Desde el 29 de noviembre de 2026 la web tiene estilo de galería, el que pidió Pelayo tomando como referencia la web de otra artista y el que prefiere Carmen. No se ha copiado de ella ni textos ni fotos ni código, solo el estilo.
+Desde el 29 de noviembre de 2026 la web tiene estilo de galería, el que pidió Pelayo tomando como referencia la web de otra artista y el que prefiere Carmen. Pelayo pidió igualarlo todo lo posible. No se ha copiado de ella ni textos ni fotos ni código, solo el estilo, medido en su web.
 
-- Letra Lato, fina en lo grande y en mayúsculas pequeñas en el menú, los botones y los rótulos de sección, que van sobre un filete negro de un píxel. Las citas de Carmen van en Cormorant Garamond, una letra con remates.
+- Letra Lato, fina en lo grande. El menú y los botones van en mayúsculas de 12 px y los rótulos de sección en mayúsculas de 11 px, sobre un filete negro de un píxel. El texto seguido, a 15 px. Las citas de Carmen van en Cormorant Garamond, una letra con remates.
 - Fondo de pared de sala (`--niebla`), texto casi negro y un tostado (`--arena-texto`) para la página en la que se está y algún acento. Hojas claras con filete negro (`.panel` y `.banda`) para separar tramos. Están en `src/styles/base.css`.
-- Cabecera con un filete de lado a lado y debajo el menú repartido a partes iguales, con el nombre y la C de la firma en el centro. En el móvil, tres rayas a la izquierda y el nombre a la derecha.
+- Cabecera con un filete de lado a lado y debajo el menú repartido a partes iguales, con el nombre y la C de la firma en el centro. En la portada, en pantalla ancha, va encima de las fotos sin fondo y lo recupera al bajar. En el móvil, tres rayas a la izquierda y el nombre a la derecha.
+- Sin migas de pan a la vista. Siguen en los datos estructurados de cada página.
 - Botones de recuadro fino con el texto en mayúsculas pequeñas, que se rellenan al pasar por encima.
-- Rejillas de cuatro por fila en pantalla ancha y dos en el móvil, con mucho aire, todas las fotos en 3 por 4 y un pie corto. Con ratón, al pasar por encima se ve un detalle o el cuadro colgado, salvo en las piezas para un niño.
-- La portada es un tríptico a sangre que ocupa la pantalla, con la textura de cerca, el vídeo de Carmen pintando y un cuadro visto de lado. En el móvil van las dos primeras. El vídeo se mueve solo, sin sonido, cuando termina de cargar la página y mientras se ve, salvo si el sistema pide menos movimiento o el móvil va en ahorro de datos, y siempre tiene un botón para pararlo. Es un recorte de su vídeo de Instagram, solo la parte en la que pinta (fotogramas 281 a 386, a 0,8 de velocidad, sin sonido), y su póster es el primer fotograma de ese recorte.
+- Rejillas solo con fotos, sin pie, cuatro por fila en pantalla ancha y dos en el móvil, con mucho aire. El título y las medidas van dentro del enlace, ocultos a la vista, para los lectores de pantalla y los buscadores. Con ratón, al pasar por encima se ve un detalle o el cuadro colgado, salvo en las piezas para un niño. Si un cuadro está disponible o reservado, lo dice una etiqueta sobre la foto.
+- La portada son dos mitades a toda la pantalla, el vídeo de Carmen pintando y la textura de un cuadro de cerca, que se acerca muy despacio. El vídeo se mueve solo, sin sonido, cuando termina de cargar la página y mientras se ve, salvo si el sistema pide menos movimiento o el móvil va en ahorro de datos, y siempre tiene un botón para pararlo. Es un recorte de su vídeo de Instagram, solo la parte en la que pinta (fotogramas 281 a 386, a 0,8 de velocidad, sin sonido), y su póster es el primer fotograma de ese recorte. Debajo van el título de la página como rótulo, ocho cuadros, Carmen a sangre en blanco y negro con su frase, y después qué pinta, la materia, cómo es un encargo y el diario.
 - En la ficha, la cartela va a la izquierda y se queda quieta mientras pasan las fotos, grandes y una debajo de otra, a la derecha. En el móvil las fotos se pasan de lado y la cartela va debajo en letra grande. El título de la obra va en mayúsculas finas y cursiva, como en las cartelas de galería, y es la única cursiva de la web.
+- La página de obra es como una sala, con un rótulo, los tipos de obra en pequeño y los cuadros en 2 por 3.
+- Pie mínimo, con una línea de enlaces y la firma de la casa. «Escríbeme» flota abajo solo en el móvil.
 - Contacto y Sobre Carmen siguen la misma idea, con una foto de Carmen y hojas claras con filete.
 
 ## Normas de la casa
@@ -160,7 +163,7 @@ Desde el 29 de noviembre de 2026 la web tiene estilo de galería, el que pidió 
 1. Ningún dato entra en una ficha si Carmen no lo ha escrito o confirmado. Lo que falta se deja vacío.
 2. El nombre o la casa de un cliente solo aparecen con su permiso.
 3. Los textos los firma Carmen y tienen que sonar a ella. Las reglas están en «Cómo se escribe».
-4. Esquinas rectas. Nada por debajo de 13 px.
+4. Esquinas rectas. El texto seguido nunca por debajo de 13 px. Solo las mayúsculas del menú, los botones y los rótulos bajan a 12 y 11 px, como en una galería.
 5. Sin cookies ni analítica mientras no se decida lo contrario. Si se añade, se actualiza `/privacidad/`.
 
 ## Cómo se escribe

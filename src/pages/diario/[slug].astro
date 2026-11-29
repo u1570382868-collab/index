@@ -95,7 +95,7 @@ const tituloPagina = `${n.titulo} | Carmen del Río`.length <= 70 ? `${n.titulo}
 </Base>
 
 <style>
-  .cabeza { padding-top: 1.5rem; }
+  .cabeza { padding-top: clamp(2.5rem, 1.5rem + 3vw, 5rem); }
   .arriba { display: grid; gap: 1.1rem; padding-top: clamp(1.5rem, 1rem + 3vw, 3.5rem); max-width: calc(54rem + 2 * var(--margen)); margin-inline: auto; }
   h1 { font-size: var(--t-64); }
   .arriba .entradilla { max-width: 40rem; }

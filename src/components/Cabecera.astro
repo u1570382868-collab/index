@@ -5,11 +5,13 @@ import Firma from './Firma.astro';
 const ruta = Astro.url.pathname;
 // Las colecciones y los lugares son partes de la obra, así que en ellas «Obra» también sale como página activa.
 const deLaObra = ['/lugares/', ...COLECCIONES.map((c) => `/${c.slug}/`)].some((r) => ruta.startsWith(r));
+// En la portada el menú va encima de las fotos, sin fondo, hasta que se baja.
+const portada = ruta === '/';
 const activo = (href: string) => (ruta === href || (href !== '/' && ruta.startsWith(href)) || (href === '/obra/' && deLaObra) ? 'page' : undefined);
 // En pantalla ancha el nombre va en el centro, con la mitad del menú a cada lado.
 const mitad = 3;
 ---
-<header class="cabecera">
+<header class:list={['cabecera', { 'sobre-portada': portada }]}>
   <div class="cab">
     <a class="marca" href="/" aria-label="Carmen del Río, inicio" aria-current={ruta === '/' ? 'page' : undefined}><Firma class="marca-firma" /><span>Carmen del Río</span></a>
     <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">
@@ -46,6 +48,19 @@ const mitad = 3;
     });
     // Si se ensancha la ventana con el menú abierto, se cierra.
     window.matchMedia('(min-width: 72rem)').addEventListener('change', function (q) { if (q.matches) poner(false); });
+    // En la portada la cabecera no tiene fondo mientras está encima de las fotos. Al bajar de ellas, lo recupera.
+    // Este guion corre antes de que exista la portada, así que la busca cuando hace falta.
+    if (cab && cab.classList.contains('sobre-portada')) {
+      var p = null, pendiente = false;
+      var mira = function () {
+        pendiente = false;
+        p = p || document.querySelector('.portada');
+        if (p) cab.classList.toggle('con-fondo', p.getBoundingClientRect().bottom <= cab.offsetHeight + 1);
+      };
+      window.addEventListener('scroll', function () { if (!pendiente) { pendiente = true; requestAnimationFrame(mira); } }, { passive: true });
+      window.addEventListener('resize', mira);
+      document.addEventListener('DOMContentLoaded', mira);
+    }
   })();
 </script>
 
@@ -57,6 +72,8 @@ const mitad = 3;
   .marca { display: inline-flex; align-items: center; gap: 0.55rem; padding-block: 0.6rem; color: var(--noche); text-decoration: none; font-size: var(--rotulo); font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
   .marca :global(.marca-firma) { width: 1.75em; height: 1.75em; color: var(--pizarra); flex: none; }
   .marca:hover, .marca[aria-current='page'] { color: var(--arena-texto); }
+  /* Encima de las fotos de la portada, el nombre en negro, que se lee mejor sobre la textura. */
+  @media (min-width: 72rem) { :global(html.js) .sobre-portada:not(.con-fondo) .marca { color: var(--noche); } }
   .menu a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--noche); text-decoration: none; font-size: var(--rotulo); font-weight: 400; letter-spacing: var(--rotulo-espacio); text-transform: uppercase; white-space: nowrap; }
   .menu a:hover { color: var(--arena-texto); }
   /* La página en la que se está, en el tostado de galería. */
@@ -67,6 +84,8 @@ const mitad = 3;
      Las tres casillas de la izquierda suman lo mismo que las cuatro de la derecha, así que el hueco del nombre queda en el centro. */
   @media (min-width: 72rem) {
     .cabecera { padding-top: 1.25rem; }
+    :global(html.js) .sobre-portada { background: transparent; transition: background-color 0.3s ease; }
+    :global(html.js) .sobre-portada.con-fondo { background: var(--niebla); }
     .marca { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 1; }
     .menu { flex: 1; }
     .menu ul { display: grid; grid-template-columns: repeat(3, minmax(0, 4fr)) 15rem repeat(4, minmax(0, 3fr)); align-items: center; }
@@ -92,5 +111,5 @@ const mitad = 3;
     .menu a { min-height: 3rem; }
     :global(html.con-menu) { overflow: hidden; }
   }
-  @media (prefers-reduced-motion: reduce) { .menu-boton path { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .menu-boton path, .sobre-portada { transition: none; } }
 </style>

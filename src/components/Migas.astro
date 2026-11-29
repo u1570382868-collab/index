@@ -1,13 +1,6 @@
 ---
+// Las migas de pan ya no se ven, como en la web de galería que sirve de referencia: se navega con el menú,
+// que marca el apartado. Siguen en los datos estructurados de cada página, que los escribe Base.astro.
 interface Miga { nombre: string; href: string }
 interface Props { migas: Miga[] }
-const { migas } = Astro.props;
 ---
-<nav class="migas" aria-label="Estás en">
-  <ol>
-    <li><a href="/">Inicio</a></li>
-    {migas.map((m, i) => (
-      <li>{i === migas.length - 1 ? <span aria-current="page">{m.nombre}</span> : <a href={m.href}>{m.nombre}</a>}</li>
-    ))}
-  </ol>
-</nav>

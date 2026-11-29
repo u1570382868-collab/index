@@ -32,8 +32,9 @@
   --t-44: clamp(1.5rem, 1.25rem + 1.1vw, 2.125rem);
   --t-64: clamp(1.75rem, 1.35rem + 1.8vw, 2.75rem);
   --t-84: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
-  --rotulo: 0.8125rem;     /* rótulos en mayúsculas: secciones, menú y botones */
-  --rotulo-espacio: 0.08em;
+  --rotulo: 0.75rem;       /* mayúsculas pequeñas del menú y de los botones */
+  --rotulo-s: 0.6875rem;   /* rótulos de sección, más pequeños aún, como en la referencia */
+  --rotulo-espacio: 0.06em;
 
   --margen: clamp(1.25rem, 0.5rem + 4vw, 5rem);
   --ancho: 88rem;
@@ -53,8 +54,8 @@ body {
   background: var(--niebla);
   color: var(--noche);
   font-family: var(--sans);
-  font-size: var(--t-17);
-  line-height: 1.65;
+  font-size: 0.9375rem;
+  line-height: 1.7;
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -72,7 +73,7 @@ h1, h2, h3, h4 {
   text-wrap: balance;
   font-variant-numeric: lining-nums;
 }
-h1 { font-size: var(--t-64); }
+h1 { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); }
 h2 { font-size: var(--t-44); }
 h3 { font-size: var(--t-20); line-height: 1.3; letter-spacing: 0; font-weight: 400; }
 h4 { font-size: var(--t-17); line-height: 1.35; letter-spacing: 0; font-weight: 700; }
@@ -95,6 +96,8 @@ a:hover { color: var(--arena-texto); }
 
 /* ---------- estructura ---------- */
 .contenedor { width: 100%; max-width: calc(var(--ancho) + 2 * var(--margen)); margin-inline: auto; padding-inline: var(--margen); }
+/* Casi a sangre, con un margen fino, para las rejillas grandes. */
+.contenedor.ancho { max-width: none; padding-inline: clamp(1.2rem, 1.75vw, 1.75rem); }
 .seccion { padding-block: var(--aire); }
 .seccion-s { padding-block: var(--aire-s); }
 .estrecho { max-width: 42rem; }
@@ -103,6 +106,7 @@ a:hover { color: var(--arena-texto); }
 .entradilla { font-size: var(--t-24); line-height: 1.55; font-weight: 300; letter-spacing: 0; }
 /* Rótulo: mayúsculas pequeñas y espaciadas, como las cartelas de una sala. */
 .rotulo, .titulo-seccion { font-family: var(--sans); font-size: var(--rotulo); font-weight: 400; line-height: 1.4; letter-spacing: var(--rotulo-espacio); text-transform: uppercase; }
+.titulo-seccion { font-size: var(--rotulo-s); }
 .nota { font-size: var(--t-15); color: var(--tenue); line-height: 1.55; }
 .pequeno { font-size: var(--t-13); line-height: 1.45; }
 .cifras { font-variant-numeric: tabular-nums lining-nums; }
@@ -232,12 +236,13 @@ main:not(:has(> .cierre:last-child)) { padding-bottom: var(--aire); }
 .prosa ul { padding-left: 1.2rem; display: grid; gap: 0.4em; }
 .dos { display: grid; gap: clamp(2rem, 1rem + 4vw, 5rem); align-items: start; }
 @media (min-width: 60rem) { .dos { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .dos.ancho-foto { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
-.titulo-pagina { display: grid; gap: 1.5rem; padding-top: 1.5rem; }
-.titulo-pagina h1 { margin-top: clamp(1rem, 3vw, 2.5rem); font-size: var(--t-64); max-width: 20ch; }
+/* Sin migas de pan, la página empieza con aire, como una sala vacía antes del primer cuadro. */
+.titulo-pagina { display: grid; gap: 1.5rem; padding-top: clamp(3rem, 2rem + 4vw, 6.5rem); }
+.titulo-pagina h1 { max-width: 22ch; }
 .titulo-seccion { margin-bottom: 2.5rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--noche); }
 /* Rótulo de sección con un enlace a la derecha, sobre un filete, como el de una sala que lleva a la siguiente. */
 .cabecera-seccion { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: 2.5rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--noche); }
-.cabecera-seccion h2 { font-size: var(--rotulo); font-weight: 400; line-height: 1.4; letter-spacing: var(--rotulo-espacio); text-transform: uppercase; }
+.cabecera-seccion h2 { font-size: var(--rotulo-s); font-weight: 400; line-height: 1.4; letter-spacing: var(--rotulo-espacio); text-transform: uppercase; }
 figure img { width: 100%; height: auto; }
 figcaption { margin-top: 0.5rem; }
 

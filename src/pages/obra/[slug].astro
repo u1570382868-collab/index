@@ -266,7 +266,7 @@ const pared = enPared(obra.slug) ? `/encargos/en-tu-pared/?obra=${obra.slug}` : 
 </Base>
 
 <style>
-  .cabeza { padding-top: 1.5rem; }
+  .cabeza { padding-top: clamp(1.5rem, 1rem + 3vw, 4.5rem); }
   /* Como la página de una obra en una galería: la cartela a la izquierda, quieta, y las fotos grandes a la derecha, una debajo de otra.
      En el móvil, primero las fotos, que se pasan de lado, y debajo la cartela en letra grande y fina. */
   .ficha { display: grid; gap: 2rem; padding-top: clamp(1.25rem, 1rem + 2vw, 3rem); padding-bottom: var(--aire-s); }

@@ -284,7 +284,7 @@ const evento = {
 </script>
 
 <style>
-  .cabeza { padding-top: 1.5rem; }
+  .cabeza { padding-top: clamp(2.5rem, 1.5rem + 3vw, 5rem); }
   .lote { display: grid; gap: 1.5rem; padding-top: clamp(1.25rem, 1rem + 2vw, 3rem); padding-bottom: var(--aire-s); grid-template-areas: 'titulo' 'principal' 'info' 'mas'; }
   .titulo { grid-area: titulo; display: grid; gap: 0.6rem; }
   .principal { grid-area: principal; }

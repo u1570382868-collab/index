@@ -1,51 +1,24 @@
 ---
-import { MENU, MENSAJES, SITE, wa } from '../lib/site';
-import { COLECCIONES } from '../lib/obras';
-import Firma from './Firma.astro';
+import { MENSAJES, SITE, wa } from '../lib/site';
 const anio = new Date().getFullYear();
 ---
 <footer class="pie">
-  <div class="contenedor rej">
-    <div class="quien">
-      <p class="nombre"><Firma class="pie-firma" /><span>Carmen del Río</span></p>
-      <p class="nota">{SITE.frase}</p>
-      <h2 class="rotulo hablamos">Hablamos</h2>
+  {/* Pie de galería: un filete, una línea de enlaces en mayúsculas pequeñas y la firma de la casa. El resto está en el menú y en cada página. */}
+  <div class="contenedor fila">
+    <nav aria-label="Más de la web">
       <ul role="list">
-        <li><a href={wa(MENSAJES.general)} rel="noopener">WhatsApp, {SITE.telefono}</a></li>
-        <li><a href={SITE.instagram} rel="noopener">Instagram, @c.delri</a></li>
-        <li><a href={SITE.arquitectura} rel="noopener">Mi trabajo como arquitecta</a></li>
-      </ul>
-    </div>
-    <nav aria-label="Secciones">
-      <h2 class="rotulo">La web</h2>
-      <ul role="list">
-        {MENU.map((m) => <li><a href={m.href}>{m.texto}</a></li>)}
         <li><a href="/diario/">Diario</a></li>
         <li><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></li>
         <li><a href="/contacto/">Contacto</a></li>
+        <li><a href={SITE.instagram} rel="noopener">Instagram</a></li>
+        <li><a href={wa(MENSAJES.general)} rel="noopener">WhatsApp</a></li>
       </ul>
     </nav>
-    <nav aria-label="Encargos y regalos">
-      <h2 class="rotulo">Encargos</h2>
-      <ul role="list">
-        <li><a href="/encargos/">Cómo se encarga</a></li>
-        <li><a href="/encargos/que-medida-elegir/">Qué medida elegir</a></li>
-        <li><a href="/encargos/en-tu-pared/">Un cuadro en tu pared</a></li>
-        <li><a href="/encargos/regalo-de-boda/">Regalo de boda</a></li>
-        <li><a href="/encargos/regalo-de-cumpleanos/">Regalo de cumpleaños</a></li>
-      </ul>
-    </nav>
-    <nav aria-label="Por tipo de obra">
-      <h2 class="rotulo">La obra</h2>
-      <ul role="list">
-        {COLECCIONES.map((c) => <li><a href={`/${c.slug}/`}>{c.h1}</a></li>)}
-        <li><a href="/lugares/">Lugares que he pintado</a></li>
-      </ul>
-    </nav>
+    <p class="casa">© {anio} Carmen del Río</p>
   </div>
   <a class="flotante" href={wa(MENSAJES.general)} rel="noopener" data-wa="flotante">Escríbeme<span class="oculto-visual"> por WhatsApp</span></a>
   <div class="contenedor fin">
-    <p class="pequeno">© {anio} Carmen del Río. Todas las obras son mías, así que pregúntame antes de usar una imagen. <a href="/privacidad/">Privacidad</a></p>
+    <p>{SITE.frase} Todas las obras son mías, así que pregúntame antes de usar una imagen. <a href="/privacidad/">Privacidad</a></p>
   </div>
 </footer>
 
@@ -66,21 +39,15 @@ const anio = new Date().getFullYear();
 </script>
 
 <style>
-  /* Pie claro y callado, con un filete arriba, como el resto de la web. */
-  .pie { padding-block: var(--aire-s) 2rem; border-top: 1px solid var(--noche); }
-  .rej { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 2.5rem 2rem; }
-  @media (min-width: 64rem) { .rej { grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(0, 1fr)); } }
-  .hablamos { margin-top: 1.75rem; }
-  .quien { max-width: 24rem; }
-  .nombre { display: flex; align-items: center; gap: 0.6rem; font-size: var(--rotulo); font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.9rem; white-space: nowrap; }
-  /* La C de su firma, la misma de la cabecera. */
-  .nombre :global(.pie-firma) { width: 2rem; height: 2rem; color: var(--pizarra); flex: none; }
-  .rotulo { margin-bottom: 0.6rem; color: var(--noche); }
-  ul { display: grid; }
-  li a { display: inline-flex; align-items: center; min-height: 2.5rem; padding-block: 0.3rem; line-height: 1.3; font-size: var(--t-15); color: var(--noche); text-decoration: none; }
-  li a:hover { color: var(--arena-texto); }
-  .fin a { display: inline-block; padding-block: 0.6rem; }
-  /* WhatsApp siempre a mano: aparece al bajar y se retira al llegar al cierre de la página. */
+  .pie { padding-block: 1.75rem 2rem; border-top: 1px solid var(--noche); }
+  .fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; }
+  .fila ul { display: flex; flex-wrap: wrap; gap: 0 2rem; }
+  .fila a, .casa { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--noche); text-decoration: none; font-size: var(--rotulo); letter-spacing: var(--rotulo-espacio); text-transform: uppercase; }
+  .fila a:hover { color: var(--arena-texto); }
+  .fin { margin-top: 0.75rem; color: var(--tenue); font-size: var(--t-13); line-height: 1.55; }
+  .fin p { max-width: 52rem; }
+  .fin a { color: var(--tenue); }
+  /* WhatsApp siempre a mano en el móvil: aparece al bajar y se retira al llegar al cierre de la página. */
   .flotante {
     position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 40;
     display: inline-flex; align-items: center; min-height: 3rem; padding: 0.6rem 1.25rem;
@@ -91,5 +58,6 @@ const anio = new Date().getFullYear();
   :global(html.js) .flotante.visible { opacity: 1; visibility: visible; }
   @media (prefers-reduced-motion: reduce) { .flotante { transition: none; } }
   @media print { .flotante { display: none; } }
-  .fin { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--linea); color: var(--tenue); }
+  /* En pantalla ancha «Escríbeme» ya está siempre arriba, en el menú. */
+  @media (min-width: 72rem) { .flotante { display: none; } }
 </style>
