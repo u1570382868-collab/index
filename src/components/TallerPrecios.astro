@@ -1,0 +1,28 @@
+---
+// Lo que cuesta un taller, como poco, según cuántos sean. Las cuentas salen del precio de src/content/talleres.ts.
+// Es una tabla fija y no una calculadora, para que la lea igual una persona, un buscador o un asistente.
+import { PRECIOS, TALLER } from '../content/talleres';
+import { enLetras } from '../lib/site';
+---
+<table class="precios">
+  <caption class="oculto-visual">Precio de partida de un taller según el tamaño del grupo</caption>
+  <thead>
+    <tr><th scope="col">Si sois</th><th scope="col">El taller cuesta</th></tr>
+  </thead>
+  <tbody>
+    {PRECIOS.map((p) => (
+      <tr><th scope="row">{p.personas} personas</th><td class="cifras">desde {p.desde} €</td></tr>
+    ))}
+  </tbody>
+</table>
+<p class="nota">Son {TALLER.precio} € por persona como precio de partida, con todo el material. El precio cerrado te lo digo por mensaje antes de reservar. Si sois menos de {enLetras(TALLER.minimo)} o más de {enLetras(TALLER.maximo)}, cuéntamelo y lo vemos.</p>
+
+<style>
+  .precios { width: 100%; border-collapse: collapse; border-top: 1px solid var(--noche); }
+  .precios th, .precios td { text-align: left; padding: 0.85rem 0; border-bottom: 1px solid var(--linea); font-weight: 400; }
+  .precios thead th { font-size: var(--t-15); color: var(--tenue); padding-block: 0.55rem; }
+  .precios tbody th { font-size: var(--t-20); }
+  .precios td { font-family: var(--serif); font-variation-settings: 'opsz' 36; font-size: var(--t-24); text-align: right; white-space: nowrap; }
+  .precios thead th:last-child { text-align: right; }
+  .nota { margin-top: 1rem; max-width: 34rem; }
+</style>

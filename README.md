@@ -18,6 +18,8 @@ Es un sitio estático hecho con [Astro](https://astro.build). Cada obra es un ar
 | Que un lugar nuevo salga en el mapa de `/lugares/` | Poner el campo `lugar` en la ficha y añadir ese mismo texto, con su zona y sus coordenadas, en `src/content/lugares.ts` |
 | Cambiar o añadir una pregunta frecuente | Editar `src/content/preguntas.ts`: sale sola en su apartado y en la página de preguntas |
 | Cambiar el texto de invitaciones, meseros o recordatorios | Editar `src/content/bodas.ts`: cada pieza tiene su página en `/bodas/…` |
+| Cambiar el precio, la duración o el tamaño de grupo de los talleres | Editar `TALLER` en `src/content/talleres.ts`. Sale solo en la página de talleres, en las de cada ocasión, en la tabla de precios, en las preguntas, en la portada y en las guías en texto |
+| Cambiar el texto de un taller por ocasión (cumpleaños, despedidas, empresas, niños) | Editar `OCASIONES` en `src/content/talleres.ts`: cada una tiene su página en `/talleres/…` |
 | Cambiar cómo se presenta un servicio a buscadores y asistentes | Editar `src/content/guia.ts` (ver «Buscadores y asistentes con IA») |
 | Comprobar que un texto nuevo suena a Carmen | Leer «Cómo se escribe» y pasar `npm run estilo` después de `npm run build` |
 | Que los buscadores sepan qué páginas he cambiado | Antes de subir, `VISTA_PREVIA=0 npm run build && npm run huellas`, y subir también `src/data/huellas.json` (ver «Buscadores y asistentes con IA») |
@@ -61,6 +63,7 @@ src/content/colecciones.ts  Textos de las siete colecciones
 src/content/bodas.ts      Invitaciones, meseros y recordatorios: el texto de cada página
 src/content/guia.ts       Los servicios en una línea, para llms.txt, llms-full.txt y los datos estructurados
 src/content/lugares.ts    Zonas, coordenadas y contorno del mapa de la página de lugares
+src/content/talleres.ts   Los talleres, con su precio, duración, grupo, lo que incluyen y una página por ocasión
 src/content/campos.ts     Las cuatro preguntas que componen el mensaje de un encargo
 src/content/subastas/     Una subasta por archivo, con sus pujas (ver LEEME.md)
 src/content/diario/       Una nota por archivo, en Markdown (ver _LEEME.md)
@@ -148,6 +151,6 @@ Después de `npm run build`, `npm run estilo` avisa si se ha colado algún dos p
 - Aviso legal y condiciones de venta: necesitan los datos de la titular y la revisión de una asesoría.
 - Precios «desde», plazos y forma de pago.
 - Más notas del diario contadas por Carmen.
-- De los talleres: precio, tamaño de grupo, duración y fotos reales.
+- De los talleres: qué se pinta, edades y precio con niños, zona de desplazamiento, señal y cancelación, factura a empresas y fotos reales con permiso. El precio de partida (40 € por persona), la duración (unas dos horas), el grupo (de seis a doce) y que el material lo lleva Carmen están puestos desde el 29 de noviembre de 2026.
 - Panel para que Carmen publique sin tocar archivos.
 - Medición de visitas y de clics en WhatsApp.
