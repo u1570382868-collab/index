@@ -65,7 +65,7 @@ const formatos = [
     </div>
     <figure class="tabla tabla-video">
       <video muted loop playsinline preload="none" poster={posterVideo.src} width={poster.width} height={poster.height} data-video>
-        <source src="/video/carmen-pintando.mp4" type="video/mp4" />
+        <source src="/video/carmen-pintando-portada.mp4" type="video/mp4" />
       </video>
       <button class="pausa" type="button" hidden data-pausa>
         <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path class="i-parar" d="M4 3h3v10H4zM9 3h3v10H9z" /><path class="i-ver" d="M5 2.5l8.5 5.5L5 13.5z" /></svg>
@@ -260,7 +260,8 @@ const formatos = [
   }
   .tabla { position: relative; overflow: hidden; min-width: 0; }
   .tabla :global(picture), .tabla :global(img), .tabla video { width: 100%; height: 100%; object-fit: cover; }
-  .tabla-video video { background: var(--niebla-2); }
+  /* En el móvil la tabla del vídeo es más estrecha que el vídeo. Se encuadra algo a la izquierda, donde está Carmen casi todo el rato. */
+  .tabla-video video { background: var(--niebla-2); object-position: 15% 50%; }
   .tabla-colgado { display: none; }
   @media (min-width: 56rem) { .tabla-colgado { display: block; } }
   .portada-boton {
