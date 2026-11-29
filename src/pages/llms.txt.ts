@@ -5,6 +5,7 @@ import { COLECCIONES, obras, obrasDe, tecnicaYMedidas } from '../lib/obras';
 import { dia, vivas } from '../lib/subastas';
 import { SITE, enumera } from '../lib/site';
 import { notas } from '../lib/diario';
+import { fraseUltimoCambio } from '../lib/fechas';
 
 // Guía en texto para asistentes y buscadores con IA: qué hace Carmen, dónde está cada cosa y cómo se contacta.
 // Se genera sola a partir de las fichas, así que no hay que mantenerla a mano.
@@ -21,6 +22,7 @@ export const GET: APIRoute = ({ site }) => {
     `El contacto es por WhatsApp, en el ${SITE.telefono}, o por Instagram, en ${SITE.instagram}`,
     'La web está en español y no vende con carrito, sino que cada página lleva un botón que abre WhatsApp con el mensaje empezado.',
     `Todo el texto de la web está reunido en ${u('/llms-full.txt')}`,
+    ...(fraseUltimoCambio ? [fraseUltimoCambio] : []),
     '',
     '## Qué ofrece',
     '',

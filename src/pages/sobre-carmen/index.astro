@@ -7,6 +7,7 @@ import Cierre from '../../components/Cierre.astro';
 import { fotoDe, obras } from '../../lib/obras';
 import { MENSAJES, SITE, enumera, wa } from '../../lib/site';
 import { LUGARES, ZONAS } from '../../content/lugares';
+import { cambio } from '../../lib/fechas';
 import selfi from '../../assets/carmen/carmen-paleta-selfi.jpg';
 import estudio from '../../assets/carmen/estudio-lienzos.jpg';
 import pinceles from '../../assets/carmen/pinceles-al-sol.jpg';
@@ -21,7 +22,7 @@ const encargos = obras.filter((o) => o.estado === 'encargo-entregado').length;
 // Las zonas de España donde ha pintado un lugar con nombre, en el mismo orden que la página de lugares.
 const zonasPintadas = ZONAS.filter((z) => z !== 'Fuera de España' && obras.some((o) => o.lugar && LUGARES[o.lugar]?.zona === z));
 const url = new URL('/sobre-carmen/', Astro.site).href;
-const jsonld = [{ '@type': 'ProfilePage', '@id': `${url}#perfil`, url, name: 'Sobre Carmen del Río', inLanguage: 'es', mainEntity: { '@id': `${Astro.site!.href}#carmen` } }];
+const jsonld = [{ '@type': 'ProfilePage', '@id': `${url}#perfil`, url, name: 'Sobre Carmen del Río', inLanguage: 'es', dateModified: cambio('/sobre-carmen/'), mainEntity: { '@id': `${Astro.site!.href}#carmen` } }];
 ---
 <Base
   titulo="Sobre Carmen del Río, pintora en Madrid"

@@ -22,7 +22,7 @@ export const ENCARGOS: Pregunta[] = [
 
 export const BODAS: Pregunta[] = [
   { p: '¿Qué pintas para una boda?', r: 'Pinto en acuarela la iglesia y los lugares de vuestra boda, y con esas acuarelas se hacen la invitación, los meseros y los recordatorios.', enlace: { href: '/bodas/invitaciones/', texto: 'Cómo son las invitaciones' } },
-  { p: '¿Cómo son los meseros?', r: 'Cada mesa lleva el nombre de un lugar y su acuarela. Los he pintado de temática extremeña, de ciudades y monumentos, y de montañas.', enlace: { href: '/bodas/meseros-y-seating-plan/', texto: 'Ideas para nombrar las mesas' } },
+  { p: '¿Cómo son los meseros?', r: 'Son las tarjetas que dan nombre a cada mesa del banquete, y en los míos cada mesa lleva un lugar y su acuarela. Los he pintado de temática extremeña, de ciudades y monumentos, y de montañas.', enlace: { href: '/bodas/meseros-y-seating-plan/', texto: 'Ideas para nombrar las mesas' } },
   { p: '¿Haces recordatorios de Primera Comunión?', r: 'Sí, llevan por delante al niño pintado en acuarela, con su nombre y la fecha, y por detrás una oración.', enlace: { href: '/bodas/recordatorios/', texto: 'Cómo son los recordatorios' } },
   { p: '¿Puedes pintar cualquier iglesia o lugar?', r: 'Sí, los pinto a partir de fotos, y ya he pintado iglesias, ciudades, monumentos y paisajes.' },
   { p: '¿Con cuánto tiempo hay que pedirlo?', r: 'Cuanto antes mejor, así que decidme la fecha de la boda y qué necesitáis, y os digo si llego.' },

@@ -1,14 +1,18 @@
 ---
 // Preguntas que componen el mensaje de WhatsApp. No envía nada, solo escribe el mensaje y abre WhatsApp.
 // Cada pregunta lleva su “frase”, con … donde va la respuesta, para que el mensaje se lea como lo escribiría una persona.
+// Los atributos tool… son de WebMCP, la propuesta de Chrome para que un asistente que navega por el usuario sepa qué hace el formulario
+// y qué se pregunta en cada campo. El asistente rellena, pero el botón lo sigue pulsando la persona. Los demás navegadores los ignoran.
 import { SITE, wa } from '../lib/site';
 export interface Campo { id: string; pregunta: string; etiqueta: string; frase?: string; ayuda?: string; opciones?: string[]; largo?: boolean }
-interface Props { saludo: string; campos: Campo[]; boton?: string; origen: string; respaldo: string }
-const { saludo, campos, boton = 'Abrir WhatsApp con el mensaje', origen, respaldo } = Astro.props;
+export interface Herramienta { nombre: string; descripcion: string }
+interface Props { saludo: string; campos: Campo[]; boton?: string; origen: string; respaldo: string; herramienta: Herramienta }
+const { saludo, campos, boton = 'Abrir WhatsApp con el mensaje', origen, respaldo, herramienta } = Astro.props;
+const paraAsistente = (c: Campo) => [c.pregunta, c.ayuda].filter(Boolean).join(' ');
 ---
-<form class="compositor" data-compositor data-saludo={saludo} data-numero={SITE.whatsapp} novalidate>
+<form class="compositor" data-compositor data-saludo={saludo} data-numero={SITE.whatsapp} novalidate toolname={herramienta.nombre} tooldescription={herramienta.descripcion}>
   {campos.map((c) => c.opciones ? (
-    <fieldset class="campo" data-etiqueta={c.etiqueta} data-frase={c.frase}>
+    <fieldset class="campo" data-etiqueta={c.etiqueta} data-frase={c.frase} toolparamdescription={paraAsistente(c)}>
       <legend>{c.pregunta}</legend>
       <div class="opciones">
         {c.opciones.map((o, i) => (
@@ -21,8 +25,8 @@ const { saludo, campos, boton = 'Abrir WhatsApp con el mensaje', origen, respald
     <div class="campo">
       <label for={`f-${c.id}`}>{c.pregunta}</label>
       {c.largo
-        ? <textarea id={`f-${c.id}`} name={c.id} rows="3" data-etiqueta={c.etiqueta} data-frase={c.frase} aria-describedby={c.ayuda ? `a-${c.id}` : undefined}></textarea>
-        : <input id={`f-${c.id}`} name={c.id} type="text" autocomplete="off" data-etiqueta={c.etiqueta} data-frase={c.frase} aria-describedby={c.ayuda ? `a-${c.id}` : undefined} />}
+        ? <textarea id={`f-${c.id}`} name={c.id} rows="3" data-etiqueta={c.etiqueta} data-frase={c.frase} aria-describedby={c.ayuda ? `a-${c.id}` : undefined} toolparamdescription={paraAsistente(c)}></textarea>
+        : <input id={`f-${c.id}`} name={c.id} type="text" autocomplete="off" data-etiqueta={c.etiqueta} data-frase={c.frase} aria-describedby={c.ayuda ? `a-${c.id}` : undefined} toolparamdescription={paraAsistente(c)} />}
       {c.ayuda && <p class="ayuda" id={`a-${c.id}`}>{c.ayuda}</p>}
     </div>
   ))}

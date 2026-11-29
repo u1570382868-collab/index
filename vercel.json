@@ -10,6 +10,87 @@
       "source": "/index.html",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/:alias(about|about-me|sobre-mi|bio|biografia)/",
+      "destination": "/sobre-carmen/",
+      "permanent": true
+    },
+    {
+      "source": "/:alias(contact|contacta)/",
+      "destination": "/contacto/",
+      "permanent": true
+    },
+    {
+      "source": "/:alias(faq|faqs|preguntas)/",
+      "destination": "/preguntas-frecuentes/",
+      "permanent": true
+    },
+    {
+      "source": "/:alias(precios|pricing|prices)/",
+      "destination": "/preguntas-frecuentes/#encargos",
+      "permanent": true
+    },
+    {
+      "source": "/:alias(blog|notas)/",
+      "destination": "/diario/",
+      "permanent": true
+    },
+    {
+      "source": "/:alias(obras|cuadros|portfolio|portafolio|gallery|galeria|shop|tienda)/",
+      "destination": "/obra/",
+      "permanent": true
+    },
+    {
+      "source": "/:alias(encargo|commissions)/",
+      "destination": "/encargos/",
+      "permanent": true
+    },
+    {
+      "source": "/:alias(taller|workshops)/",
+      "destination": "/talleres/",
+      "permanent": true
+    },
+    {
+      "source": "/:alias(boda|weddings)/",
+      "destination": "/bodas/",
+      "permanent": true
+    },
+    {
+      "source": "/:alias(subasta|auctions)/",
+      "destination": "/subastas/",
+      "permanent": true
+    },
+    {
+      "source": "/:alias(privacy|privacy-policy|politica-de-privacidad|cookies)/",
+      "destination": "/privacidad/",
+      "permanent": true
+    },
+    {
+      "source": "/:alias(home|inicio)/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:alias(feed|rss)/",
+      "destination": "/diario/rss.xml",
+      "permanent": true
+    },
+    {
+      "source": "/rss.xml",
+      "destination": "/diario/rss.xml",
+      "permanent": true
+    },
+    {
+      "source": "/feed.xml",
+      "destination": "/diario/rss.xml",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/sitemap.xml",
+      "destination": "/sitemap-index.xml"
     }
   ],
   "headers": [
@@ -45,6 +126,24 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/llms-full.txt",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
         }
       ]
     }
