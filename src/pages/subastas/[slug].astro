@@ -35,7 +35,9 @@ const cierra = cuandoPartes(fin);
 const previsto = cuandoPartes(s.cierra);
 
 const titulo = `Subasta de “${o.titulo}” | Carmen del Río`;
-const estado = fase === 'cerrada' ? `Subasta cerrada el ${dia(fin)}.` : `Sale a subasta desde ${euros(s.salida)}. Cierra el ${cuando(fin)}.`;
+const estado = fase === 'cerrada' ? `Subasta cerrada el ${dia(fin)}.`
+  : fase === 'cerrando' ? `Subasta cerrada el ${dia(fin)}, a falta de confirmar el resultado.`
+  : `Sale a subasta desde ${euros(s.salida)}. Cierra el ${cuando(fin)}.`;
 const base = `“${o.titulo}”, ${hechos.charAt(0).toLowerCase()}${hechos.slice(1)}. ${estado}`;
 const descripcion = [`${base} Pujas por WhatsApp, sin registro.`, `${base} Pujas por WhatsApp.`, base].find((d) => d.length <= 165) ?? base;
 
