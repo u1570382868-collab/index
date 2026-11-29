@@ -13,6 +13,7 @@ import { paraCompartir } from '../../lib/compartir';
 import { notasDe } from '../../lib/diario';
 import { piezaDe } from '../../content/bodas';
 import { atributos, cierreEfectivo, cuando, euros, subastaViva } from '../../lib/subastas';
+import { enPared } from '../../lib/pared';
 
 export function getStaticPaths() {
   return obras.map((obra) => ({ params: { slug: obra.slug }, props: { obra } }));
@@ -104,6 +105,8 @@ const conjunto = esConjunto(obra) ? `/${CONJUNTOS}/#${obra.formato === 'diptico'
 const { anterior, siguiente } = vecinas(obra);
 const enDiario = notasDe(obra.slug);
 const pendientes = [...obra.pendiente, ...(obra.aprobada ? [] : ['Cuando la des por buena, la marco como aprobada y sale en la web publicada.'])];
+// Si el cuadro está enderezado en src/content/pared.json, se puede probar en una foto de la pared de quien mira.
+const pared = enPared(obra.slug) ? `/encargos/en-tu-pared/?obra=${obra.slug}` : null;
 ---
 <Base titulo={titulo} descripcion={descripcion} imagen={compartir.src} imagenAlt={deTarjeta.alt} migas={migas} jsonld={[artwork]}>
   <div class="contenedor cabeza">
@@ -155,6 +158,7 @@ const pendientes = [...obra.pendiente, ...(obra.aprobada ? [] : ['Cuando la des 
         )}
       </div>
       <p class="nota">El botón abre WhatsApp con el nombre de la obra ya escrito y te contesto yo.</p>
+      {pared && <p class="nota"><a href={pared}>Ver este cuadro en una foto de tu pared</a></p>}
       <p class="nota"><a href={enviar(`“${obra.titulo}”, de Carmen del Río. ${url}`)} rel="noopener" data-wa="ficha-enviar">Enviar esta ficha a alguien por WhatsApp</a></p>
       {enDiario.length > 0 && (
         <div class="en-diario">
@@ -197,7 +201,10 @@ const pendientes = [...obra.pendiente, ...(obra.aprobada ? [] : ['Cuando la des 
               : `Mide ${obra.medidas.ancho} cm de ancho por ${obra.medidas.alto} cm de alto.`}
             {' '}Si dudas con el tamaño para tu casa, mándame una foto de la pared y lo vemos.
           </p>
-          <p class="espacio"><a class="enlace-fuerte" href="/encargos/que-medida-elegir/">Prueba con el ancho de tu sofá</a></p>
+          <p class="espacio enlaces-escala">
+            {pared && <a class="enlace-fuerte" href={pared}>Pruébalo en una foto de tu pared</a>}
+            <a class="enlace-fuerte" href="/encargos/que-medida-elegir/">Prueba con el ancho de tu sofá</a>
+          </p>
         </div>
         <Escala ancho={obra.medidas.ancho} alto={obra.medidas.alto} paneles={obra.medidas.paneles} titulo={obra.titulo} />
       </div>
@@ -275,6 +282,7 @@ const pendientes = [...obra.pendiente, ...(obra.aprobada ? [] : ['Cuando la des 
   .escala-rej { display: grid; gap: 2rem; align-items: center; }
   @media (min-width: 56rem) { .escala-rej { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 4rem; } }
   .espacio { margin-top: 1rem; max-width: 30rem; }
+  .enlaces-escala { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
   .otras { margin-bottom: 2rem; }
   .volver { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin-top: 2.5rem; }
   /* Paso a la ficha anterior y a la siguiente, en el orden del catálogo. */
