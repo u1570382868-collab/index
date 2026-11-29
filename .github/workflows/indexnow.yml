@@ -1,0 +1,35 @@
+# Al terminar cada publicación, avisa a Bing y a los demás buscadores que usan IndexNow de las páginas que han cambiado.
+# Solo corre cuando Vercel da por buena la web publicada (Production), no con las vistas previas de las ramas.
+# Si no ha cambiado ninguna página no avisa de nada. Google no usa IndexNow, se entera por el sitemap.
+# Para dejar de avisar basta con borrar este archivo. A mano se puede seguir avisando con «npm run indexnow».
+name: Avisar a los buscadores al publicar
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  avisar:
+    if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      # Sin acciones de terceros, solo git y Node, que ya vienen en la máquina. Así no hay versiones que caduquen.
+      - name: Bajar esta versión y la anterior
+        env:
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q .
+          git fetch -q --depth 2 "https://x-access-token:${TOKEN}@github.com/${REPO}.git" "${SHA}"
+          git checkout -q FETCH_HEAD
+      - name: Avisar de las páginas que han cambiado
+        run: node scripts/indexnow.mjs --cambios
