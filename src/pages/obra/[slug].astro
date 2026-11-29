@@ -178,7 +178,7 @@ const pared = enPared(obra.slug) ? `/encargos/en-tu-pared/?obra=${obra.slug}` : 
     {/* Todas las fotos, grandes y una debajo de otra. En el móvil se pasan de lado. Cada una lleva al original. */}
     <div class:list={['ficha-fotos', { una: obra.imagenes.length === 1 }]}>
       {obra.imagenes.map((i, n) => (
-        <figure>
+        <figure style={`--r:${(i.src.height / i.src.width).toFixed(4)}`}>
           <a href={i.src.src} class="ampliar">
             <Imagen src={i.src} alt={i.alt} sizes="(min-width: 60rem) 46vw, 86vw" prioridad={n === 0} maximo={n === 0 ? 1600 : 1280} />
             <span class="oculto-visual">Ver más grande</span>
@@ -285,7 +285,9 @@ const pared = enPared(obra.slug) ? `/encargos/en-tu-pared/?obra=${obra.slug}` : 
     .ficha-fotos { order: -1; display: flex; gap: 0.75rem; align-items: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--margen)); padding-inline: var(--margen); scroll-padding-inline: var(--margen); scrollbar-width: none; }
     .ficha-fotos::-webkit-scrollbar { display: none; }
     .ficha-fotos figure { flex: 0 0 auto; max-width: 86vw; scroll-snap-align: start; }
-    .ficha-fotos :global(img) { width: auto; height: min(60svh, 30rem); max-width: 86vw; object-fit: contain; object-position: left top; }
+    /* Cada foto con su proporción (--r, alto entre ancho), sin huecos debajo, y el pie pegado a ella y de su mismo ancho. */
+    .ficha-fotos:not(.una) figure { width: min-content; }
+    .ficha-fotos :global(img) { width: auto; height: min(60svh, 30rem, calc(86vw * var(--r, 1.25))); max-width: 86vw; }
     .ficha-fotos.una figure { max-width: 100%; }
     .ficha-fotos.una :global(img) { width: 100%; height: auto; max-width: 100%; }
   }
