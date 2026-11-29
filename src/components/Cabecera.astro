@@ -1,14 +1,17 @@
 ---
 import { MENU, MENSAJES, wa } from '../lib/site';
+import { COLECCIONES } from '../lib/obras';
 import Firma from './Firma.astro';
 const ruta = Astro.url.pathname;
-const activo = (href: string) => (ruta === href || (href !== '/' && ruta.startsWith(href)) ? 'page' : undefined);
+// Las colecciones y los lugares son partes de la obra, así que en ellas «Obra» también sale como página activa.
+const deLaObra = ['/lugares/', ...COLECCIONES.map((c) => `/${c.slug}/`)].some((r) => ruta.startsWith(r));
+const activo = (href: string) => (ruta === href || (href !== '/' && ruta.startsWith(href)) || (href === '/obra/' && deLaObra) ? 'page' : undefined);
 // En pantalla ancha el nombre va en el centro, con la mitad del menú a cada lado.
 const mitad = 3;
 ---
 <header class="cabecera">
   <div class="cab">
-    <a class="marca" href="/" aria-label="Carmen del Río, inicio"><Firma class="marca-firma" /><span>Carmen del Río</span></a>
+    <a class="marca" href="/" aria-label="Carmen del Río, inicio" aria-current={ruta === '/' ? 'page' : undefined}><Firma class="marca-firma" /><span>Carmen del Río</span></a>
     <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">
       <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path class="raya-1" d="M3 6.5h18" /><path class="raya-2" d="M3 12h18" /><path class="raya-3" d="M3 17.5h18" /></svg>
       <span class="oculto-visual">Menú</span>
@@ -16,9 +19,9 @@ const mitad = 3;
     <nav id="menu" class="menu" aria-label="Principal">
       <ul role="list">
         {MENU.map((m, i) => (
-          <li class={i === mitad - 1 ? 'antes-del-nombre' : i === mitad ? 'tras-el-nombre' : undefined}><a href={m.href} aria-current={activo(m.href)}>{m.texto}</a></li>
+          <li class={i === mitad ? 'tras-el-nombre' : undefined}><a href={m.href} aria-current={activo(m.href)}>{m.texto}</a></li>
         ))}
-        <li class="menu-wa"><a href={wa(MENSAJES.general)} rel="noopener">Escríbeme</a></li>
+        <li><a href={wa(MENSAJES.general)} rel="noopener">Escríbeme</a></li>
       </ul>
     </nav>
   </div>
@@ -47,25 +50,28 @@ const mitad = 3;
 </script>
 
 <style>
-  .cabecera { position: sticky; top: 0; z-index: 40; background: var(--niebla); }
-  .cab { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; padding-inline: var(--margen); }
-  .marca { display: inline-flex; align-items: center; gap: 0.6rem; padding-block: 0.75rem; color: var(--noche); text-decoration: none; font-size: var(--t-13); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; }
-  .marca :global(.marca-firma) { width: 1.9em; height: 1.9em; color: var(--pizarra); flex: none; }
-  .marca:hover { color: var(--poso); }
-  .menu ul { display: flex; align-items: center; }
-  .menu a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: 0.15rem; color: var(--noche); text-decoration: none; font-size: var(--t-13); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
-  .menu a:hover { color: var(--poso); }
-  .menu a[aria-current='page'] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.5em; }
+  /* Como el rótulo de una sala: un filete negro de lado a lado y debajo el menú, en mayúsculas pequeñas.
+     La cabecera tiene fondo para que el texto que pasa por debajo no se cruce con el menú. */
+  .cabecera { position: sticky; top: 0; z-index: 40; background: var(--niebla); padding-top: 0.375rem; }
+  .cab { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; padding-inline: var(--margen); border-top: 1px solid var(--noche); }
+  .marca { display: inline-flex; align-items: center; gap: 0.55rem; padding-block: 0.6rem; color: var(--noche); text-decoration: none; font-size: var(--rotulo); font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
+  .marca :global(.marca-firma) { width: 1.75em; height: 1.75em; color: var(--pizarra); flex: none; }
+  .marca:hover, .marca[aria-current='page'] { color: var(--arena-texto); }
+  .menu a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--noche); text-decoration: none; font-size: var(--rotulo); font-weight: 400; letter-spacing: var(--rotulo-espacio); text-transform: uppercase; white-space: nowrap; }
+  .menu a:hover { color: var(--arena-texto); }
+  /* La página en la que se está, en el tostado de galería. */
+  .menu a[aria-current='page'] { color: var(--arena-texto); }
   .menu-boton { display: none; }
 
-  /* Pantalla ancha: el nombre en el centro y el menú repartido a los dos lados. */
+  /* Pantalla ancha: el nombre en el centro y el menú repartido a partes iguales a los dos lados.
+     Las tres casillas de la izquierda suman lo mismo que las cuatro de la derecha, así que el hueco del nombre queda en el centro. */
   @media (min-width: 72rem) {
-    .cab { min-height: 4.75rem; }
-    .marca { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+    .cabecera { padding-top: 1.25rem; }
+    .marca { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 1; }
     .menu { flex: 1; }
-    .menu ul { gap: clamp(1.25rem, 2.2vw, 2.25rem); }
-    .menu .antes-del-nombre { margin-right: auto; }
-    .menu .tras-el-nombre { margin-left: auto; }
+    .menu ul { display: grid; grid-template-columns: repeat(3, minmax(0, 4fr)) 15rem repeat(4, minmax(0, 3fr)); align-items: center; }
+    .menu li { justify-self: center; }
+    .menu .tras-el-nombre { grid-column: 5; }
   }
 
   /* Hasta 72rem: tres rayas a la izquierda, el nombre a la derecha y el menú a pantalla completa. */
@@ -74,18 +80,16 @@ const mitad = 3;
       display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; margin-left: -0.6rem; padding: 0;
       background: transparent; color: var(--noche); border: 0; border-radius: 0; cursor: pointer; order: -1;
     }
-    .menu-boton path { stroke: currentColor; stroke-width: 1.5; stroke-linecap: square; transition: transform 0.2s ease, opacity 0.2s ease; transform-origin: 12px 12px; }
+    .menu-boton path { stroke: currentColor; stroke-width: 1.25; stroke-linecap: square; transition: transform 0.2s ease, opacity 0.2s ease; transform-origin: 12px 12px; }
     .menu-boton[aria-expanded='true'] .raya-1 { transform: translateY(5.5px) rotate(45deg); }
     .menu-boton[aria-expanded='true'] .raya-2 { opacity: 0; }
     .menu-boton[aria-expanded='true'] .raya-3 { transform: translateY(-5.5px) rotate(-45deg); }
     .cab { flex-wrap: wrap; }
     .menu { flex-basis: 100%; }
     :global(.js) .menu { display: none; }
-    :global(.js) .menu.abierto { display: block; position: fixed; top: 4rem; right: 0; bottom: 0; left: 0; z-index: 39; overflow-y: auto; background: var(--niebla); padding: 1.5rem var(--margen) 3rem; }
-    .menu ul { flex-direction: column; align-items: flex-start; gap: 0.25rem; padding-bottom: 1rem; }
-    .menu a { font-size: var(--t-15); min-height: 3rem; }
-    .menu-wa { margin-top: 1rem; }
-    .menu-wa a { border: 1px solid var(--noche); padding-inline: 1.5rem; }
+    :global(.js) .menu.abierto { display: block; position: fixed; top: 4rem; right: 0; bottom: 0; left: 0; z-index: 39; overflow-y: auto; background: var(--niebla); padding: 1.75rem var(--margen) 3rem; }
+    .menu ul { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; padding-bottom: 1rem; }
+    .menu a { min-height: 3rem; }
     :global(html.con-menu) { overflow: hidden; }
   }
   @media (prefers-reduced-motion: reduce) { .menu-boton path { transition: none; } }

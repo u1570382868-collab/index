@@ -312,7 +312,7 @@ const evento = {
   .fecha { font-size: var(--t-24); line-height: 1.2; }
   .fecha::first-letter { text-transform: uppercase; }
   .marcador p + p { margin-top: 0; }
-  .cuenta { font-size: var(--t-15); font-weight: 600; font-variant-numeric: tabular-nums lining-nums; }
+  .cuenta { font-size: var(--t-15); font-weight: 700; font-variant-numeric: tabular-nums lining-nums; }
   .cuenta:empty { display: none; }
   @media (max-width: 30rem) {
     .marcador { grid-template-columns: 1fr; }
@@ -325,10 +325,10 @@ const evento = {
   .importe button { font: inherit; font-size: var(--t-24); line-height: 1; min-height: 3rem; background: var(--papel); color: var(--noche); border: 1px solid var(--bruma); border-radius: 0; cursor: pointer; }
   .importe button:hover { background: var(--noche); color: var(--niebla); border-color: var(--noche); }
   .pujar #nombre { max-width: 18rem; }
-  .pujar .maxima { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; font-weight: 520; cursor: pointer; }
+  .pujar .maxima { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; font-weight: 400; cursor: pointer; }
   .pujar .maxima input { width: 1.15rem; height: 1.15rem; min-height: 0; margin: 0; padding: 0; accent-color: var(--pizarra); }
-  .prorroga { font-weight: 600; color: var(--poso); }
-  .error { font-size: var(--t-15); font-weight: 600; color: var(--poso); }
+  .prorroga { font-weight: 700; color: var(--poso); }
+  .error { font-size: var(--t-15); font-weight: 700; color: var(--poso); }
   :global(html:not(.js)) .pujar .campo, :global(html:not(.js)) .pujar .botones { display: none; }
   .bloque { display: grid; gap: 1rem; }
   .historia { font-size: var(--t-20); line-height: 1.5; max-width: 34rem; }

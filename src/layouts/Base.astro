@@ -1,7 +1,14 @@
 ---
-import '@fontsource-variable/hanken-grotesk/wght.css';
+// Lato para todo, fina en lo grande, y Cormorant solo para las citas de Carmen.
+// Cada archivo se descarga solo si la página usa ese peso o ese estilo.
+import '@fontsource/lato/300.css';
+import '@fontsource/lato/400.css';
+import '@fontsource/lato/700.css';
+import '@fontsource/lato/300-italic.css';
+import '@fontsource-variable/cormorant-garamond/wght.css';
 import '../styles/base.css';
-import hankenUrl from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
+import latoUrl from '@fontsource/lato/files/lato-latin-400-normal.woff2?url';
+import latoFinaUrl from '@fontsource/lato/files/lato-latin-300-normal.woff2?url';
 import Cabecera from '../components/Cabecera.astro';
 import Pie from '../components/Pie.astro';
 import SubastaAviso from '../components/SubastaAviso.astro';
@@ -94,7 +101,8 @@ const datos = JSON.stringify({ '@context': 'https://schema.org', '@graph': grafo
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="alternate" type="application/rss+xml" title="Diario de Carmen del Río" href="/diario/rss.xml" />
-    <link rel="preload" as="font" type="font/woff2" href={hankenUrl} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={latoUrl} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={latoFinaUrl} crossorigin />
     <script is:inline>document.documentElement.classList.add('js');</script>
     {/* En Chrome, la página siguiente se empieza a descargar al posar el cursor o al tocar el enlace, y así abre al instante. Los demás navegadores lo ignoran. */}
     <script is:inline type="speculationrules" set:html={JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/_astro/*' } }] }, eagerness: 'moderate' }] })} />

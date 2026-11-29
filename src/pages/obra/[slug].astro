@@ -34,8 +34,6 @@ const relacionadas = obras
   .filter((o) => o.slug !== obra.slug && o.soporte === obra.soporte && o.colecciones.some((c) => obra.colecciones.includes(c)))
   .slice(0, 3);
 
-// Cada foto enlaza al archivo original, sin recomprimir, para ver la textura de cerca.
-const [principal, ...resto] = obra.imagenes;
 
 const hechos = [tecnicaYMedidas(obra), obra.anio].filter(Boolean).join(', ');
 // Título de la página: el de la obra y, si cabe en 70 caracteres, qué es, para que en un buscador se entienda sin abrirla.
@@ -114,31 +112,12 @@ const pared = enPared(obra.slug) ? `/encargos/en-tu-pared/?obra=${obra.slug}` : 
   </div>
 
   <article class="contenedor ficha">
-    <header class="titulo">
-      <h1>{obra.titulo}</h1>
-      {/* La cartela, como la que acompaña a un cuadro en una sala: año, técnica y medidas. */}
-      <p class="cartela cifras">{obra.anio}<br />{textoTecnica(obra)}{medidas && <><br />{medidas}</>}</p>
-    </header>
-
-    <figure class="principal">
-      <a href={principal.src.src} class="ampliar">
-        <Imagen src={principal.src} alt={principal.alt} sizes="(min-width: 60rem) 52vw, 66vw" prioridad />
-        <span class="oculto-visual">Ver más grande</span>
-      </a>
-      {principal.pie && <figcaption class="nota">{principal.pie}</figcaption>}
-    </figure>
-
-    <div class="info">
-      {obra.historia && <div class="historia">{obra.historia.split('\n').map((p) => <p>{p}</p>)}</div>}
-
-      <dl class="datos">
-        {esLienzo && <><dt>Formato</dt><dd>{conjunto ? <a href={conjunto}>{textoFormato(obra)}</a> : textoFormato(obra)}</dd></>}
-        {obra.lugar && <><dt>Lugar</dt><dd>{obra.lugar}</dd></>}
-        {obra.ocasion && <><dt>Ocasión</dt><dd>{obra.ocasion}</dd></>}
-        {estado && <><dt>Estado</dt><dd>{estado}</dd></>}
-        {obra.estado === 'disponible' && obra.precio && <><dt>Precio</dt><dd>{obra.precio.toLocaleString('es-ES')} €, IVA incluido</dd></>}
-        <dt>Referencia</dt><dd>{obra.referencia}</dd>
-      </dl>
+    <div class="ficha-info" data-ficha-info>
+      <header class="titulo">
+        <h1>{obra.titulo}</h1>
+        {/* La cartela, como la que acompaña a un cuadro en una sala: año, técnica y medidas. */}
+        <p class="cartela cifras">{obra.anio}<br />{textoTecnica(obra)}{medidas && <><br />{medidas}</>}</p>
+      </header>
 
       {subasta && (
         <div class="en-subasta" {...atributos(subasta)}>
@@ -157,37 +136,73 @@ const pared = enPared(obra.slug) ? `/encargos/en-tu-pared/?obra=${obra.slug}` : 
         )}
       </div>
       <p class="nota">El botón abre WhatsApp con el nombre de la obra ya escrito y te contesto yo.</p>
-      {pared && <p class="nota"><a href={pared}>Ver este cuadro en una foto de tu pared</a></p>}
-      <p class="nota"><a href={enviar(`“${obra.titulo}”, de Carmen del Río. ${url}`)} rel="noopener" data-wa="ficha-enviar">Enviar esta ficha a alguien por WhatsApp</a></p>
+
+      {/* Dos columnas pequeñas, como en la cartela larga de una sala: la historia del cuadro y su ficha. */}
+      <div class:list={['columnas', { sola: !obra.historia }]}>
+        {obra.historia && (
+          <div class="historia">
+            <h2 class="rotulo">Sobre este cuadro</h2>
+            {obra.historia.split('\n').map((p) => <p>{p}</p>)}
+          </div>
+        )}
+        <div>
+          <h2 class="rotulo">Ficha</h2>
+          <dl class="datos">
+            {esLienzo && <><dt>Formato</dt><dd>{conjunto ? <a href={conjunto}>{textoFormato(obra)}</a> : textoFormato(obra)}</dd></>}
+            {obra.lugar && <><dt>Lugar</dt><dd>{obra.lugar}</dd></>}
+            {obra.ocasion && <><dt>Ocasión</dt><dd>{obra.ocasion}</dd></>}
+            {estado && <><dt>Estado</dt><dd>{estado}</dd></>}
+            {obra.estado === 'disponible' && obra.precio && <><dt>Precio</dt><dd>{obra.precio.toLocaleString('es-ES')} €, IVA incluido</dd></>}
+            <dt>Referencia</dt><dd>{obra.referencia}</dd>
+          </dl>
+        </div>
+      </div>
+
+      <ul class="enlaces" role="list">
+        {pared && <li><a href={pared}>Ver este cuadro en una foto de tu pared</a></li>}
+        <li><a href={enviar(`“${obra.titulo}”, de Carmen del Río. ${url}`)} rel="noopener" data-wa="ficha-enviar">Enviar esta ficha a alguien por WhatsApp</a></li>
+        {obra.instagram && <li>Publicado en {fechaLarga(obra.fecha)}. <a href={`https://www.instagram.com/p/${obra.instagram}/`} rel="noopener">Ver la publicación en Instagram</a></li>}
+      </ul>
       {enDiario.length > 0 && (
         <div class="en-diario">
-          <p class="nota">En el diario</p>
+          <h2 class="rotulo">En el diario</h2>
           <ul role="list">
             {enDiario.map((n) => <li><a href={`/diario/${n.slug}/`}>{n.titulo}</a></li>)}
           </ul>
         </div>
       )}
-      {obra.instagram && (
-        <p class="nota">Publicado en {fechaLarga(obra.fecha)}. <a href={`https://www.instagram.com/p/${obra.instagram}/`} rel="noopener">Ver la publicación en Instagram</a></p>
-      )}
 
       {pendientes.length > 0 && <Pendiente titulo="Por confirmar en esta ficha" puntos={pendientes} />}
     </div>
 
-    {resto.length > 0 && (
-      <div class:list={['mas', { impar: resto.length % 2 === 1 }]}>
-        {resto.map((i) => (
-          <figure>
-            <a href={i.src.src} class="ampliar">
-              <Imagen src={i.src} alt={i.alt} sizes="(min-width: 60rem) 26vw, 66vw" maximo={1280} />
-              <span class="oculto-visual">Ver más grande</span>
-            </a>
-            {i.pie && <figcaption class="nota">{i.pie}</figcaption>}
-          </figure>
-        ))}
-      </div>
-    )}
+    {/* Todas las fotos, grandes y una debajo de otra. En el móvil se pasan de lado. Cada una lleva al original. */}
+    <div class:list={['ficha-fotos', { una: obra.imagenes.length === 1 }]}>
+      {obra.imagenes.map((i, n) => (
+        <figure>
+          <a href={i.src.src} class="ampliar">
+            <Imagen src={i.src} alt={i.alt} sizes="(min-width: 60rem) 46vw, 86vw" prioridad={n === 0} maximo={n === 0 ? 1600 : 1280} />
+            <span class="oculto-visual">Ver más grande</span>
+          </a>
+          {i.pie && <figcaption class="nota">{i.pie}</figcaption>}
+        </figure>
+      ))}
+    </div>
   </article>
+
+  <script>
+    // La cartela se queda quieta mientras pasan las fotos, como en una sala, pero solo si cabe entera en la pantalla.
+    const info = document.querySelector<HTMLElement>('[data-ficha-info]');
+    if (info) {
+      const ancha = matchMedia('(min-width: 60rem)');
+      const mira = () => {
+        const arriba = parseFloat(getComputedStyle(info).getPropertyValue('--arriba')) || 120;
+        info.classList.toggle('fija', ancha.matches && info.offsetHeight + arriba + 24 < innerHeight);
+      };
+      ancha.addEventListener('change', mira);
+      addEventListener('resize', mira, { passive: true });
+      mira();
+    }
+  </script>
 
   {obra.medidas && esLienzo && (
     <section class="contenedor seccion-s" aria-labelledby="t-ocupa">
@@ -252,31 +267,43 @@ const pared = enPared(obra.slug) ? `/encargos/en-tu-pared/?obra=${obra.slug}` : 
 
 <style>
   .cabeza { padding-top: 1.5rem; }
-  /* En móvil: título, foto principal, datos y botón, y después el resto de fotos. En escritorio: fotos a la izquierda y datos fijos a la derecha. */
-  .ficha { display: grid; gap: 1.5rem; padding-top: clamp(1.25rem, 1rem + 2vw, 3rem); padding-bottom: var(--aire-s); grid-template-areas: 'titulo' 'principal' 'info' 'mas'; }
-  .titulo { grid-area: titulo; }
-  .principal { grid-area: principal; }
-  .info { grid-area: info; display: grid; gap: 1.5rem; align-content: start; }
-  .mas { grid-area: mas; }
+  /* Como la página de una obra en una galería: la cartela a la izquierda, quieta, y las fotos grandes a la derecha, una debajo de otra.
+     En el móvil, primero las fotos, que se pasan de lado, y debajo la cartela en letra grande y fina. */
+  .ficha { display: grid; gap: 2rem; padding-top: clamp(1.25rem, 1rem + 2vw, 3rem); padding-bottom: var(--aire-s); }
+  .ficha-info { --arriba: 7.5rem; display: grid; gap: 1.5rem; align-content: start; }
   @media (min-width: 60rem) {
-    .ficha {
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: clamp(2.5rem, 1rem + 4vw, 5rem); row-gap: 1.5rem;
-      grid-template-areas: 'principal titulo' 'principal info' 'mas info'; grid-template-rows: auto auto 1fr; align-items: start;
-    }
-    .info { position: sticky; top: 2rem; }
+    .ficha { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(2.5rem, 5vw, 5rem); align-items: start; }
+    .ficha-info { padding-top: 0.25rem; }
+    .ficha-info.fija { position: sticky; top: var(--arriba); }
+    .ficha-fotos { display: grid; gap: 1.875rem; }
   }
-  .ampliar { display: block; cursor: zoom-in; background: var(--niebla-2); }
+  .ampliar { display: block; cursor: zoom-in; }
   .ampliar :global(img) { width: 100%; height: auto; }
-  .mas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; align-items: start; }
-  .mas.impar figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  @media (max-width: 30rem) { .mas { grid-template-columns: 1fr; } }
-  /* El título de la obra, fino, y debajo su cartela, como en la pared de un museo. Sin cursiva, que la web no usa. */
-  h1 { font-size: var(--t-44); font-weight: 300; line-height: 1.12; }
-  .cartela { margin-top: 0.9rem; font-size: var(--t-24); font-weight: 300; line-height: 1.45; }
-  .historia { font-size: var(--t-20); line-height: 1.5; max-width: 34rem; }
-  .en-diario { border-top: 1px solid var(--linea); padding-top: 0.9rem; display: grid; gap: 0.2rem; }
-  .en-diario a { display: inline-block; padding-block: 0.35rem; color: var(--noche); font-size: var(--t-20); line-height: 1.25; }
-  .en-diario a:hover { color: var(--poso); }
+  figcaption { margin-top: 0.6rem; }
+  @media (max-width: 59.99rem) {
+    .ficha-fotos { order: -1; display: flex; gap: 0.75rem; align-items: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--margen)); padding-inline: var(--margen); scroll-padding-inline: var(--margen); scrollbar-width: none; }
+    .ficha-fotos::-webkit-scrollbar { display: none; }
+    .ficha-fotos figure { flex: 0 0 auto; max-width: 86vw; scroll-snap-align: start; }
+    .ficha-fotos :global(img) { width: auto; height: min(60svh, 30rem); max-width: 86vw; object-fit: contain; object-position: left top; }
+    .ficha-fotos.una figure { max-width: 100%; }
+    .ficha-fotos.una :global(img) { width: 100%; height: auto; max-width: 100%; }
+  }
+  /* El título de la obra en mayúsculas finas y cursiva, como en la cartela de una galería. Es la única cursiva de la web. */
+  h1 { font-size: clamp(1.75rem, 1.4rem + 1.3vw, 2.25rem); font-weight: 300; font-style: italic; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.15; }
+  .cartela { margin-top: 1rem; font-size: clamp(1.5rem, 1.2rem + 1.4vw, 1.75rem); font-weight: 300; line-height: 1.3; }
+  @media (min-width: 60rem) { .cartela { font-size: var(--t-20); line-height: 1.55; } }
+  .columnas { display: grid; gap: 2rem; padding-top: 1.5rem; margin-top: 0.5rem; border-top: 1px solid var(--linea); }
+  @media (min-width: 40rem) { .columnas { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem; } .columnas.sola { grid-template-columns: minmax(0, 1fr); } }
+  .columnas .rotulo, .en-diario .rotulo { color: var(--noche); margin-bottom: 0.75rem; }
+  .historia p { font-size: var(--t-15); line-height: 1.65; }
+  .historia p + p { margin-top: 0.75em; }
+  .columnas .datos { border-top: 0; }
+  .columnas .datos dt, .columnas .datos dd { padding-block: 0.45rem; }
+  .enlaces { display: grid; gap: 0.35rem; font-size: var(--t-15); color: var(--tenue); }
+  .enlaces a { color: var(--noche); }
+  .en-diario { display: grid; gap: 0.2rem; }
+  .en-diario a { display: inline-block; padding-block: 0.3rem; color: var(--noche); font-size: var(--t-17); line-height: 1.35; }
+  .en-diario a:hover { color: var(--arena-texto); }
   .en-subasta { display: grid; gap: 0.9rem; padding-block: 1.1rem; border-top: 1px solid var(--noche); border-bottom: 1px solid var(--noche); }
   .en-subasta p + p { margin-top: 0; }
   .escala-rej { display: grid; gap: 2rem; align-items: center; }
@@ -289,8 +316,8 @@ const pared = enPared(obra.slug) ? `/encargos/en-tu-pared/?obra=${obra.slug}` : 
   .paso-rej { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; border-top: 1px solid var(--noche); }
   .paso a { display: grid; gap: 0.2rem; align-content: start; padding-block: 1.1rem 0.5rem; color: var(--noche); text-decoration: none; }
   .paso .sig { grid-column: 2; justify-items: end; text-align: right; }
-  .paso .t { font-size: var(--t-24); line-height: 1.2; text-wrap: balance; }
-  .paso a:hover .t { color: var(--poso); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  .paso .t { font-size: var(--t-24); font-weight: 300; line-height: 1.25; text-wrap: balance; }
+  .paso a:hover .t { color: var(--arena-texto); }
   @media (max-width: 39.99rem) {
     .paso-rej { grid-template-columns: 1fr; }
     .paso .sig { grid-column: 1; justify-items: start; text-align: left; }

@@ -144,14 +144,16 @@ Es la C y el punto de la firma de Carmen, sacados de su firma en “Orilla viva�
 
 ## El estilo
 
-Desde el 29 de noviembre de 2026 la web tiene estilo de galería, el que pidió Pelayo tomando como referencia la web de otra artista, sin copiar de ella ni textos ni fotos ni código.
+Desde el 29 de noviembre de 2026 la web tiene estilo de galería, el que pidió Pelayo tomando como referencia la web de otra artista y el que prefiere Carmen. No se ha copiado de ella ni textos ni fotos ni código, solo el estilo.
 
-- Una sola letra, Hanken Grotesk. Fina y grande en los títulos, y en mayúsculas pequeñas y espaciadas en el menú, los botones y los rótulos de sección, que van sobre un filete fino.
-- Fondo claro y liso (`--niebla`), texto casi negro y los colores de sus cuadros solo en detalles. Están en `src/styles/base.css`.
-- Todas las fotos de una rejilla con la misma proporción, 4 de ancho por 5 de alto, recortadas por el centro. Con ratón, al pasar por encima se ve un detalle o el cuadro colgado, salvo en las piezas para un niño.
-- En la cabecera el nombre va centrado con la C de la firma. En el móvil el menú se abre con el botón de tres rayas.
-- La portada es un tríptico a sangre, con la textura de cerca, el vídeo de Carmen pintando y un cuadro visto de lado. En el móvil van las dos primeras. El vídeo se mueve solo, sin sonido, cuando termina de cargar la página y mientras se ve, salvo si el sistema pide menos movimiento o el móvil va en ahorro de datos, y siempre tiene un botón para pararlo. Es un recorte de su vídeo de Instagram, solo la parte en la que pinta (fotogramas 281 a 386, a 0,8 de velocidad, sin sonido), y su póster es el primer fotograma de ese recorte.
-- En la ficha, el título de la obra va fino y debajo la cartela con el año, la técnica y las medidas, como en un museo. Sin cursiva, como pide «Cómo se escribe».
+- Letra Lato, fina en lo grande y en mayúsculas pequeñas en el menú, los botones y los rótulos de sección, que van sobre un filete negro de un píxel. Las citas de Carmen van en Cormorant Garamond, una letra con remates.
+- Fondo de pared de sala (`--niebla`), texto casi negro y un tostado (`--arena-texto`) para la página en la que se está y algún acento. Hojas claras con filete negro (`.panel` y `.banda`) para separar tramos. Están en `src/styles/base.css`.
+- Cabecera con un filete de lado a lado y debajo el menú repartido a partes iguales, con el nombre y la C de la firma en el centro. En el móvil, tres rayas a la izquierda y el nombre a la derecha.
+- Botones de recuadro fino con el texto en mayúsculas pequeñas, que se rellenan al pasar por encima.
+- Rejillas de cuatro por fila en pantalla ancha y dos en el móvil, con mucho aire, todas las fotos en 3 por 4 y un pie corto. Con ratón, al pasar por encima se ve un detalle o el cuadro colgado, salvo en las piezas para un niño.
+- La portada es un tríptico a sangre que ocupa la pantalla, con la textura de cerca, el vídeo de Carmen pintando y un cuadro visto de lado. En el móvil van las dos primeras. El vídeo se mueve solo, sin sonido, cuando termina de cargar la página y mientras se ve, salvo si el sistema pide menos movimiento o el móvil va en ahorro de datos, y siempre tiene un botón para pararlo. Es un recorte de su vídeo de Instagram, solo la parte en la que pinta (fotogramas 281 a 386, a 0,8 de velocidad, sin sonido), y su póster es el primer fotograma de ese recorte.
+- En la ficha, la cartela va a la izquierda y se queda quieta mientras pasan las fotos, grandes y una debajo de otra, a la derecha. En el móvil las fotos se pasan de lado y la cartela va debajo en letra grande. El título de la obra va en mayúsculas finas y cursiva, como en las cartelas de galería, y es la única cursiva de la web.
+- Contacto y Sobre Carmen siguen la misma idea, con una foto de Carmen y hojas claras con filete.
 
 ## Normas de la casa
 
@@ -170,7 +172,7 @@ Los textos tienen que leerse como los escribiría Carmen a mano, no como un anun
 - Sin dos puntos ni punto y coma en el texto. Lo que se enumera va dentro de la frase, con comas y con «como» o «por ejemplo».
 - Sin frases sueltas de dos o tres palabras puestas para hacer efecto, y sin contraponer «no es esto, es lo otro».
 - Nada cursi ni de anuncio. Si un adjetivo no aporta un dato, sobra.
-- Sin rayas largas, sin cursivas y sin números romanos.
+- Sin rayas largas, sin cursivas y sin números romanos. La única cursiva es la del título de cada obra en su ficha, que es parte del diseño y no del texto.
 - Los títulos de los cuadros van entre comillas inglesas, “así”, como los escribe Carmen.
 - Solo hechos que Carmen haya contado o que estén en una ficha. Cuando se cita algo que ella escribió, se dice dónde y cuándo.
 - Los títulos de las páginas terminan en « | Carmen del Río».
