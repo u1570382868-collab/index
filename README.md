@@ -151,7 +151,7 @@ Desde el 29 de noviembre de 2026 la web tiene estilo de galería, el que pidió 
 - Todas las fotos de una rejilla con la misma proporción, 4 de ancho por 5 de alto, recortadas por el centro. Con ratón, al pasar por encima se ve un detalle o el cuadro colgado, salvo en las piezas para un niño.
 - En la cabecera el nombre va centrado con la C de la firma. En el móvil el menú se abre con el botón de tres rayas.
 - La portada es un tríptico a sangre, con la textura de cerca, el vídeo de Carmen pintando y un cuadro visto de lado. En el móvil van las dos primeras. El vídeo se mueve solo, sin sonido, cuando termina de cargar la página y mientras se ve, salvo si el sistema pide menos movimiento o el móvil va en ahorro de datos, y siempre tiene un botón para pararlo. Es un recorte de su vídeo de Instagram, solo la parte en la que pinta (fotogramas 281 a 386, a 0,8 de velocidad, sin sonido), y su póster es el primer fotograma de ese recorte.
-- En la ficha, el título de la obra va en cursiva y debajo la cartela con el año, la técnica y las medidas, como en un museo.
+- En la ficha, el título de la obra va fino y debajo la cartela con el año, la técnica y las medidas, como en un museo. Sin cursiva, como pide «Cómo se escribe».
 
 ## Normas de la casa
 
