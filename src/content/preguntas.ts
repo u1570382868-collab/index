@@ -1,6 +1,12 @@
 // Preguntas típicas, por tema. Es el único sitio donde se escriben: de aquí salen las de cada apartado y la página de preguntas frecuentes.
 // Solo llevan lo que se sabe. Lo que depende de Carmen (precios, plazos, envíos) lo dice así y manda a WhatsApp.
 import { GRUPO, PRECIO_DESDE, TALLER } from './talleres';
+import { ESCALA, PRORROGA_MIN } from '../lib/subastas';
+import { enumera } from '../lib/site';
+
+// La escala de pujas dicha en una frase, sacada de la misma tabla que usa la web.
+const tramos = ESCALA.map((e, i) => (i === 0 ? `por debajo de ${e.hasta} € se sube de ${e.sube} en ${e.sube}` : e.hasta === Infinity ? `a partir de ahí de ${e.sube} en ${e.sube}` : `hasta ${e.hasta} € de ${e.sube} en ${e.sube}`));
+const escalaFrase = enumera(tramos).replace(/^./, (c) => c.toUpperCase());
 
 export interface Pregunta { p: string; r: string; enlace?: { href: string; texto: string } }
 export interface Tema { id: string; titulo: string; pagina: { href: string; texto: string }; preguntas: Pregunta[] }
@@ -50,10 +56,15 @@ export const TALLERES: Pregunta[] = [
 ];
 
 export const SUBASTAS: Pregunta[] = [
-  { p: '¿Hay que registrarse?', r: 'No, pujas con un mensaje de WhatsApp y te contesto yo.' },
-  { p: '¿Cómo sé si voy ganando?', r: 'Al confirmarte la puja te digo cómo va. El marcador de la web lo pongo al día a mano, así que puede ir unos minutos por detrás.' },
+  { p: '¿Hay que registrarse?', r: 'No, pujas con un mensaje de WhatsApp y te contesto yo con tu número de paleta.' },
+  { p: '¿Cómo sé si voy ganando?', r: 'Te escribo si alguien te supera. El marcador de la web lo pongo al día a mano, así que puede ir unos minutos por detrás.' },
+  { p: '¿Qué es una puja máxima?', r: 'Es lo máximo que pagarías. Me lo dices y pujo por ti solo lo justo para que vayas ganando, sin pasar de ahí, así que no tienes que estar pendiente. Nadie más sabe tu máxima.' },
+  { p: '¿Cuánto tengo que subir?', r: `Depende del precio al que va el cuadro. ${escalaFrase}.` },
+  { p: '¿Por qué se alarga el cierre?', r: `Para que nadie gane por pujar en el último segundo. Si entra una puja en los últimos ${PRORROGA_MIN} minutos, el cierre pasa a ${PRORROGA_MIN} minutos después de esa puja.` },
+  { p: '¿Qué pasa si gano?', r: 'Te mando por escrito el resultado, cómo se paga y cómo se entrega, según lo que diga esa subasta.' },
+  { p: '¿Y si quien gana no paga?', r: 'Si no se paga en el plazo de la subasta, puedo ofrecer el cuadro a la segunda puja más alta.' },
+  { p: '¿Puedo devolverlo?', r: 'Sí, tienes 14 días desde que lo recibes y te devuelvo lo que pagaste. El envío de vuelta corre de tu cuenta.' },
   { p: '¿Puedo ver mejor el cuadro antes de pujar?', r: 'Sí, cada foto se abre a tamaño completo y, si quieres más fotos o un vídeo, me los pides por WhatsApp.' },
-  { p: '¿Qué pasa si gano?', r: 'Te escribo al cierre para acordar el pago y la entrega, según lo que diga esa subasta.' },
   { p: '¿Y si me gusta un cuadro que no está en subasta?', r: 'Escríbeme y lo vemos. Y si lo que quieres es uno pintado para ti, eso es un encargo.', enlace: { href: '/encargos/', texto: 'Cómo funciona un encargo' } },
 ];
 

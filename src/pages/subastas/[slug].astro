@@ -7,7 +7,8 @@ import Pendiente from '../../components/Pendiente.astro';
 import Cierre from '../../components/Cierre.astro';
 import { HUECO, anchoTotal, imagenTarjeta, tecnicaYMedidas, textoMedidas, textoTecnica } from '../../lib/obras';
 import {
-  cuando, cuandoCorto, cuandoPartes, cuantasPujas, dia, enlaceAvisoApertura, enlacePuja, euros, faseDe, masAlta, minima, plantillaPuja, subastas, type Subasta,
+  PRORROGA_MIN, alargada, atributos, cierreEfectivo, cuando, cuandoCorto, cuandoPartes, cuantasPujas, dia, enlaceAvisoApertura, enlacePuja, euros, faseDe, masAlta, minima, paso,
+  plantillaMaxima, plantillaPuja, subastas, type Subasta,
 } from '../../lib/subastas';
 import { paraCompartir } from '../../lib/compartir';
 import { MENSAJES, SITE, wa } from '../../lib/site';
@@ -21,15 +22,22 @@ const o = s.obra;
 const fase = faseDe(s);
 const alta = masAlta(s);
 const min = minima(s);
+// Lo que sube cada puja ahora mismo, con el incremento propio de la subasta o con la escala.
+const sube = paso(s, alta?.importe ?? s.salida);
+// El cierre que vale, con las prórrogas de las pujas de última hora.
+const fin = cierreEfectivo(s);
 const [principal, ...resto] = o.imagenes;
 const medidas = textoMedidas(o);
 const hechos = tecnicaYMedidas(o);
 const nombre = `${o.titulo} (${o.referencia})`;
 const abre = cuandoPartes(s.abre);
-const cierra = cuandoPartes(s.cierra);
+const cierra = cuandoPartes(fin);
+const previsto = cuandoPartes(s.cierra);
 
 const titulo = `Subasta de “${o.titulo}” | Carmen del Río`;
-const estado = fase === 'cerrada' ? `Subasta cerrada el ${dia(s.cierra)}.` : `Sale a subasta desde ${euros(s.salida)}. Cierra el ${cuando(s.cierra)}.`;
+const estado = fase === 'cerrada' ? `Subasta cerrada el ${dia(fin)}.`
+  : fase === 'cerrando' ? `Subasta cerrada el ${dia(fin)}, a falta de confirmar el resultado.`
+  : `Sale a subasta desde ${euros(s.salida)}. Cierra el ${cuando(fin)}.`;
 const base = `“${o.titulo}”, ${hechos.charAt(0).toLowerCase()}${hechos.slice(1)}. ${estado}`;
 const descripcion = [`${base} Pujas por WhatsApp, sin registro.`, `${base} Pujas por WhatsApp.`, base].find((d) => d.length <= 165) ?? base;
 
@@ -40,7 +48,7 @@ const migas = [{ nombre: 'Subastas', href: '/subastas/' }, { nombre: o.titulo, h
 const url = new URL(`/subastas/${s.slug}/`, Astro.site).href;
 const evento = {
   '@type': 'SaleEvent', '@id': `${url}#subasta`, name: `Subasta de “${o.titulo}”`, description: descripcion, url,
-  startDate: s.abre, endDate: s.cierra,
+  startDate: s.abre, endDate: fin,
   eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled',
   location: { '@type': 'VirtualLocation', url },
   organizer: { '@id': `${Astro.site!.href}#carmen` },
@@ -53,10 +61,10 @@ const evento = {
     <Migas migas={migas} />
   </div>
 
-  <article class="contenedor lote" data-subasta data-abre={s.abre} data-cierra={s.cierra} data-fase={fase}>
+  <article class="contenedor lote" {...atributos(s)}>
     <header class="titulo">
       <p class="arriba">
-        <span class="fase"><span class="solo-abierta">Abierta</span><span class="solo-proxima">Próxima</span><span class="solo-cerrada">Cerrada</span></span>
+        <span class="fase"><span class="solo-abierta">Abierta</span><span class="solo-cerrando">En el cierre</span><span class="solo-proxima">Próxima</span><span class="solo-cerrada">Cerrada</span></span>
         <span class="nota cifras">Subasta {s.codigo}</span>
       </p>
       <h1>{o.titulo}</h1>
@@ -85,34 +93,40 @@ const evento = {
           {alta ? (
             <p class="nota">
               {cuantasPujas(s)}.{' '}
-              <span class="no-cerrada">Va ganando la paleta <span class="paleta">{alta.paleta}</span></span>
-              <span class="solo-cerrada">{s.adjudicada ? <>Para la paleta <span class="paleta">{s.adjudicada.paleta}</span></> : 'Resultado por confirmar'}</span>
+              <span class="no-cerrada">Va ganando la paleta <span class="paleta">{alta.paleta}</span><span class="solo-cerrando">, falta que confirme el resultado</span></span>
+              <span class="solo-cerrada">{s.adjudicada ? <>Para la paleta <span class="paleta">{s.adjudicada.paleta}</span></> : s.desierta ? 'Sin venta' : 'Resultado por confirmar'}</span>
             </p>
           ) : (
             <p class="nota"><span class="no-cerrada">Todavía sin pujas</span><span class="solo-cerrada">Cerró sin pujas</span></p>
           )}
         </div>
         <div>
-          <p class="rot"><span class="solo-proxima">Abre</span><span class="solo-abierta">Cierra</span><span class="solo-cerrada">Cerró</span></p>
+          <p class="rot"><span class="solo-proxima">Abre</span><span class="solo-abierta">Cierra</span><span class="tras-cierre">Cerró</span></p>
           <p class="fecha">
             <span class="solo-proxima">{abre.dia} <span class="junto">a las {abre.hora}</span></span>
             <span class="no-proxima">{cierra.dia} <span class="junto">a las {cierra.hora}</span></span>
           </p>
           <p class="cuenta" data-cuenta></p>
+          {alargada(s) && <p class="nota no-proxima">El cierre se ha alargado por pujas de última hora. Estaba previsto a las {previsto.hora}.</p>}
+          <p class="nota prorroga solo-abierta" data-prorroga hidden>Últimos minutos. Si entra una puja, el cierre se alarga {PRORROGA_MIN} minutos.</p>
           <p class="nota">Hora de Madrid</p>
         </div>
       </div>
 
-      <form class="pujar solo-abierta" data-pujar data-minimo={min} data-paso={s.incremento} data-numero={SITE.whatsapp} data-mensaje={plantillaPuja(s)} novalidate>
+      <form class="pujar solo-abierta" data-pujar data-minimo={min} data-paso={sube} data-numero={SITE.whatsapp} data-mensaje={plantillaPuja(s)} data-mensaje-maxima={plantillaMaxima(s)} novalidate>
         <div class="campo">
           <label for="importe">Tu puja, en euros</label>
           <div class="importe">
-            <button type="button" data-menos aria-label={`Bajar ${s.incremento} euros`}>−</button>
+            <button type="button" data-menos aria-label={`Bajar ${sube} euros`}>−</button>
             <input id="importe" name="importe" type="text" inputmode="numeric" autocomplete="off" value={min} aria-describedby="importe-ayuda" />
-            <button type="button" data-mas aria-label={`Subir ${s.incremento} euros`}>+</button>
+            <button type="button" data-mas aria-label={`Subir ${sube} euros`}>+</button>
           </div>
-          <p class="ayuda" id="importe-ayuda">Ahora la puja mínima es de {euros(min)}. Cada puja sube {s.incremento} € o más.</p>
+          <p class="ayuda" id="importe-ayuda">Ahora la puja mínima es de {euros(min)}. Cada puja sube {sube} € o más.</p>
           <p class="error" data-error role="alert" hidden>La puja mínima ahora es de {euros(min)}.</p>
+        </div>
+        <div class="campo">
+          <label class="maxima"><input type="checkbox" name="maxima" data-maxima aria-describedby="maxima-ayuda" /> <span>Es mi puja máxima</span></label>
+          <p class="ayuda" id="maxima-ayuda">Si no vas a estar pendiente, pujo yo por ti solo lo justo para que vayas ganando, hasta ese importe. Tu máxima no la sabe nadie más.</p>
         </div>
         <div class="campo">
           <label for="nombre">Tu nombre</label>
@@ -129,8 +143,17 @@ const evento = {
         <div class="botones"><a class="boton" href={enlaceAvisoApertura(s)} rel="noopener" data-wa="subasta-apertura">Avísame cuando abra</a></div>
       </div>
 
+      <div class="solo-cerrando bloque">
+        <p>Ha pasado la hora de cierre. Estoy comprobando que no haya entrado ninguna puja en los últimos {PRORROGA_MIN} minutos, y en cuanto lo confirme pongo aquí el resultado.</p>
+        <p>Si tu mensaje me llegó antes del cierre, tu puja cuenta aunque todavía no te haya contestado.</p>
+      </div>
+
       <div class="solo-cerrada bloque">
-        <p>{s.adjudicada ? `Esta subasta cerró el ${dia(s.cierra)}.` : alta ? 'Esta subasta ha cerrado. Estoy confirmando el resultado con quien hizo la puja más alta.' : 'Esta subasta cerró sin pujas.'}</p>
+        <p>{s.adjudicada
+          ? `Esta subasta cerró el ${dia(fin)}.${alta && s.adjudicada.paleta !== alta.paleta ? ' Quien hizo la puja más alta no completó el pago, así que el cuadro pasó a la siguiente puja más alta, como dicen las normas.' : ''}`
+          : !alta ? 'Esta subasta cerró sin pujas.'
+          : s.desierta ? `Esta subasta cerró el ${dia(fin)} y el cuadro quedó sin vender.`
+          : 'Esta subasta ha cerrado. Estoy confirmando el resultado con quien hizo la puja más alta.'}</p>
         <div class="botones">
           <a class="boton" href={wa(MENSAJES.subasta)} rel="noopener" data-wa="subasta-proxima">Avísame de la próxima</a>
           <a class="boton linea" href={wa(MENSAJES.parecido(nombre))} rel="noopener" data-wa="subasta-parecido">Quiero algo parecido</a>
@@ -141,12 +164,14 @@ const evento = {
 
       <dl class="datos">
         <dt>Precio de salida</dt><dd>{euros(s.salida)}</dd>
-        <dt>Cada puja sube</dt><dd>{s.incremento} € o más</dd>
+        <dt>Cada puja sube</dt><dd>{s.incremento ? `${s.incremento} € o más` : <>Según el precio, ahora {sube} € o más. <a href="/subastas/#escala">Ver la escala</a></>}</dd>
+        <dt>Cierre</dt><dd>Se alarga {PRORROGA_MIN} minutos si entra una puja al final</dd>
         <dt>Técnica</dt><dd>{textoTecnica(o)}</dd>
         {medidas && <><dt>Medidas</dt><dd>{medidas}</dd></>}
         <dt>Año</dt><dd>{o.anio}</dd>
         {s.entrega && <><dt>Entrega</dt><dd>{s.entrega}</dd></>}
         {s.pago && <><dt>Pago</dt><dd>{s.pago}</dd></>}
+        <dt>Devolución</dt><dd>14 días desde que lo recibes</dd>
       </dl>
       {s.nota && <p>{s.nota}</p>}
       <p class="enlaces"><a class="enlace-fuerte" href={`/obra/${o.slug}/`}>Ver la ficha del cuadro</a> <a class="enlace-fuerte" href="/subastas/#normas">Leer las normas</a></p>
@@ -213,11 +238,12 @@ const evento = {
       <h2 id="t-antes">Antes de pujar</h2>
       <div>
         <ul class="antes" role="list">
-          <li>Tu puja vale cuando te la confirmo por WhatsApp.</li>
-          <li>Gana la puja más alta confirmada antes del cierre.</li>
-          <li>Si ganas, el cuadro es tuyo por ese importe.</li>
+          <li>Tu puja vale cuando te la confirmo por WhatsApp, y te aviso si alguien te supera.</li>
+          <li>Si no vas a estar pendiente, me dejas tu puja máxima y pujo yo por ti.</li>
+          <li>Si entra una puja en los últimos {PRORROGA_MIN} minutos, el cierre se alarga.</li>
+          <li>Si ganas, el cuadro es tuyo por ese importe y tienes 14 días para devolverlo.</li>
         </ul>
-        <p class="enlaces"><a class="enlace-fuerte" href="/subastas/#normas">Leer las seis normas</a> <a class="enlace-fuerte" href="/subastas/#como">Cómo se puja</a></p>
+        <p class="enlaces"><a class="enlace-fuerte" href="/subastas/#normas">Leer las diez normas</a> <a class="enlace-fuerte" href="/subastas/#como">Cómo se puja</a></p>
       </div>
     </div>
   </section>
@@ -250,7 +276,8 @@ const evento = {
       e.preventDefault();
       if (!revisa()) { campo.focus(); return; }
       var quien = f.querySelector('input[name=nombre]').value.trim();
-      var texto = f.getAttribute('data-mensaje').replace('{importe}', String(valor())) + (quien ? ' Soy ' + quien + '.' : '');
+      var maxima = f.querySelector('[data-maxima]').checked;
+      var texto = f.getAttribute(maxima ? 'data-mensaje-maxima' : 'data-mensaje').replace('{importe}', String(valor())) + (quien ? ' Soy ' + quien + '.' : '');
       window.location.href = 'https://wa.me/' + f.getAttribute('data-numero') + '?text=' + encodeURIComponent(texto);
     });
   })();
@@ -298,6 +325,9 @@ const evento = {
   .importe button { font: inherit; font-size: var(--t-24); line-height: 1; min-height: 3rem; background: var(--papel); color: var(--noche); border: 1px solid var(--bruma); border-radius: 0; cursor: pointer; }
   .importe button:hover { background: var(--noche); color: var(--niebla); border-color: var(--noche); }
   .pujar #nombre { max-width: 18rem; }
+  .pujar .maxima { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; font-weight: 520; cursor: pointer; }
+  .pujar .maxima input { width: 1.15rem; height: 1.15rem; min-height: 0; margin: 0; padding: 0; accent-color: var(--pizarra); }
+  .prorroga { font-weight: 600; color: var(--poso); }
   .error { font-size: var(--t-15); font-weight: 600; color: var(--poso); }
   :global(html:not(.js)) .pujar .campo, :global(html:not(.js)) .pujar .botones { display: none; }
   .bloque { display: grid; gap: 1rem; }

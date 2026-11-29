@@ -1,14 +1,15 @@
 ---
-// Franja en toda la web mientras hay una subasta abierta o a punto de abrir. Si no hay ninguna, no se genera.
-import { cuando, euros, faseDe, masAlta, vivas } from '../lib/subastas';
+// Franja en toda la web mientras hay una subasta abierta, en el cierre o a punto de abrir. Si no hay ninguna, no se genera.
+import { atributos, cuando, euros, masAlta, vivas } from '../lib/subastas';
 const s = vivas[0];
 const aqui = s ? Astro.url.pathname === `/subastas/${s.slug}/` : false;
 const alta = s ? masAlta(s) : null;
 ---
 {s && !aqui && (
-  <aside class="aviso-subasta" aria-label="Subasta" data-subasta data-abre={s.abre} data-cierra={s.cierra} data-fase={faseDe(s)}>
+  <aside class="aviso-subasta" aria-label="Subasta" {...atributos(s)}>
     <a href={`/subastas/${s.slug}/`} data-enlace="aviso-subasta">
       <span class="solo-abierta">En subasta{s.ejemplo ? ' (ejemplo)' : ''}, “{s.obra.titulo}”. {alta ? `Puja más alta, ${euros(alta.importe)}.` : `Sale en ${euros(s.salida)}.`} <span data-cuenta></span> <u>Ver y pujar</u></span>
+      <span class="solo-cerrando">Subasta de “{s.obra.titulo}”{s.ejemplo ? ' (ejemplo)' : ''} en el cierre. {alta ? `Puja más alta, ${euros(alta.importe)}.` : ''} <u>Ver cómo va</u></span>
       <span class="solo-proxima">Próxima subasta{s.ejemplo ? ' (ejemplo)' : ''}, “{s.obra.titulo}”. Abre el {cuando(s.abre)}. <u>Ver el cuadro</u></span>
     </a>
   </aside>

@@ -1,7 +1,7 @@
 ---
 // Tarjeta de una subasta: foto, fase, puja más alta y cuándo cierra. Se usa en /subastas/ y en la portada.
 import Imagen from './Imagen.astro';
-import { cuandoPartes, cuantasPujas, euros, faseDe, masAlta, type Subasta } from '../lib/subastas';
+import { atributos, cierreEfectivo, cuandoPartes, cuantasPujas, euros, masAlta, type Subasta } from '../lib/subastas';
 import { imagenTarjeta, tecnicaYMedidas } from '../lib/obras';
 
 interface Props { subasta: Subasta; nivel?: 'h2' | 'h3' }
@@ -11,15 +11,15 @@ const img = imagenTarjeta(s.obra);
 const Titulo = nivel;
 const href = `/subastas/${s.slug}/`;
 const abre = cuandoPartes(s.abre);
-const cierra = cuandoPartes(s.cierra);
+const cierra = cuandoPartes(cierreEfectivo(s));
 ---
-<article class="st" data-subasta data-abre={s.abre} data-cierra={s.cierra} data-fase={faseDe(s)}>
+<article class="st" {...atributos(s)}>
   <a class="foto" href={href} tabindex="-1" aria-hidden="true">
     <Imagen src={img.src} alt="" sizes="(min-width: 60rem) 34vw, 66vw" maximo={1280} />
   </a>
   <div class="texto">
     <p>
-      <span class="fase"><span class="solo-abierta">Abierta</span><span class="solo-proxima">Próxima</span><span class="solo-cerrada">Cerrada</span></span>
+      <span class="fase"><span class="solo-abierta">Abierta</span><span class="solo-cerrando">En el cierre</span><span class="solo-proxima">Próxima</span><span class="solo-cerrada">Cerrada</span></span>
       {s.ejemplo && <span class="nota ejemplo">Ejemplo, con cifras inventadas</span>}
     </p>
     <Titulo class="titulo"><a href={href}>{s.obra.titulo}</a></Titulo>
@@ -31,13 +31,13 @@ const cierra = cuandoPartes(s.cierra);
         {alta && <dd class="nota">{cuantasPujas(s)}. Salió en {euros(s.salida)}</dd>}
       </div>
       <div>
-        <dt><span class="solo-abierta">Cierra</span><span class="solo-proxima">Abre</span><span class="solo-cerrada">Cerró</span></dt>
+        <dt><span class="solo-abierta">Cierra</span><span class="solo-proxima">Abre</span><span class="tras-cierre">Cerró</span></dt>
         <dd class="fecha"><span class="solo-proxima">{abre.dia} <span class="junto">a las {abre.hora}</span></span><span class="no-proxima">{cierra.dia} <span class="junto">a las {cierra.hora}</span></span></dd>
         <dd class="nota" data-cuenta></dd>
       </div>
     </dl>
     <p class="accion">
-      <a class="boton" href={href}><span class="solo-abierta">Ver y pujar</span><span class="solo-proxima">Ver el cuadro</span><span class="solo-cerrada">Ver cómo acabó</span></a>
+      <a class="boton" href={href}><span class="solo-abierta">Ver y pujar</span><span class="solo-proxima">Ver el cuadro</span><span class="solo-cerrando">Ver cómo va</span><span class="solo-cerrada">Ver cómo acabó</span></a>
     </p>
   </div>
 </article>

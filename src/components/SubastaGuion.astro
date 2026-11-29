@@ -1,11 +1,15 @@
 ---
-// Pone al día la fase de cada subasta (próxima, abierta o cerrada) y la cuenta atrás con la hora real del visitante.
+// Pone al día la fase de cada subasta (próxima, abierta, en el cierre o cerrada) y la cuenta atrás con la hora real del visitante.
+// data-cierra ya trae el cierre con las prórrogas de las pujas apuntadas. Pasada esa hora, la subasta queda «en el cierre»
+// hasta que Carmen confirma el resultado (data-confirmada), o hasta que pasa un día.
 // Sin este guion la página sigue sirviendo: enseña las fechas y la fase del momento en que se construyó.
+import { PRORROGA_MIN } from '../lib/subastas';
 ---
-<script is:inline>
+<script is:inline define:vars={{ prorroga: PRORROGA_MIN * 60000 }}>
   (function () {
     if (window.__subastas) return;
     window.__subastas = true;
+    var DIA = 86400000;
     function resto(ms) {
       var s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), seg = s % 60;
       if (d > 0) return [d, d + (d === 1 ? ' día' : ' días') + ' y ' + h + ' h'];
@@ -16,7 +20,8 @@
       var ahora = Date.now(), rapido = false;
       document.querySelectorAll('[data-subasta]').forEach(function (el) {
         var abre = Date.parse(el.getAttribute('data-abre')), cierra = Date.parse(el.getAttribute('data-cierra'));
-        var fase = ahora < abre ? 'proxima' : ahora < cierra ? 'abierta' : 'cerrada';
+        var hecha = el.hasAttribute('data-confirmada');
+        var fase = hecha ? 'cerrada' : ahora < abre ? 'proxima' : ahora < cierra ? 'abierta' : ahora >= cierra + DIA ? 'cerrada' : 'cerrando';
         if (el.getAttribute('data-fase') !== fase) el.setAttribute('data-fase', fase);
         var falta = fase === 'proxima' ? abre - ahora : fase === 'abierta' ? cierra - ahora : 0;
         var texto = '';
@@ -26,6 +31,9 @@
           if (falta < 3600000) rapido = true;
         }
         el.querySelectorAll('[data-cuenta]').forEach(function (c) { if (c.textContent !== texto) c.textContent = texto; });
+        // En los últimos minutos se recuerda que una puja alarga el cierre.
+        var final = fase === 'abierta' && falta <= prorroga;
+        el.querySelectorAll('[data-prorroga]').forEach(function (p) { if (p.hidden === final) p.hidden = !final; });
       });
       return rapido;
     }

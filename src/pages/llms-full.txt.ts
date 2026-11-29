@@ -8,7 +8,7 @@ import { fechaNota, notas } from '../lib/diario';
 import { fraseUltimoCambio } from '../lib/fechas';
 import { medidasCortas, obras, textoEstado, textoTecnica } from '../lib/obras';
 import { SITE, enumera } from '../lib/site';
-import { dia, vivas } from '../lib/subastas';
+import { cierreEfectivo, dia, vivas } from '../lib/subastas';
 
 // El texto de la web en un solo documento, para asistentes con IA: los datos de Carmen, qué ofrece, las preguntas, las notas del diario y las obras.
 // Sale de los mismos datos que las páginas, así que no puede decir otra cosa que ellas.
@@ -43,7 +43,7 @@ export const GET: APIRoute = ({ site }) => {
     '## Qué ofrece',
     '',
     ...SERVICIOS.map((s) => `- [${s.nombre}](${u(s.ruta)}): ${s.texto}`),
-    `- [${SUBASTAS.nombre}](${u(SUBASTAS.ruta)}): ${SUBASTAS.texto} ${reales.length ? `En subasta: ${reales.map((s) => `“${s.obra.titulo}”, hasta el ${dia(s.cierra)}`).join('; ')}.` : 'Ahora no hay ninguna subasta abierta.'}`,
+    `- [${SUBASTAS.nombre}](${u(SUBASTAS.ruta)}): ${SUBASTAS.texto} ${reales.length ? `En subasta: ${reales.map((s) => `“${s.obra.titulo}”, hasta el ${dia(cierreEfectivo(s))}`).join('; ')}.` : 'Ahora no hay ninguna subasta abierta.'}`,
     '',
     '## Papelería de boda, pieza a pieza',
     '',
