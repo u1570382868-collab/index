@@ -47,6 +47,8 @@ const grafo: Record<string, unknown>[] = [
     image: new URL(retrato.src, Astro.site).href,
     mainEntityOfPage: new URL('/sobre-carmen/', Astro.site).href,
     sameAs: [SITE.instagram, SITE.arquitectura],
+    // Su firma es también su marca, y el logo es la C de esa firma.
+    brand: { '@type': 'Brand', name: 'C.delri', logo: new URL('/icono-512.png', Astro.site).href },
     address: { '@type': 'PostalAddress', addressLocality: 'Madrid', addressCountry: 'ES' },
     knowsAbout: ['Pintura acrílica con textura', 'Acuarela', 'Cuadros por encargo', 'Papelería de boda en acuarela', 'Talleres de pintura'],
     contactPoint: { '@type': 'ContactPoint', contactType: 'Encargos', telephone: `+${SITE.whatsapp}`, url: `https://wa.me/${SITE.whatsapp}`, availableLanguage: 'es' },

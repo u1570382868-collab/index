@@ -85,6 +85,11 @@
       "source": "/feed.xml",
       "destination": "/diario/rss.xml",
       "permanent": true
+    },
+    {
+      "source": "/apple-touch-icon-:variante(.+).png",
+      "destination": "/apple-touch-icon.png",
+      "permanent": true
     }
   ],
   "rewrites": [
