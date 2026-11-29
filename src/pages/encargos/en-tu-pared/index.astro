@@ -1,0 +1,66 @@
+---
+// Ver un cuadro en una foto de tu pared: la persona hace la foto, marca algo que sabe cuánto mide y el cuadro sale encima a escala.
+import Base from '../../../layouts/Base.astro';
+import Migas from '../../../components/Migas.astro';
+import Pendiente from '../../../components/Pendiente.astro';
+import Cierre from '../../../components/Cierre.astro';
+import EnTuPared from '../../../components/EnTuPared.astro';
+import { lienzos } from '../../../lib/obras';
+import { obrasEnPared } from '../../../lib/pared';
+import { MENSAJES, enLetras, wa } from '../../../lib/site';
+
+const migas = [{ nombre: 'Encargos', href: '/encargos/' }, { nombre: 'En tu pared', href: '/encargos/en-tu-pared/' }];
+const obras = await obrasEnPared();
+const pagina = new URL('/encargos/en-tu-pared/', Astro.site).href;
+const faltan = lienzos.filter((o) => o.medidas && !obras.some((x) => x.slug === o.slug));
+---
+<Base
+  titulo="Ver cómo queda un cuadro en tu pared, a escala | Carmen del Río"
+  descripcion="Haz una foto de tu pared, marca el sofá o algo que sepas cuánto mide y mira cualquiera de mis cuadros colgado en ella a su tamaño real."
+  imagen="/compartir-encargos.jpg"
+  imagenAlt="Carmen del Río pintando un tríptico de mar. Un cuadro de tu lugar."
+  migas={migas}
+>
+  <div class="contenedor titulo-pagina">
+    <Migas migas={migas} />
+    <h1>Mira cómo queda un cuadro en tu pared</h1>
+  </div>
+
+  <section class="contenedor entrada">
+    <p class="entradilla estrecho">Haz una foto de la pared donde quieres colgarlo y marca algo que sepas cuánto mide, como el sofá. Con esa medida, la página pone el cuadro en tu foto a su tamaño real, y puedes moverlo, probar otro o cambiarle la medida.</p>
+  </section>
+
+  <section class="banda seccion-s herramienta" aria-labelledby="t-pared">
+    <div class="contenedor">
+      <EnTuPared obras={obras} pagina={pagina} />
+    </div>
+  </section>
+
+  <section class="contenedor seccion-s" aria-labelledby="t-como">
+    <div class="dos">
+      <h2 id="t-como">Cómo calcula el tamaño</h2>
+      <div class="prosa">
+        <p>Lo que marcas en la foto le dice a la página cuántos píxeles son un centímetro, y con eso dibuja el cuadro con sus medidas. Por eso conviene hacer la foto de frente, porque si la haces de lado lo que queda lejos sale más pequeño y la medida ya no es la real.</p>
+        <p>Al principio el cuadro sale a un palmo por encima de lo que has medido, que es lo habitual para colgarlo sobre un sofá, y desde ahí lo puedes mover adonde quieras. Si dudas entre varias medidas, en <a href="/encargos/que-medida-elegir/">qué medida elegir</a> están las reglas para acertar.</p>
+        <p>Puedes probar {enLetras(obras.length)} cuadros, los que tengo fotografiados de frente. Si te gusta uno que no está, o quieres uno parecido en otra medida, <a href={wa(MENSAJES.pared)} rel="noopener">mándame la foto de tu pared</a> y lo vemos.</p>
+        <Pendiente titulo="Las fotos de esta herramienta">
+          <p>Cada cuadro sale de una foto suya de Instagram, enderezado y sin el fondo. De {faltan.length} lienzos con medidas no hay una foto que sirva, porque están de lado, tapados o cortados ({faltan.map((o) => o.titulo).join(', ')}). Si me pasas fotos de frente, los añado.</p>
+        </Pendiente>
+      </div>
+    </div>
+    <p class="vuelta">
+      <a class="enlace-fuerte" href="/encargos/que-medida-elegir/">Qué medida de cuadro elegir</a>
+      <a class="enlace-fuerte" href="/obra/">Ver toda la obra</a>
+      <a class="enlace-fuerte" href="/encargos/">Cómo funciona un encargo</a>
+    </p>
+  </section>
+
+  <Cierre titulo="¿Prefieres que lo mire yo?" texto="Mándame la foto de tu pared con lo que mide, y te digo qué cuadro y qué tamaño le van." boton="Mandar la foto" href={wa(MENSAJES.pared)} origen="pared-cierre" segundo={{ texto: 'Ver la obra', href: '/obra/' }} />
+</Base>
+
+<style>
+  .entrada { padding-top: clamp(1.5rem, 1rem + 2vw, 2.5rem); padding-bottom: var(--aire-s); }
+  .herramienta { padding-top: clamp(1.25rem, 0.8rem + 2vw, 2.5rem); }
+  .dos :global(.pendiente) { margin-top: 0.5rem; }
+  .vuelta { margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; }
+</style>

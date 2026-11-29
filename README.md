@@ -23,6 +23,7 @@ Es un sitio estático hecho con [Astro](https://astro.build). Cada obra es un ar
 | Cambiar cómo se presenta un servicio a buscadores y asistentes | Editar `src/content/guia.ts` (ver «Buscadores y asistentes con IA») |
 | Comprobar que un texto nuevo suena a Carmen | Leer «Cómo se escribe» y pasar `npm run estilo` después de `npm run build` |
 | Que los buscadores sepan qué páginas he cambiado | Antes de subir, `VISTA_PREVIA=0 npm run build && npm run huellas`, y subir también `src/data/huellas.json` (ver «Buscadores y asistentes con IA») |
+| Que un cuadro se pueda probar en «En tu pared» | Apuntar en `src/content/pared.json` qué foto de su ficha sirve y las cuatro esquinas de cada lienzo en ella, y pasar `npm run pared` (ver «La herramienta En tu pared») |
 | Que un díptico o un tríptico nuevo salga en su página | Nada: basta con que la ficha diga `"formato": "diptico"` o `"triptico"`. Si cambia la medida más pequeña o la más grande, se repasa el texto de `src/content/colecciones.ts` |
 | Abrir una subasta, apuntar una puja o cerrarla | `npm run subasta -- ver` y las demás órdenes de `src/content/subastas/LEEME.md`. Cada orden escribe los mensajes de WhatsApp y calcula las pujas máximas y la prórroga de 10 minutos. Las pujas máximas nunca se guardan en el repositorio |
 | Cambiar la escala de pujas o los minutos de prórroga | `ESCALA` y `PRORROGA_MIN` en `src/lib/subastas.ts` y lo mismo en `scripts/subasta.mjs`. Las normas y las preguntas se ponen al día solas |
@@ -71,6 +72,9 @@ src/content/diario/       Una nota por archivo, en Markdown (ver _LEEME.md)
 src/content/preguntas.ts  Las preguntas frecuentes, por tema
 src/assets/obras/         Fotos de las obras, en su tamaño original
 src/assets/carmen/        Fotos de Carmen y del estudio
+src/content/pared.json    Qué foto y qué esquinas tiene cada lienzo para «En tu pared»
+src/assets/pared/         Cada lienzo enderezado para «En tu pared» (lo escribe npm run pared)
+src/cliente/              El código que corre en el navegador para «En tu pared»
 src/pages/                Las páginas
 src/components/           Piezas que se repiten: tarjeta, dibujo a escala, preguntas de WhatsApp
 src/lib/site.ts           Teléfono, enlaces y mensajes de WhatsApp
@@ -81,7 +85,7 @@ src/data/huellas.json     La huella y el día del último cambio de cada página
 src/styles/base.css       Colores, tipografías y espacios
 public/                   Iconos del logo, manifiesto, imagen para compartir, vídeo y los dos archivos de verificación de buscadores
 marca/                    El logo en vectorial y en 720 px para perfiles (ver LEEME.md)
-scripts/                  Las órdenes de mantenimiento (pendientes, subasta, estilo, huellas, indexnow) y espacios.mjs, que al construir une las medidas con espacios duros
+scripts/                  Las órdenes de mantenimiento (pendientes, subasta, pared, estilo, huellas, indexnow) y espacios.mjs, que al construir une las medidas con espacios duros
 vercel.json               Cabeceras, redirecciones de direcciones probadas de memoria y el alias /sitemap.xml
 .github/workflows/        El aviso automático a Bing al terminar cada publicación
 ```
@@ -114,6 +118,17 @@ vercel.json               Cabeceras, redirecciones de direcciones probadas de me
 ```
 
 El botón de cada ficha cambia solo según el estado: «Me interesa esta obra», «Avísame si se libera» o «Quiero algo parecido». Todos abren WhatsApp con el título y la referencia ya escritos.
+
+## La herramienta En tu pared
+
+En `/encargos/en-tu-pared/` la persona hace una foto de su pared, marca algo que sabe cuánto mide, como el respaldo del sofá, y ve encima un cuadro a su tamaño real. Puede moverlo, cambiarlo por otro, probarlo más grande o más pequeño con la misma proporción, guardar o compartir la foto con el título y la web en una franja abajo y escribir a Carmen por WhatsApp con el cuadro y la medida ya escritos. «Compartir la foto» solo sale en los navegadores que dejan compartir archivos, que son casi todos los del móvil. Sin foto, se prueba sobre una pared de ejemplo con un sofá de 200 cm.
+
+- La foto se abre en el navegador y no sale de él. No se envía ni se guarda en ningún sitio, y así lo dice `/privacidad/`.
+- Cada cuadro que se puede probar está en `src/content/pared.json`, con la foto de su ficha que sirve (`foto`, empezando en 0) y las cuatro esquinas de cada lienzo en píxeles de esa foto, en este orden, arriba a la izquierda, arriba a la derecha, abajo a la derecha y abajo a la izquierda, y los lienzos de izquierda a derecha.
+- `npm run pared` endereza cada lienzo con esas esquinas y lo guarda en `src/assets/pared/<obra>-<n>.jpg` con la proporción de sus medidas. Esas fotos se suben con el resto. Si se cambian las esquinas o la foto de una ficha, se vuelve a pasar.
+- La ficha de cada cuadro que está en `pared.json` enlaza con la herramienta y le pasa la obra en la dirección (`?obra=`).
+- Hoy se pueden probar 22 obras. Las demás no tienen una foto de frente que sirva, porque el cuadro sale de lado, tapado por algo o cortado, y la vista previa de la página dice cuáles son. Con una foto de frente nueva se añaden.
+- El código del navegador está en `src/cliente/` y la página, en `src/components/EnTuPared.astro`.
 
 ## Las fotos
 

@@ -1,0 +1,229 @@
+---
+// «En tu pared»: la foto de una pared con un cuadro a escala encima. La lógica está en src/cliente/en-tu-pared.ts.
+// Sin JavaScript no se puede usar, así que entonces solo se ve la invitación a mandar la foto por WhatsApp.
+import { HUECO } from '../lib/obras';
+import type { ObraConPared } from '../lib/pared';
+import { MENSAJES, SITE, enLetras, wa } from '../lib/site';
+
+interface Props { obras: ObraConPared[]; pagina: string }
+const { obras, pagina } = Astro.props;
+
+// Al navegador solo le hace falta la dirección de cada miniatura.
+const datos = obras.map(({ minis, ...o }) => ({ ...o, minis: minis.map((m) => m.src) }));
+const medida = (o: ObraConPared) => (o.paneles > 1 ? `${enLetras(o.paneles)} lienzos de ${o.ancho} × ${o.alto} cm` : `${o.ancho} × ${o.alto} cm`);
+
+// Cada miniatura cabe en una caja de 112 × 64 px con sus lienzos en fila, con su hueco y en proporción.
+const CAJA = { ancho: 112, alto: 64 };
+const mini = (o: ObraConPared) => {
+  const total = o.ancho * o.paneles + HUECO * (o.paneles - 1);
+  const s = Math.min(CAJA.ancho / total, CAJA.alto / o.alto);
+  return { ancho: Math.round(o.ancho * s), alto: Math.round(o.alto * s), hueco: Math.max(2, Math.round(HUECO * s)) };
+};
+---
+<h2 class="oculto-visual" id="t-pared">Prueba un cuadro en tu pared</h2>
+<div class="pared" data-pared data-obras={JSON.stringify(datos)} data-numero={SITE.whatsapp} data-hueco={HUECO} data-pagina={pagina}>
+  <div class="vista" data-vista>
+    <div class="escenario" data-escenario>
+      <div class="cuadro" data-cuadro tabindex="0" role="group" aria-label="El cuadro"></div>
+      <svg class="raya" data-linea aria-hidden="true" focusable="false"><line class="raya-fondo" /><line class="raya-trazo" /></svg>
+      <span class="etiqueta" data-etiqueta aria-hidden="true"></span>
+      <button type="button" class="marca" data-marca="0" aria-label="Primera marca de la medida, se mueve con las flechas"></button>
+      <button type="button" class="marca" data-marca="1" aria-label="Segunda marca de la medida, se mueve con las flechas"></button>
+      <canvas class="lupa" data-lupa hidden aria-hidden="true"></canvas>
+    </div>
+    <p class="nota estado" data-estado role="status"></p>
+  </div>
+
+  <ol class="pasos" role="list">
+    <li class="paso">
+      <h3>Tu pared</h3>
+      <p data-solo-ejemplo>Ahora ves una pared de ejemplo con un sofá de 200 cm. Para probar en la tuya, hazle una foto de frente y con el móvil recto, y que salga entero el sofá o el mueble que va debajo.</p>
+      <p data-solo-propia>Ya estás viendo tu foto. Si el cuadro no te parece de su tamaño, prueba con otra hecha más de frente, con el móvil recto y desde algo más lejos.</p>
+      <div class="botones">
+        <label class="boton subir">
+          <input type="file" accept="image/*" class="oculto-visual" data-archivo />
+          <span data-solo-ejemplo>Hacer o elegir una foto</span><span data-solo-propia>Hacer o elegir otra foto</span>
+        </label>
+        <button type="button" class="boton linea" data-ejemplo hidden>Volver a la pared de ejemplo</button>
+      </div>
+      <p class="nota">La foto se queda en tu móvil o en tu ordenador, y la web no la envía ni la guarda.</p>
+    </li>
+
+    <li class="paso">
+      <h3>La medida</h3>
+      <p>Lleva las dos marcas a los extremos de algo que sepas cuánto mide, como el respaldo del sofá, y escribe aquí lo que mide. Al arrastrarlas sale una lupa para afinar.</p>
+      <div class="campo">
+        <label for="pared-medida">Lo que has marcado mide, en centímetros</label>
+        <div class="importe">
+          <button type="button" data-medida-menos aria-label="Quitar 10 centímetros">−</button>
+          <input id="pared-medida" type="text" inputmode="numeric" autocomplete="off" value="200" data-medida aria-describedby="pared-medida-ayuda" />
+          <button type="button" data-medida-mas aria-label="Añadir 10 centímetros">+</button>
+        </div>
+        <p class="ayuda" id="pared-medida-ayuda">Un sofá de tres plazas ronda los 200 cm y una puerta mide unos 203 cm de alto.</p>
+      </div>
+    </li>
+
+    <li class="paso">
+      <h3>El cuadro</h3>
+      <fieldset class="obras">
+        <legend>Elige uno de los cuadros que tengo fotografiados de frente</legend>
+        <div class="lista">
+          {obras.map((o) => {
+            const t = mini(o);
+            return (
+              <label class="op">
+                <input type="radio" name="pared-obra" value={o.slug} class="oculto-visual" />
+                <span class="mini" aria-hidden="true">
+                  {o.minis.map((m, i) => (
+                    <img src={m.src} alt="" width={t.ancho} height={t.alto} loading="lazy" decoding="async" style={i > 0 ? `margin-left:${t.hueco}px` : undefined} />
+                  ))}
+                </span>
+                <span class="op-t">{o.titulo}</span>
+                <span class="op-m">{medida(o)}</span>
+              </label>
+            );
+          })}
+        </div>
+      </fieldset>
+      <p class="nota">Arrástralo sobre la foto para colocarlo donde quieras.</p>
+      <div class="campo">
+        <span class="etiqueta-campo" id="pared-tamano">Medida</span>
+        <div class="importe">
+          <button type="button" data-mas-pequeno aria-label="Más pequeño">−</button>
+          <output data-tamano aria-labelledby="pared-tamano" aria-describedby="pared-tamano-nota"></output>
+          <button type="button" data-mas-grande aria-label="Más grande">+</button>
+        </div>
+        <p class="ayuda" id="pared-tamano-nota" data-tamano-nota></p>
+        <p><button type="button" class="enlace" data-real hidden>Volver a su medida</button></p>
+      </div>
+      <p class="nota"><a data-ficha href={obras[0]?.ficha}>Ver la ficha del cuadro</a></p>
+    </li>
+
+    <li class="paso">
+      <h3>Guárdala o mándamela</h3>
+      <div class="botones">
+        <button type="button" class="boton" data-guardar>Guardar la foto</button>
+        <button type="button" class="boton linea" data-compartir hidden>Compartir la foto</button>
+        <a class="boton linea" data-whatsapp href={wa(MENSAJES.pared)} rel="noopener" data-wa="pared-whatsapp">Escribirme por WhatsApp</a>
+      </div>
+      <p class="nota">WhatsApp no deja adjuntar una foto desde la web, así que guárdala primero y añádela al mensaje.</p>
+    </li>
+  </ol>
+</div>
+
+<p class="sin-js">Para probar un cuadro en tu pared hace falta que el navegador tenga JavaScript activado. También puedes <a href={wa(MENSAJES.pared)} rel="noopener">mandarme la foto de tu pared por WhatsApp</a> y te digo qué cuadro y qué medida le van.</p>
+
+<script>
+  import '../cliente/en-tu-pared';
+</script>
+
+<style>
+  :global(html:not(.js)) .pared { display: none; }
+  :global(html.js) .sin-js { display: none; }
+  .sin-js { max-width: 40rem; }
+
+  /* Los botones llevan display propio, así que «hidden» necesita ganarles. */
+  .pared [hidden] { display: none !important; }
+  /* Textos que cambian cuando la persona ya ha puesto su foto. */
+  .pared:global(.con-foto) [data-solo-ejemplo], .pared:not(:global(.con-foto)) [data-solo-propia] { display: none; }
+  /* En el móvil, la foto se queda arriba mientras se bajan los mandos, para ver cada cambio.
+     Va en bloque y no en rejilla porque un elemento fijo solo se queda quieto dentro de su caja. */
+  @media (max-width: 59.99rem) {
+    .vista { position: sticky; top: 0; z-index: 3; background: var(--niebla-2); margin-inline: calc(-1 * var(--margen)); padding: 0.6rem var(--margen) 0.25rem; border-bottom: 1px solid var(--linea); }
+    .pasos { margin-top: 1.5rem; }
+  }
+  @media (min-width: 60rem) {
+    .pared { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+    .vista { position: sticky; top: 1.25rem; }
+  }
+
+  /* ---------- la foto ---------- */
+  .escenario {
+    position: relative; margin-inline: auto; overflow: hidden; background: var(--niebla);
+    width: 100%; aspect-ratio: 16 / 11; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  }
+  .escenario[style] { aspect-ratio: auto; }
+  .escenario :global(.foto) { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .estado { min-height: 3em; margin-top: 0.5rem; text-align: center; }
+  @media (min-width: 60rem) { .estado { text-align: left; min-height: 0; } }
+
+  .cuadro { position: absolute; z-index: 1; cursor: grab; touch-action: none; }
+  .cuadro:global(.arrastrando) { cursor: grabbing; }
+  .cuadro > :global(*) {
+    position: absolute; top: 0; height: 100%; width: var(--panel); max-width: none;
+    left: calc(var(--i) * (var(--panel) + var(--hueco)));
+    box-shadow: var(--sombra), 0 0 1px color-mix(in srgb, var(--noche) 45%, transparent);
+    display: block; pointer-events: none;
+  }
+  .cuadro:global(.cargando) > :global(span) { background: color-mix(in srgb, var(--pizarra) 40%, transparent); }
+  .cuadro:focus-visible { outline: 2px solid var(--poso); outline-offset: 4px; }
+
+  .raya { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; overflow: visible; }
+  .raya-fondo { stroke: color-mix(in srgb, var(--noche) 70%, transparent); stroke-width: 4; }
+  .raya-trazo { stroke: var(--papel); stroke-width: 2; stroke-dasharray: 7 5; }
+  .etiqueta {
+    position: absolute; z-index: 2; transform: translate(-50%, 0.7rem); pointer-events: none; white-space: nowrap;
+    background: var(--noche); color: var(--niebla); font-size: var(--t-13); font-weight: 600; line-height: 1.3; padding: 0.15rem 0.45rem; font-variant-numeric: tabular-nums;
+  }
+  /* La etiqueta de la medida va debajo de la raya, para no tapar el cuadro, que se cuelga encima. */
+  /* Cada marca es un cuadrado de 18 px con el punto exacto en su centro y una zona de toque de 44 px. */
+  .marca { position: absolute; z-index: 3; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; background: transparent; cursor: grab; touch-action: none; }
+  .marca::before {
+    content: ''; position: absolute; inset: 13px; border: 2px solid var(--papel); outline: 1.5px solid var(--noche);
+    background: color-mix(in srgb, var(--poso) 45%, transparent);
+  }
+  .marca::after { content: ''; position: absolute; left: 21px; top: 21px; width: 2px; height: 2px; background: var(--papel); }
+  .marca:focus-visible { outline: none; }
+  .marca:focus-visible::before { outline: 2px solid var(--poso); outline-offset: 3px; }
+  .lupa {
+    position: absolute; z-index: 4; top: 0.5rem; left: 0.5rem; width: 120px; height: 120px; pointer-events: none;
+    border: 2px solid var(--noche); box-shadow: 0 2px 10px color-mix(in srgb, var(--noche) 30%, transparent);
+  }
+  .lupa:global(.derecha) { left: auto; right: 0.5rem; }
+
+  /* ---------- los pasos ---------- */
+  .pasos { counter-reset: paso; display: grid; min-width: 0; }
+  .paso { counter-increment: paso; display: grid; gap: 0.9rem; padding-block: 1.4rem; border-top: 1px solid var(--linea); min-width: 0; }
+  .paso:first-child { border-top-color: var(--noche); }
+  .paso h3 { display: flex; align-items: baseline; gap: 0.6rem; }
+  .paso h3::before { content: counter(paso); font-family: var(--sans); font-size: var(--t-15); font-weight: 600; color: var(--tenue); font-variant-numeric: tabular-nums; }
+  .paso p + p { margin-top: 0; }
+  .subir { position: relative; }
+  .subir:focus-within { outline: 2px solid var(--poso); outline-offset: 3px; }
+
+  .importe { display: grid; grid-template-columns: 3rem minmax(0, 1fr) 3rem; max-width: 18rem; }
+  .importe input, .importe output {
+    font: inherit; font-family: var(--serif); font-variation-settings: 'opsz' 36; font-size: var(--t-20); text-align: center;
+    font-variant-numeric: lining-nums tabular-nums; border: 1px solid var(--bruma); border-inline: 0; padding: 0.4rem 0.3rem; min-height: 3rem;
+    background: var(--papel); color: var(--noche); display: flex; align-items: center; justify-content: center; line-height: 1.2;
+  }
+  .importe input { width: 100%; border-radius: 0; }
+  .importe button {
+    font: inherit; font-size: var(--t-24); line-height: 1; min-height: 3rem; background: var(--papel); color: var(--noche);
+    border: 1px solid var(--bruma); border-radius: 0; cursor: pointer;
+  }
+  .importe button:hover { background: var(--noche); color: var(--niebla); border-color: var(--noche); }
+  .etiqueta-campo { font-size: var(--t-15); font-weight: 520; }
+  .enlace { font: inherit; font-size: var(--t-15); color: var(--pizarra); background: none; border: 0; padding: 0.3rem 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; cursor: pointer; }
+  .enlace:hover { color: var(--poso); }
+
+  /* ---------- la lista de cuadros ---------- */
+  .obras { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .obras legend { font-size: var(--t-15); font-weight: 520; padding: 0; margin-bottom: 0.6rem; }
+  /* La lista y cada opción van posicionadas para que el botón oculto de cada cuadro no se salga de la lista y ensanche la página. */
+  .lista { position: relative; display: flex; align-items: start; gap: 0.6rem; overflow-x: auto; scroll-snap-type: x proximity; overscroll-behavior-x: contain; padding: 2px 2px 0.6rem; }
+  .op {
+    position: relative; flex: 0 0 8.75rem; scroll-snap-align: start; display: grid; grid-template-rows: auto auto 1fr; gap: 0.3rem; align-content: start;
+    padding: 0.55rem; border: 1px solid var(--linea); background: var(--papel); cursor: pointer;
+  }
+  .op:hover { border-color: var(--bruma); }
+  .op:has(input:checked) { border-color: var(--noche); box-shadow: inset 0 0 0 1px var(--noche); }
+  .op:has(input:focus-visible) { outline: 2px solid var(--poso); outline-offset: 2px; }
+  .mini { display: flex; align-items: flex-end; justify-content: center; height: 64px; margin-bottom: 0.2rem; }
+  .mini img { display: block; flex: none; max-width: none; box-shadow: 0 1px 2px color-mix(in srgb, var(--noche) 25%, transparent); }
+  .op-t { font-family: var(--serif); font-variation-settings: 'opsz' 24; font-size: var(--t-15); line-height: 1.25; }
+  .op-m { font-size: var(--t-13); color: var(--tenue); line-height: 1.35; font-variant-numeric: tabular-nums; }
+  @media (min-width: 60rem) {
+    .lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); align-items: stretch; overflow-x: visible; overflow-y: auto; max-height: 27rem; scroll-snap-type: none; }
+  }
+</style>

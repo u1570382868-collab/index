@@ -16,6 +16,7 @@ export interface Servicio {
 export const SERVICIOS: Servicio[] = [
   { nombre: 'Cuadros personalizados por encargo', ruta: '/encargos/', texto: 'cómo se encarga un cuadro de un lugar, qué medidas pinta y qué conviene contarle.', catalogo: true },
   { nombre: 'Qué medida de cuadro elegir', ruta: '/encargos/que-medida-elegir/', texto: 'herramienta que dibuja a escala, sobre el ancho de un sofá, las medidas de cuadro que le van.' },
+  { nombre: 'Ver un cuadro en tu pared', ruta: '/encargos/en-tu-pared/', texto: 'herramienta que cuelga los cuadros de Carmen a su tamaño real en una foto de la pared de quien la usa, que marca algo de la foto que sabe cuánto mide. La foto no sale de su dispositivo.' },
   { nombre: 'Un cuadro como regalo de boda', ruta: '/encargos/regalo-de-boda/', texto: 'un cuadro del lugar de los novios para regalar.' },
   { nombre: 'Un cuadro como regalo de cumpleaños', ruta: '/encargos/regalo-de-cumpleanos/', texto: 'un cuadro de la playa, el pueblo o el monte de alguien para regalárselo en su cumpleaños.' },
   { nombre: 'Papelería de boda en acuarela', ruta: '/bodas/', texto: 'invitaciones, meseros (las tarjetas de cada mesa) y recordatorios pintados a mano.', catalogo: true },
