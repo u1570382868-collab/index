@@ -111,7 +111,7 @@ const jsonld = [{
         <h2 id="t-cuentame">Cuéntame tu lugar</h2>
         <p class="intro">Contesta lo que sepas. El mensaje se escribe solo y lo mandas tú por WhatsApp.</p>
       </div>
-      <Compositor saludo="Hola Carmen, quiero encargarte un cuadro de un lugar." campos={CAMPOS_ENCARGO} origen="lugares-compositor" respaldo={MENSAJES.lugar} />
+      <Compositor saludo="Hola Carmen, quiero encargarte un cuadro de un lugar." campos={CAMPOS_ENCARGO} origen="lugares-compositor" respaldo={MENSAJES.lugar} herramienta={{ nombre: 'componer-mensaje-cuadro-de-un-lugar', descripcion: 'Compone el mensaje de WhatsApp para encargar a la pintora Carmen del Río un cuadro de un lugar concreto. Úsalo cuando la persona quiera pedirle un cuadro de un sitio que no está entre los ya pintados. No envía nada, deja el mensaje escrito y es la persona quien pulsa el botón que abre WhatsApp.' }} />
     </div>
   </section>
 

@@ -40,8 +40,10 @@ const catalogo = [...SERVICIOS.filter((s) => s.catalogo), ...(subastas.some((s) 
 const grafo: Record<string, unknown>[] = [
   { '@type': 'WebSite', '@id': `${base}#web`, url: base, name: SITE.nombre, alternateName: 'C.delri', description: SITE.frase, inLanguage: 'es', publisher: { '@id': `${base}#carmen` } },
   {
-    '@type': 'Person', '@id': `${base}#carmen`, name: SITE.nombre, alternateName: ['C.delri', 'Carmen del Rio'], jobTitle: 'Pintora', url: base,
+    '@type': 'Person', '@id': `${base}#carmen`, name: SITE.nombre, givenName: 'Carmen', familyName: 'del Río', alternateName: ['C.delri', 'Carmen del Rio'], jobTitle: 'Pintora', url: base,
     description: SITE.quien,
+    // Hay más personas con este nombre. Esta línea le dice a una máquina cuál es.
+    disambiguatingDescription: 'Pintora y arquitecta de Madrid que firma sus cuadros como C.delri y publica en Instagram como @c.delri.',
     image: new URL(retrato.src, Astro.site).href,
     mainEntityOfPage: new URL('/sobre-carmen/', Astro.site).href,
     sameAs: [SITE.instagram, SITE.arquitectura],
@@ -70,7 +72,10 @@ const datos = JSON.stringify({ '@context': 'https://schema.org', '@graph': grafo
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
     <link rel="canonical" href={canonica} />
-    {(VISTA_PREVIA || noindex) && <meta name="robots" content="noindex, nofollow" />}
+    {(VISTA_PREVIA || noindex)
+      ? <meta name="robots" content="noindex, nofollow" />
+      /* Permiso para que los buscadores y sus respuestas con IA enseñen el texto que necesiten y las fotos en grande. */
+      : <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
     {BUSCADORES.google && <meta name="google-site-verification" content={BUSCADORES.google} />}
     {BUSCADORES.bing && <meta name="msvalidate.01" content={BUSCADORES.bing} />}
     <meta name="theme-color" content="#ECEDED" />

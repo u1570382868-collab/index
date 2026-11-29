@@ -8,6 +8,7 @@ import Cierre from '../../components/Cierre.astro';
 import { fechaNota, notas, type Nota } from '../../lib/diario';
 import { MENSAJES, enviar, wa } from '../../lib/site';
 import { paraCompartir } from '../../lib/compartir';
+import { cambio } from '../../lib/fechas';
 
 export function getStaticPaths() {
   return notas.map((nota, i) => ({ params: { slug: nota.slug }, props: { nota, anterior: notas[i + 1] ?? null, siguiente: notas[i - 1] ?? null } }));
@@ -21,7 +22,7 @@ const migas = [{ nombre: 'Diario', href: '/diario/' }, { nombre: n.titulo, href:
 const url = new URL(`/diario/${n.slug}/`, Astro.site).href;
 const jsonld = [{
   '@type': 'BlogPosting', '@id': `${url}#nota`, headline: n.titulo, description: n.descripcion, url, mainEntityOfPage: url, inLanguage: 'es',
-  datePublished: n.fecha, dateModified: n.fecha, articleSection: n.categoria,
+  datePublished: n.fecha, dateModified: [n.fecha, cambio(`/diario/${n.slug}/`)].filter(Boolean).sort().at(-1), articleSection: n.categoria,
   image: new URL(compartir.src, Astro.site).href,
   author: { '@id': `${Astro.site!.href}#carmen` }, publisher: { '@id': `${Astro.site!.href}#carmen` },
   isPartOf: { '@id': `${new URL('/diario/', Astro.site).href}#diario` },

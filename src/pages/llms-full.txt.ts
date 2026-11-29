@@ -4,6 +4,7 @@ import { SERVICIOS, SUBASTAS } from '../content/guia';
 import { LUGARES, OTROS, ZONAS } from '../content/lugares';
 import { TEMAS } from '../content/preguntas';
 import { fechaNota, notas } from '../lib/diario';
+import { fraseUltimoCambio } from '../lib/fechas';
 import { medidasCortas, obras, textoEstado, textoTecnica } from '../lib/obras';
 import { SITE, enumera } from '../lib/site';
 import { dia, vivas } from '../lib/subastas';
@@ -24,7 +25,7 @@ export const GET: APIRoute = ({ site }) => {
     '',
     `> ${SITE.frase}`,
     '',
-    `Este documento reúne en un solo texto lo que dice la web de ${SITE.nombre}, con sus datos, lo que ofrece, las preguntas frecuentes, las notas del diario y las fichas de obra. La guía corta está en ${u('/llms.txt')}`,
+    `Este documento reúne en un solo texto lo que dice la web de ${SITE.nombre}, con sus datos, lo que ofrece, las preguntas frecuentes, las notas del diario y las fichas de obra. La guía corta está en ${u('/llms.txt')}${fraseUltimoCambio ? ` ${fraseUltimoCambio}` : ''}`,
     '',
     '## Datos',
     '',

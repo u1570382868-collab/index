@@ -67,7 +67,7 @@ export const PIEZAS: Pieza[] = [
     h1: 'Meseros de boda y seating plan en acuarela',
     titulo: 'Meseros de boda y seating plan en acuarela | Carmen del Río',
     descripcion: 'Meseros de boda originales pintados en acuarela, en los que cada mesa lleva un lugar. Con ideas reales para nombrar las mesas y llevarlas al seating plan.',
-    entradilla: 'En mis meseros cada mesa lleva el nombre de un lugar, y yo pinto ese lugar en acuarela.',
+    entradilla: 'Los meseros son las tarjetas que dan nombre a cada mesa del banquete. En los míos cada mesa lleva el nombre de un lugar, y yo pinto ese lugar en acuarela.',
     parrafos: [
       'Los he pintado de temática extremeña, de ciudades y monumentos, y de montañas.',
       'Los de ciudades y los de montañas los hacemos entre Almas de Norte y yo.',
@@ -86,6 +86,7 @@ export const PIEZAS: Pieza[] = [
     },
     necesito: ['La fecha de la boda', 'Cuántas mesas hay y cómo queréis llamarlas', 'Fotos de los lugares, si son sitios concretos'],
     dudas: [
+      { p: '¿Qué es un mesero de boda?', r: 'Es la tarjeta que identifica cada mesa del banquete, con su nombre o con su número. Los míos llevan además la acuarela del lugar que da nombre a la mesa.' },
       { p: '¿Cuántos meseros hacen falta?', r: 'Hace falta uno por mesa, y otro para la presidencial si la hay, así que decidme cuántas mesas tenéis.' },
       { p: '¿Llevan el número de la mesa?', r: 'Si queréis pueden llevarlo, y de hecho en los de ciudades cada acuarela va con su número de mesa.' },
       { p: '¿Y el seating plan?', r: 'Las acuarelas de los meseros pueden ir también en el seating plan, para que cada mesa salga con su lugar. Contadme cómo lo queréis.' },

@@ -20,6 +20,7 @@ Es un sitio estático hecho con [Astro](https://astro.build). Cada obra es un ar
 | Cambiar el texto de invitaciones, meseros o recordatorios | Editar `src/content/bodas.ts`: cada pieza tiene su página en `/bodas/…` |
 | Cambiar cómo se presenta un servicio a buscadores y asistentes | Editar `src/content/guia.ts` (ver «Buscadores y asistentes con IA») |
 | Comprobar que un texto nuevo suena a Carmen | Leer «Cómo se escribe» y pasar `npm run estilo` después de `npm run build` |
+| Que los buscadores sepan qué páginas he cambiado | Antes de subir, `VISTA_PREVIA=0 npm run build && npm run huellas`, y subir también `src/data/huellas.json` (ver «Buscadores y asistentes con IA») |
 | Que un díptico o un tríptico nuevo salga en su página | Nada: basta con que la ficha diga `"formato": "diptico"` o `"triptico"`. Si cambia la medida más pequeña o la más grande, se repasa el texto de `src/content/colecciones.ts` |
 | Abrir una subasta, apuntar una puja o cerrarla | `npm run subasta -- ver` enseña las órdenes. Detalle en `src/content/subastas/LEEME.md` |
 
@@ -33,13 +34,21 @@ En local, `npm run dev` enseña la vista previa. Para ver la versión publicada:
 ## Buscadores y asistentes con IA
 
 - Cada página lleva su título y su descripción en la primera línea de `<Base …>`. Título de 70 caracteres como mucho; descripción entre 70 y 165.
-- `sitemap-index.xml` y `sitemap-imagenes.xml` se generan solos con todas las páginas y las fotos de las fichas.
-- `llms.txt` es la guía corta para asistentes con IA y `llms-full.txt` reúne todo el texto de la web en un documento. Los dos salen de las fichas, las preguntas, el diario y `src/content/guia.ts`: no se editan a mano.
+- `sitemap-index.xml` y `sitemap-imagenes.xml` se generan solos con todas las páginas y las fotos de las fichas. `/sitemap.xml` enseña lo mismo que `sitemap-index.xml`, para quien lo busca con ese nombre.
+- El sitemap dice qué día cambió cada página por última vez (`lastmod`). Ese día no se apunta a mano: `npm run huellas` compara lo que dice cada página (título, descripción, texto y textos de las fotos) con lo apuntado en `src/data/huellas.json` y pone la fecha de hoy solo a las que han cambiado. Se pasa sobre la web publicada, después de `VISTA_PREVIA=0 npm run build`, y el archivo se sube con el resto. Si se olvida no se rompe nada: el sitemap pone la fecha del día a lo que no cuadra y la construcción lo avisa.
+- Esa misma fecha va en los datos estructurados de las notas del diario y de «Sobre Carmen» (`dateModified`) y en la frase «La web se actualizó por última vez el…» de las dos guías en texto. Sale de `src/lib/fechas.ts`.
+- `llms.txt` es la guía corta para asistentes con IA y `llms-full.txt` reúne todo el texto de la web en un documento. Los dos salen de las fichas, las preguntas, el diario y `src/content/guia.ts`: no se editan a mano. `robots.txt` los anuncia en dos líneas de comentario. Llevan la cabecera `X-Robots-Tag: noindex` (en `vercel.json`) para que un buscador no los enseñe como resultado en lugar de las páginas; leerlos los puede leer cualquiera.
+- Cada página dice a los buscadores que pueden enseñar el texto que necesiten y las fotos en grande (`max-snippet:-1, max-image-preview:large` en `src/layouts/Base.astro`). Es lo que piden las respuestas con IA de Google y de Bing para citar una página con su foto.
+- `robots.txt` deja entrar a todos, también a los rastreadores de los asistentes (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot…). Si Carmen prefiere que sus fotos no sirvan para entrenar modelos, se puede cerrar solo a los que rastrean para entrenar y dejar los que buscan y citan. Es una decisión suya y hoy está todo abierto.
+- Los formularios que componen el mensaje de WhatsApp llevan los atributos de WebMCP (`toolname`, `tooldescription` y `toolparamdescription`), la propuesta de Chrome para que un asistente que navega por alguien sepa qué hace el formulario y qué se pregunta en cada campo. El nombre y la descripción se pasan en `herramienta` al usar `Compositor`. En las casillas la descripción va en el `fieldset`, no en cada casilla. No llevan `toolautosubmit` a propósito: el asistente rellena y el botón lo pulsa la persona. Los navegadores que no lo entienden lo ignoran.
+- No se publican copias de las páginas en Markdown ni un manifiesto de agentes (`/.well-known/ard.json`). Lo primero ya lo cubre `llms-full.txt` y lo segundo es para webs que ofrecen servicios a otros programas, que no es el caso.
 - Los datos de Carmen que leen los buscadores (nombre, firma, oficio, ciudad, contacto y servicios) están en `src/layouts/Base.astro` y se repiten, visibles, en «En pocas palabras» de `/sobre-carmen/`. Si cambia uno, se cambia en los dos sitios.
 - Dos colecciones no se apuntan en las fichas, porque salen solas de sus datos. En «Cuadros grandes» entran los lienzos que ocupan 120 cm de pared o más (`ANCHO_GRANDE` en `src/lib/obras.ts`), y en «Dípticos y trípticos», los lienzos cuyo formato es díptico o tríptico (`esConjunto`).
 - Cada ficha lleva al final el paso a la anterior y a la siguiente, en el mismo orden en que salen en `/obra/` (`CATALOGO` en `src/lib/obras.ts`).
 - La web está dada de alta en Google Search Console con la cuenta de Pelayo. Google comprueba que es nuestra con el código `BUSCADORES.google` de `src/lib/site.ts` y con el archivo `public/google….html`. Si se borra cualquiera de los dos, hay que volver a verificarla.
-- Bing y los buscadores que usan IndexNow se avisan con `npm run indexnow`, que les manda las páginas del sitemap ya publicado. La clave es el archivo de texto de `public/` que se llama igual que su contenido y tampoco se borra. Con `npm run indexnow -- /ruta/` se avisa solo de una página nueva o cambiada.
+- Bing y los buscadores que usan IndexNow se avisan solos al terminar cada publicación: `.github/workflows/indexnow.yml` espera a que Vercel dé por buena la web publicada y pasa `npm run indexnow -- --cambios`, que compara las huellas de lo publicado con las de la publicación anterior y avisa solo de las páginas que han cambiado. Si no ha cambiado ninguna, no avisa. Para quitar el aviso automático basta con borrar ese archivo.
+- A mano sigue valiendo `npm run indexnow`, que manda todas las páginas del sitemap ya publicado, y `npm run indexnow -- /ruta/`, que avisa solo de una. La clave es el archivo de texto de `public/` que se llama igual que su contenido y tampoco se borra.
+- Las direcciones que la gente y los asistentes prueban de memoria (`/about`, `/contact`, `/faq`, `/blog`, `/portfolio`, `/precios`, `/rss.xml`…) redirigen a la página que de verdad lo cuenta. La lista está en `vercel.json`. Solo entran las que tienen una página equivalente; lo que no existe, como un aviso legal, sigue dando la página de error.
 - `www.cdelri.art` redirige a `cdelri.art`. Está configurado en los dominios del proyecto de Vercel, no en el código.
 - Cada ficha dice a los buscadores quién firma sus fotos y a quién pedir permiso para usarlas, y qué lugar representa el cuadro. Sale solo de la ficha.
 - Las piezas hechas para un niño, que son las de ocasión «Primera Comunión» o «Regalo de nacimiento», se publican pero sus fotos no van al mapa de imágenes, porque en alguna se lee el nombre que lleva la pieza (`paraMenores` en `src/lib/obras.ts`).
@@ -63,9 +72,13 @@ src/components/           Piezas que se repiten: tarjeta, dibujo a escala, pregu
 src/lib/site.ts           Teléfono, enlaces y mensajes de WhatsApp
 src/lib/obras.ts          Cómo se leen y ordenan las fichas
 src/lib/subastas.ts       Cómo se leen las subastas, sus fases y sus fechas
+src/lib/fechas.ts         El día del último cambio de cada página, para los datos estructurados y las guías en texto
+src/data/huellas.json     La huella y el día del último cambio de cada página (lo escribe npm run huellas)
 src/styles/base.css       Colores, tipografías y espacios
 public/                   Icono, imagen para compartir, vídeo y los dos archivos de verificación de buscadores
-scripts/                  Las órdenes de mantenimiento (pendientes, subasta, estilo, indexnow) y espacios.mjs, que al construir une las medidas con espacios duros
+scripts/                  Las órdenes de mantenimiento (pendientes, subasta, estilo, huellas, indexnow) y espacios.mjs, que al construir une las medidas con espacios duros
+vercel.json               Cabeceras, redirecciones de direcciones probadas de memoria y el alias /sitemap.xml
+.github/workflows/        El aviso automático a Bing al terminar cada publicación
 ```
 
 ## Una ficha, campo a campo

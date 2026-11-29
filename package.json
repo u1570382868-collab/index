@@ -14,6 +14,7 @@
     "rapido": "RAPIDO=1 astro build",
     "subasta": "node scripts/subasta.mjs",
     "estilo": "node scripts/estilo.mjs",
+    "huellas": "node scripts/huellas.mjs",
     "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
