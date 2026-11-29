@@ -88,9 +88,11 @@ const datos = JSON.stringify({ '@context': 'https://schema.org', '@graph': grafo
     <meta property="og:image" content={compartir} />
     {imagenAlt && <meta property="og:image:alt" content={imagenAlt} />}
     <meta name="twitter:card" content="summary_large_image" />
+    {/* El logo es la C y el punto de la firma de Carmen. Ver marca/LEEME.md. */}
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="alternate" type="application/rss+xml" title="Diario de Carmen del Río" href="/diario/rss.xml" />
     <link rel="preload" as="font" type="font/woff2" href={frauncesUrl} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={hankenUrl} crossorigin />

@@ -79,7 +79,8 @@ src/lib/subastas.ts       Cómo se leen las subastas, sus fases y sus fechas
 src/lib/fechas.ts         El día del último cambio de cada página, para los datos estructurados y las guías en texto
 src/data/huellas.json     La huella y el día del último cambio de cada página (lo escribe npm run huellas)
 src/styles/base.css       Colores, tipografías y espacios
-public/                   Icono, imagen para compartir, vídeo y los dos archivos de verificación de buscadores
+public/                   Iconos del logo, manifiesto, imagen para compartir, vídeo y los dos archivos de verificación de buscadores
+marca/                    El logo en vectorial y en 720 px para perfiles (ver LEEME.md)
 scripts/                  Las órdenes de mantenimiento (pendientes, subasta, estilo, huellas, indexnow) y espacios.mjs, que al construir une las medidas con espacios duros
 vercel.json               Cabeceras, redirecciones de direcciones probadas de memoria y el alias /sitemap.xml
 .github/workflows/        El aviso automático a Bing al terminar cada publicación
@@ -121,6 +122,10 @@ Las fotos de `src/assets/obras/` son los originales de Instagram, sin recomprimi
 Dos imágenes son recortes guardados sin pérdida: la invitación de la Iglesia Prioral, sin el sobre con apellidos, y el cuadro de la playa de Arnía, sin el salón simulado.
 
 Cuando Carmen tenga los archivos del móvil o fotos nuevas, se sustituyen con el mismo nombre.
+
+## El logo
+
+Es la C y el punto de la firma de Carmen, sacados de su firma en “Orilla viva”. En Google y en la pestaña del navegador va en azul sin fondo, y en el móvil y en los perfiles, en crema sobre azul. Las versiones, los colores y qué hacer si se cambia están en `marca/LEEME.md`.
 
 ## Normas de la casa
 
