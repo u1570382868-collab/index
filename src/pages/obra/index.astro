@@ -31,7 +31,7 @@ const jsonld = obras.length ? [{
     <Migas migas={migas} />
     <h1>Cuadros originales y acuarelas</h1>
     <p class="entradilla estrecho">Aquí está cada cuadro con sus medidas, su técnica y la ocasión para la que lo pinté. Casi todos fueron encargos y hoy están en casa de alguien.</p>
-    <nav class="filtros" aria-label="Ver por tipo">
+    <nav class="indice-salas" aria-label="Ver por tipo">
       <ul role="list">
         {filtros.map((c) => <li><a href={`/${c.slug}/`}>{c.nombre}</a></li>)}
         <li><a href="/bodas/">Bodas</a></li>
@@ -53,7 +53,7 @@ const jsonld = obras.length ? [{
 
   {recientes.length > 0 && (
     <section class="contenedor seccion-s" aria-labelledby="t-lienzos">
-      <h2 id="t-lienzos" class="rotulo">Cuadros</h2>
+      <h2 id="t-lienzos" class="titulo-seccion">Cuadros</h2>
       <div class="rejilla">
         {recientes.map((o, i) => <ObraTarjeta obra={o} prioridad={i < 3} />)}
       </div>
@@ -62,7 +62,7 @@ const jsonld = obras.length ? [{
 
   {primeros.length > 0 && (
     <section class="contenedor seccion-s" aria-labelledby="t-primeros">
-      <h2 id="t-primeros" class="rotulo">Primeros encargos, 2022 y 2023</h2>
+      <h2 id="t-primeros" class="titulo-seccion">Primeros encargos, 2022 y 2023</h2>
       <p class="estrecho intro">Son <a href="/dipticos-y-tripticos/">dípticos y trípticos</a> de mar, de atardecer y de desierto, y con ellos empecé a mezclar el acrílico con harina, azúcar y sal gorda.</p>
       <div class="rejilla">
         {primeros.map((o) => <ObraTarjeta obra={o} />)}
@@ -72,7 +72,7 @@ const jsonld = obras.length ? [{
 
   {papelSinBoda.length > 0 && (
     <section class="contenedor seccion-s" aria-labelledby="t-papel">
-      <h2 id="t-papel" class="rotulo">Acuarela y papel</h2>
+      <h2 id="t-papel" class="titulo-seccion">Acuarela y papel</h2>
       <div class="rejilla">
         {papelSinBoda.map((o) => <ObraTarjeta obra={o} />)}
       </div>
@@ -81,7 +81,7 @@ const jsonld = obras.length ? [{
 
   {deBoda.length > 0 && (
     <section class="contenedor seccion-s" aria-labelledby="t-boda">
-      <h2 id="t-boda" class="rotulo">Papelería de boda y celebraciones</h2>
+      <h2 id="t-boda" class="titulo-seccion">Papelería de boda y celebraciones</h2>
       <div class="rejilla">
         {deBoda.map((o) => <ObraTarjeta obra={o} />)}
       </div>
@@ -105,10 +105,6 @@ const jsonld = obras.length ? [{
 <style>
   .cabeza { padding-top: 1.5rem; display: grid; gap: 1.5rem; }
   h1 { margin-top: clamp(1rem, 3vw, 2.5rem); }
-  .filtros ul { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .filtros a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 1rem; border: 1px solid var(--bruma); color: var(--noche); text-decoration: none; font-size: var(--t-15); }
-  .filtros a:hover { background: var(--noche); border-color: var(--noche); color: var(--niebla); }
-  .rotulo { font-size: var(--t-32); margin-bottom: 2rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--noche); }
   .intro { margin: -0.75rem 0 2.5rem; color: var(--tenue); }
   .mas { margin-top: 2.5rem; }
   .cierre { display: grid; gap: 1rem; max-width: 38rem; }

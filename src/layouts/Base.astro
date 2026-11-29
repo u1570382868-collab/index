@@ -1,8 +1,8 @@
 ---
-import '@fontsource-variable/fraunces/opsz.css';
 import '@fontsource-variable/hanken-grotesk/wght.css';
+// La cursiva solo se descarga en las páginas que la usan, como el título de cada ficha.
+import '@fontsource-variable/hanken-grotesk/wght-italic.css';
 import '../styles/base.css';
-import frauncesUrl from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url';
 import hankenUrl from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
 import Cabecera from '../components/Cabecera.astro';
 import Pie from '../components/Pie.astro';
@@ -80,7 +80,7 @@ const datos = JSON.stringify({ '@context': 'https://schema.org', '@graph': grafo
       : <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
     {BUSCADORES.google && <meta name="google-site-verification" content={BUSCADORES.google} />}
     {BUSCADORES.bing && <meta name="msvalidate.01" content={BUSCADORES.bing} />}
-    <meta name="theme-color" content="#ECEDED" />
+    <meta name="theme-color" content="#F2F3F1" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_ES" />
     <meta property="og:site_name" content={SITE.nombre} />
@@ -96,7 +96,6 @@ const datos = JSON.stringify({ '@context': 'https://schema.org', '@graph': grafo
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="alternate" type="application/rss+xml" title="Diario de Carmen del Río" href="/diario/rss.xml" />
-    <link rel="preload" as="font" type="font/woff2" href={frauncesUrl} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={hankenUrl} crossorigin />
     <script is:inline>document.documentElement.classList.add('js');</script>
     {/* En Chrome, la página siguiente se empieza a descargar al posar el cursor o al tocar el enlace, y así abre al instante. Los demás navegadores lo ignoran. */}

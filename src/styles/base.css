@@ -1,10 +1,12 @@
 /* Sistema visual de la web de Carmen del Río.
+   Estilo de galería, pedido por Pelayo el 29 de noviembre: las fotos mandan y el texto va callado.
+   Una sola letra, sin adornos, fina en lo grande y en mayúsculas pequeñas en los rótulos.
    Colores sacados de sus cuadros. Esquinas rectas. Nada por debajo de 13 px. */
 
 :root {
-  --niebla: #ECEDED;       /* fondo: el blanco roto de sus cielos y espumas */
-  --papel: #F6F6F4;        /* superficie algo más clara */
-  --niebla-2: #E2E4E4;     /* banda algo más oscura */
+  --niebla: #F2F3F1;       /* fondo: el blanco roto de sus cielos y espumas, más claro, como la pared de una sala */
+  --papel: #FAFAF8;        /* superficie algo más clara */
+  --niebla-2: #E8E9E6;     /* banda algo más oscura */
   --noche: #252930;        /* texto */
   --tenue: #4C6068;        /* texto secundario, 5,6:1 sobre niebla */
   --pizarra: #3D4E58;      /* botones y enlaces: el azul de sus marinas */
@@ -16,18 +18,21 @@
   --nube: #C9CDD0;         /* texto secundario sobre fondo noche */
   --firma: #D8C8A4;        /* el crema de su firma, el del logo. Solo para la marca */
 
-  --serif: 'Fraunces Variable', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
   --sans: 'Hanken Grotesk Variable', 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif;
+  /* Antes había una letra con remates para los títulos. Ahora todo va en la misma, y --serif se queda como alias. */
+  --serif: var(--sans);
 
   --t-13: 0.8125rem;
-  --t-15: 0.9375rem;
-  --t-17: 1.0625rem;
-  --t-20: 1.25rem;
-  --t-24: clamp(1.3rem, 1.1rem + 0.8vw, 1.5rem);
-  --t-32: clamp(1.6rem, 1.2rem + 1.6vw, 2rem);
-  --t-44: clamp(2rem, 1.3rem + 2.9vw, 2.75rem);
-  --t-64: clamp(2.5rem, 1.3rem + 5vw, 4rem);
-  --t-84: clamp(2.75rem, 1rem + 7.2vw, 5.25rem);
+  --t-15: 0.875rem;
+  --t-17: 1rem;
+  --t-20: 1.125rem;
+  --t-24: clamp(1.15rem, 1.05rem + 0.4vw, 1.3rem);
+  --t-32: clamp(1.375rem, 1.15rem + 0.9vw, 1.75rem);
+  --t-44: clamp(1.5rem, 1.2rem + 1.3vw, 2.25rem);
+  --t-64: clamp(1.875rem, 1.3rem + 2.4vw, 3rem);
+  --t-84: clamp(2.125rem, 1.3rem + 3.4vw, 3.75rem);
+  --rotulo: 0.8125rem;     /* rótulos en mayúsculas: secciones, menú y botones */
+  --rotulo-espacio: 0.1em;
 
   --margen: clamp(1.25rem, 0.5rem + 3.2vw, 3.5rem);
   --ancho: 76rem;
@@ -55,19 +60,18 @@ img, picture, video, svg { display: block; max-width: 100%; }
 img { height: auto; }
 
 h1, h2, h3, h4 {
-  font-family: var(--serif);
-  font-weight: 380;
-  font-variation-settings: 'opsz' 144;
-  line-height: 1.06;
-  letter-spacing: -0.012em;
+  font-family: var(--sans);
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
   margin: 0;
   text-wrap: balance;
   font-variant-numeric: lining-nums;
 }
 h1 { font-size: var(--t-84); }
 h2 { font-size: var(--t-44); }
-h3 { font-size: var(--t-24); font-variation-settings: 'opsz' 36; line-height: 1.2; letter-spacing: -0.005em; font-weight: 420; }
-h4 { font-size: var(--t-20); font-variation-settings: 'opsz' 24; line-height: 1.25; letter-spacing: 0; font-weight: 450; }
+h3 { font-size: var(--t-24); line-height: 1.25; letter-spacing: 0; font-weight: 400; }
+h4 { font-size: var(--t-20); line-height: 1.3; letter-spacing: 0; font-weight: 500; }
 
 p { margin: 0; text-wrap: pretty; }
 /* Las respuestas, los puntos de una lista y los pies de foto también evitan dejar una palabra sola en la última línea. */
@@ -76,7 +80,7 @@ p + p { margin-top: 1em; }
 ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
 ul[role='list'], ol[role='list'] { list-style: none; }
 
-a { color: var(--pizarra); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a { color: var(--noche); text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
 a:hover { color: var(--poso); }
 
 :focus-visible { outline: 2px solid var(--poso); outline-offset: 3px; }
@@ -91,7 +95,9 @@ a:hover { color: var(--poso); }
 .estrecho { max-width: 42rem; }
 .medio { max-width: 54rem; }
 
-.entradilla { font-size: var(--t-24); line-height: 1.42; font-family: var(--serif); font-variation-settings: 'opsz' 30; font-weight: 380; letter-spacing: -0.003em; }
+.entradilla { font-size: var(--t-24); line-height: 1.5; font-weight: 300; letter-spacing: 0; }
+/* Rótulo: mayúsculas pequeñas y espaciadas, como las cartelas de una sala. */
+.rotulo, .titulo-seccion { font-family: var(--sans); font-size: var(--rotulo); font-weight: 500; line-height: 1.4; letter-spacing: var(--rotulo-espacio); text-transform: uppercase; }
 .nota { font-size: var(--t-15); color: var(--tenue); line-height: 1.5; }
 .pequeno { font-size: var(--t-13); line-height: 1.45; }
 .cifras { font-variant-numeric: tabular-nums lining-nums; }
@@ -104,12 +110,12 @@ a:hover { color: var(--poso); }
 /* ---------- botones ---------- */
 .boton {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.6em;
-  min-height: 3rem; padding: 0.7rem 1.4rem;
-  font-family: var(--sans); font-size: var(--t-17); font-weight: 520; line-height: 1.2; text-decoration: none; text-align: center;
-  background: var(--pizarra); color: var(--niebla); border: 1px solid var(--pizarra); border-radius: 0; cursor: pointer;
+  min-height: 3rem; padding: 0.75rem 1.6rem;
+  font-family: var(--sans); font-size: var(--rotulo); font-weight: 500; line-height: 1.2; letter-spacing: var(--rotulo-espacio); text-transform: uppercase; text-decoration: none; text-align: center;
+  background: var(--noche); color: var(--niebla); border: 1px solid var(--noche); border-radius: 0; cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
-.boton:hover { background: var(--noche); border-color: var(--noche); color: var(--niebla); }
+.boton:hover { background: var(--poso); border-color: var(--poso); color: var(--niebla); }
 .boton.linea { background: transparent; color: var(--noche); border-color: var(--noche); }
 .boton.linea:hover { background: var(--noche); color: var(--niebla); }
 .sobre-noche .boton { background: var(--niebla); color: var(--noche); border-color: var(--niebla); }
@@ -118,7 +124,7 @@ a:hover { color: var(--poso); }
 .sobre-noche .boton.linea:hover { background: var(--niebla); color: var(--noche); }
 .botones { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
-.enlace-fuerte { font-weight: 520; color: var(--noche); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+.enlace-fuerte { font-size: var(--rotulo); font-weight: 500; letter-spacing: var(--rotulo-espacio); text-transform: uppercase; color: var(--noche); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.45em; }
 .enlace-fuerte:hover { color: var(--poso); }
 
 /* ---------- bandas ---------- */
@@ -135,10 +141,19 @@ a:hover { color: var(--poso); }
 .datos dd { font-variant-numeric: tabular-nums lining-nums; }
 
 /* ---------- rejilla de obras ---------- */
-/* Cada tarjeta ocupa dos filas compartidas (foto y texto): las fotos se alinean por abajo y los textos por arriba. */
-.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr)); gap: clamp(2rem, 1rem + 3vw, 3.5rem) clamp(1.25rem, 0.5rem + 2.4vw, 2.75rem); }
-.rejilla > * { grid-row: span 2; display: grid; grid-template-rows: subgrid; row-gap: 0.9rem; }
-@media (max-width: 39.99rem) { .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; } .rejilla > * { row-gap: 0.6rem; } }
+/* Como en una sala: todas las fotos del mismo tamaño, dos por fila en el móvil, tres o cuatro en pantalla ancha. */
+.rejilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 0.75rem; }
+@media (min-width: 48rem) { .rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.75rem 1.5rem; } }
+@media (min-width: 72rem) { .rejilla { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.rejilla > * { display: grid; align-content: start; row-gap: 0.75rem; }
+/* Tres por fila también en pantalla ancha, para grupos cortos: fotos más grandes y sin huecos al final. */
+@media (min-width: 72rem) { .rejilla.tres { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem 2rem; } }
+
+/* ---------- índices ---------- */
+/* Listas de enlaces a partes de la web o de la página, en mayúsculas pequeñas, como el índice de una sala. */
+.indice-salas ul { display: flex; flex-wrap: wrap; gap: 0 1.75rem; list-style: none; }
+.indice-salas a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--noche); text-decoration: none; font-size: var(--rotulo); font-weight: 500; letter-spacing: var(--rotulo-espacio); text-transform: uppercase; }
+.indice-salas a:hover { color: var(--poso); text-decoration: underline; text-underline-offset: 0.45em; text-decoration-thickness: 1px; }
 
 /* ---------- migas ---------- */
 .migas { font-size: var(--t-15); color: var(--tenue); }
@@ -183,7 +198,7 @@ a:hover { color: var(--poso); }
 
 /* ---------- preguntas y respuestas ---------- */
 .dudas { display: grid; max-width: 46rem; }
-.dudas dt { font-family: var(--serif); font-variation-settings: 'opsz' 30; font-size: var(--t-24); line-height: 1.25; padding-top: 1.25rem; border-top: 1px solid var(--linea); }
+.dudas dt { font-size: var(--t-20); font-weight: 500; line-height: 1.35; padding-top: 1.25rem; border-top: 1px solid var(--linea); }
 .dudas dt:first-child { border-top: 0; padding-top: 0; }
 .dudas dd { padding: 0.4rem 0 1.25rem; max-width: 38rem; }
 
@@ -206,8 +221,11 @@ main:not(:has(> .cierre:last-child)) { padding-bottom: var(--aire); }
 .dos { display: grid; gap: clamp(2rem, 1rem + 4vw, 5rem); align-items: start; }
 @media (min-width: 60rem) { .dos { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .dos.ancho-foto { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
 .titulo-pagina { display: grid; gap: 1.5rem; padding-top: 1.5rem; }
-.titulo-pagina h1 { margin-top: clamp(1rem, 3vw, 2.5rem); font-size: var(--t-64); max-width: 18ch; }
-.titulo-seccion { font-size: var(--t-32); margin-bottom: 2rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--noche); }
+.titulo-pagina h1 { margin-top: clamp(1rem, 3vw, 2.5rem); font-size: var(--t-64); max-width: 20ch; }
+.titulo-seccion { margin-bottom: 2rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--noche); }
+/* Rótulo de sección con un enlace a la derecha, sobre un filete, como el de una sala que lleva a la siguiente. */
+.cabecera-seccion { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: 2rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--noche); }
+.cabecera-seccion h2 { font-size: var(--rotulo); font-weight: 500; line-height: 1.4; letter-spacing: var(--rotulo-espacio); text-transform: uppercase; }
 figure img { width: 100%; height: auto; }
 figcaption { margin-top: 0.5rem; }
 

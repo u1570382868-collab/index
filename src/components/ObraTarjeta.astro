@@ -1,55 +1,47 @@
 ---
 import Imagen from './Imagen.astro';
 import type { Obra } from '../lib/obras';
-import { HUECO, anchoTotal, estadoCorto, imagenTarjeta, tecnicaYMedidas } from '../lib/obras';
+import { estadoCorto, imagenTarjeta, paraMenores, tecnicaYMedidas } from '../lib/obras';
 import { VISTA_PREVIA } from '../lib/site';
 
 interface Props { obra: Obra; sizes?: string; prioridad?: boolean; nivel?: 'h2' | 'h3' }
-const { obra, sizes = '(min-width: 72rem) 24rem, (min-width: 40rem) 46vw, 34vw', prioridad = false, nivel = 'h3' } = Astro.props;
+const { obra, sizes = '(min-width: 72rem) 18rem, (min-width: 48rem) 31vw, 47vw', prioridad = false, nivel = 'h3' } = Astro.props;
 const img = imagenTarjeta(obra);
-const estado = estadoCorto(obra);
+// Al pasar el ratón se ve otra foto del mismo cuadro, un detalle o el cuadro colgado. Solo en pantallas con ratón,
+// y nunca en piezas para un niño, porque en alguna foto se lee el nombre que lleva.
+const otra = paraMenores(obra) ? undefined
+  : obra.imagenes.find((i) => i !== img && (i.tipo === 'detalle' || i.tipo === 'pared')) ?? obra.imagenes.find((i) => i !== img);
+// En la tarjeta solo se dice el estado si se puede comprar o está apartada. El resto está en la ficha.
+const estado = obra.estado === 'disponible' || obra.estado === 'reservada' ? estadoCorto(obra) : null;
 const Titulo = nivel;
-const m = obra.soporte === 'lienzo' ? obra.medidas : null;
-const total = m ? anchoTotal(m) : 0;
-// El icono es el cuadro a escala sobre un sofá de 200 cm (la línea de abajo mide lo que el sofá).
-const lienzo = 200;
 ---
 <article class="tarjeta">
   <a class="foto" href={`/obra/${obra.slug}/`} tabindex="-1" aria-hidden="true">
     <Imagen src={img.src} alt="" sizes={sizes} prioridad={prioridad} maximo={960} />
+    {otra && <span class="otra"><Imagen src={otra.src} alt="" sizes={sizes} maximo={960} /></span>}
   </a>
   <div class="texto">
-    <div>
-      <Titulo class="titulo"><a href={`/obra/${obra.slug}/`}>{obra.titulo}</a></Titulo>
-      <p class="nota cifras">{tecnicaYMedidas(obra)}</p>
-      <p class="nota">{[obra.anio, estado].filter(Boolean).join('. ')}</p>
-      {VISTA_PREVIA && obra.provisional && <p class="nota provisional">Título provisional</p>}
-    </div>
-    {m && (
-      <svg class="mini" viewBox={`0 0 ${lienzo} 100`} width="52" height="26" aria-hidden="true" focusable="false">
-        <line x1="0" y1="99" x2={lienzo} y2="99" />
-        {Array.from({ length: m.paneles }, (_, i) => (
-          <rect x={(lienzo - total) / 2 + i * (m.ancho + HUECO)} y={92 - m.alto} width={m.ancho} height={m.alto} />
-        ))}
-      </svg>
-    )}
+    <Titulo class="titulo"><a href={`/obra/${obra.slug}/`}>{obra.titulo}</a></Titulo>
+    <p class="nota cifras">{tecnicaYMedidas(obra)}{estado && `. ${estado}`}</p>
+    {VISTA_PREVIA && obra.provisional && <p class="nota provisional">Título provisional</p>}
   </div>
 </article>
 
 <style>
-  .foto { display: block; background: var(--niebla-2); align-self: end; }
-  .foto :global(img) { width: 100%; height: auto; }
-  .texto { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
-  .titulo { font-size: var(--t-20); font-variation-settings: 'opsz' 24; font-weight: 440; line-height: 1.25; letter-spacing: 0; margin-bottom: 0.25rem; }
+  /* Todas las fotos con la misma proporción, recortadas por el centro, como en la pared de una sala. */
+  .foto { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--niebla-2); }
+  .foto :global(picture), .foto :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .otra { position: absolute; inset: 0; opacity: 0; transition: opacity 0.35s ease; }
+  @media (hover: hover) and (pointer: fine) {
+    .tarjeta:hover .otra, .tarjeta:focus-within .otra { opacity: 1; }
+  }
+  /* Sin ratón no se usa, y así el móvil ni siquiera la descarga. */
+  @media (hover: none), (pointer: coarse) { .otra { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .otra { transition: none; } }
+  .texto { display: grid; gap: 0.15rem; }
+  .titulo { font-size: var(--t-15); font-weight: 500; line-height: 1.35; letter-spacing: 0; }
   .titulo a { color: var(--noche); text-decoration: none; }
   .titulo a:hover { color: var(--poso); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  .texto :global(.nota) { font-size: var(--t-13); line-height: 1.4; }
   .provisional { color: var(--poso); }
-  .mini { flex: none; margin-top: 0.35rem; overflow: visible; }
-  .mini rect { fill: var(--pizarra); }
-  .mini line { stroke: var(--bruma); stroke-width: 3; }
-  @media (max-width: 39.99rem) {
-    .titulo { font-size: var(--t-17); line-height: 1.25; }
-    .texto :global(.nota) { font-size: var(--t-13); }
-    .mini { display: none; }
-  }
 </style>

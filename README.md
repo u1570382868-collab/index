@@ -142,6 +142,17 @@ Cuando Carmen tenga los archivos del móvil o fotos nuevas, se sustituyen con el
 
 Es la C y el punto de la firma de Carmen, sacados de su firma en “Orilla viva”. En Google y en la pestaña del navegador va en azul sin fondo, y en el móvil y en los perfiles, en crema sobre azul. En la web sale junto al nombre en la cabecera y encima del nombre en el pie (`src/components/Firma.astro`). Las versiones, los colores y qué hacer si se cambia están en `marca/LEEME.md`.
 
+## El estilo
+
+Desde el 29 de noviembre de 2026 la web tiene estilo de galería, el que pidió Pelayo tomando como referencia la web de otra artista, sin copiar de ella ni textos ni fotos ni código.
+
+- Una sola letra, Hanken Grotesk. Fina y grande en los títulos, y en mayúsculas pequeñas y espaciadas en el menú, los botones y los rótulos de sección, que van sobre un filete fino.
+- Fondo claro y liso (`--niebla`), texto casi negro y los colores de sus cuadros solo en detalles. Están en `src/styles/base.css`.
+- Todas las fotos de una rejilla con la misma proporción, 4 de ancho por 5 de alto, recortadas por el centro. Con ratón, al pasar por encima se ve un detalle o el cuadro colgado, salvo en las piezas para un niño.
+- En la cabecera el nombre va centrado con la C de la firma. En el móvil el menú se abre con el botón de tres rayas.
+- La portada es un tríptico a sangre, con la textura de cerca, el vídeo de Carmen pintando y un cuadro visto de lado. En el móvil van las dos primeras. El vídeo se mueve solo, sin sonido, cuando termina de cargar la página y mientras se ve, salvo si el sistema pide menos movimiento o el móvil va en ahorro de datos, y siempre tiene un botón para pararlo.
+- En la ficha, el título de la obra va en cursiva y debajo la cartela con el año, la técnica y las medidas, como en un museo.
+
 ## Normas de la casa
 
 1. Ningún dato entra en una ficha si Carmen no lo ha escrito o confirmado. Lo que falta se deja vacío.

@@ -193,7 +193,7 @@ const mini = (o: ObraConPared) => {
 
   .importe { display: grid; grid-template-columns: 3rem minmax(0, 1fr) 3rem; max-width: 18rem; }
   .importe input, .importe output {
-    font: inherit; font-family: var(--serif); font-variation-settings: 'opsz' 36; font-size: var(--t-20); text-align: center;
+    font: inherit; font-size: var(--t-20); text-align: center;
     font-variant-numeric: lining-nums tabular-nums; border: 1px solid var(--bruma); border-inline: 0; padding: 0.4rem 0.3rem; min-height: 3rem;
     background: var(--papel); color: var(--noche); display: flex; align-items: center; justify-content: center; line-height: 1.2;
   }
@@ -221,7 +221,7 @@ const mini = (o: ObraConPared) => {
   .op:has(input:focus-visible) { outline: 2px solid var(--poso); outline-offset: 2px; }
   .mini { display: flex; align-items: flex-end; justify-content: center; height: 64px; margin-bottom: 0.2rem; }
   .mini img { display: block; flex: none; max-width: none; box-shadow: 0 1px 2px color-mix(in srgb, var(--noche) 25%, transparent); }
-  .op-t { font-family: var(--serif); font-variation-settings: 'opsz' 24; font-size: var(--t-15); line-height: 1.25; }
+  .op-t { font-size: var(--t-15); line-height: 1.25; }
   .op-m { font-size: var(--t-13); color: var(--tenue); line-height: 1.35; font-variant-numeric: tabular-nums; }
   @media (min-width: 60rem) {
     .lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); align-items: stretch; overflow-x: visible; overflow-y: auto; max-height: 27rem; scroll-snap-type: none; }

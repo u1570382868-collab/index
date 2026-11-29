@@ -115,8 +115,9 @@ const pared = enPared(obra.slug) ? `/encargos/en-tu-pared/?obra=${obra.slug}` : 
 
   <article class="contenedor ficha">
     <header class="titulo">
-      <p class="nota cifras ref">{obra.referencia}</p>
       <h1>{obra.titulo}</h1>
+      {/* La cartela, como la que acompaña a un cuadro en una sala: año, técnica y medidas. */}
+      <p class="cartela cifras">{obra.anio}<br />{textoTecnica(obra)}{medidas && <><br />{medidas}</>}</p>
     </header>
 
     <figure class="principal">
@@ -131,14 +132,12 @@ const pared = enPared(obra.slug) ? `/encargos/en-tu-pared/?obra=${obra.slug}` : 
       {obra.historia && <div class="historia">{obra.historia.split('\n').map((p) => <p>{p}</p>)}</div>}
 
       <dl class="datos">
-        <dt>Año</dt><dd>{obra.anio}</dd>
-        <dt>Técnica</dt><dd>{textoTecnica(obra)}</dd>
-        {medidas && <><dt>Medidas</dt><dd>{medidas}</dd></>}
         {esLienzo && <><dt>Formato</dt><dd>{conjunto ? <a href={conjunto}>{textoFormato(obra)}</a> : textoFormato(obra)}</dd></>}
         {obra.lugar && <><dt>Lugar</dt><dd>{obra.lugar}</dd></>}
         {obra.ocasion && <><dt>Ocasión</dt><dd>{obra.ocasion}</dd></>}
         {estado && <><dt>Estado</dt><dd>{estado}</dd></>}
         {obra.estado === 'disponible' && obra.precio && <><dt>Precio</dt><dd>{obra.precio.toLocaleString('es-ES')} €, IVA incluido</dd></>}
+        <dt>Referencia</dt><dd>{obra.referencia}</dd>
       </dl>
 
       {subasta && (
@@ -191,10 +190,10 @@ const pared = enPared(obra.slug) ? `/encargos/en-tu-pared/?obra=${obra.slug}` : 
   </article>
 
   {obra.medidas && esLienzo && (
-    <section class="banda seccion-s">
-      <div class="contenedor escala-rej">
+    <section class="contenedor seccion-s" aria-labelledby="t-ocupa">
+      <div class="cabecera-seccion"><h2 id="t-ocupa">Cuánto ocupa</h2></div>
+      <div class="escala-rej">
         <div>
-          <h2>Cuánto ocupa</h2>
           <p class="espacio">
             {obra.medidas.paneles > 1
               ? `Son ${enLetras(obra.medidas.paneles)} lienzos de ${obra.medidas.ancho} × ${obra.medidas.alto} cm. Colgados en fila, con ${HUECO} cm entre ellos, ocupan ${anchoTotal(obra.medidas)} cm de pared.`
@@ -213,9 +212,9 @@ const pared = enPared(obra.slug) ? `/encargos/en-tu-pared/?obra=${obra.slug}` : 
 
   {relacionadas.length > 0 && (
     <section class="contenedor seccion-s">
-      <h2 class="otras">{esBoda ? 'Más papelería' : esLienzo ? 'Otros cuadros' : 'Más acuarela y papel'}</h2>
-      <div class="rejilla">
-        {relacionadas.map((o) => <ObraTarjeta obra={o} />)}
+      <h2 class="titulo-seccion">{esBoda ? 'Más papelería' : esLienzo ? 'Otros cuadros' : 'Más acuarela y papel'}</h2>
+      <div class="rejilla tres">
+        {relacionadas.map((o) => <ObraTarjeta obra={o} sizes="(min-width: 72rem) 25rem, (min-width: 48rem) 31vw, 47vw" />)}
       </div>
       <p class="volver">
         {coleccion && <a class="enlace-fuerte" href={`/${coleccion.slug}/`}>Ver {coleccion.h1.toLowerCase()}</a>}
@@ -271,26 +270,26 @@ const pared = enPared(obra.slug) ? `/encargos/en-tu-pared/?obra=${obra.slug}` : 
   .mas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; align-items: start; }
   .mas.impar figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
   @media (max-width: 30rem) { .mas { grid-template-columns: 1fr; } }
-  .ref { letter-spacing: 0.04em; margin-bottom: 0.5rem; }
-  h1 { font-size: var(--t-64); }
+  /* El título de la obra va en cursiva, como en las cartelas de un museo. */
+  h1 { font-size: var(--t-44); font-style: italic; font-weight: 300; line-height: 1.12; }
+  .cartela { margin-top: 0.9rem; font-size: var(--t-24); font-weight: 300; line-height: 1.45; }
   .historia { font-size: var(--t-20); line-height: 1.5; max-width: 34rem; }
   .en-diario { border-top: 1px solid var(--linea); padding-top: 0.9rem; display: grid; gap: 0.2rem; }
-  .en-diario a { display: inline-block; padding-block: 0.35rem; color: var(--noche); font-family: var(--serif); font-variation-settings: 'opsz' 30; font-size: var(--t-20); line-height: 1.25; }
+  .en-diario a { display: inline-block; padding-block: 0.35rem; color: var(--noche); font-size: var(--t-20); line-height: 1.25; }
   .en-diario a:hover { color: var(--poso); }
   .en-subasta { display: grid; gap: 0.9rem; padding-block: 1.1rem; border-top: 1px solid var(--noche); border-bottom: 1px solid var(--noche); }
   .en-subasta p + p { margin-top: 0; }
   .escala-rej { display: grid; gap: 2rem; align-items: center; }
   @media (min-width: 56rem) { .escala-rej { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 4rem; } }
-  .espacio { margin-top: 1rem; max-width: 30rem; }
+  .espacio { max-width: 30rem; }
+  .espacio + .espacio { margin-top: 1rem; }
   .enlaces-escala { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
-  .otras { margin-bottom: 2rem; }
   .volver { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin-top: 2.5rem; }
   /* Paso a la ficha anterior y a la siguiente, en el orden del catálogo. */
-  .banda + .paso { margin-top: var(--aire-s); }
   .paso-rej { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; border-top: 1px solid var(--noche); }
   .paso a { display: grid; gap: 0.2rem; align-content: start; padding-block: 1.1rem 0.5rem; color: var(--noche); text-decoration: none; }
   .paso .sig { grid-column: 2; justify-items: end; text-align: right; }
-  .paso .t { font-family: var(--serif); font-variation-settings: 'opsz' 30; font-size: var(--t-24); line-height: 1.2; text-wrap: balance; }
+  .paso .t { font-size: var(--t-24); line-height: 1.2; text-wrap: balance; }
   .paso a:hover .t { color: var(--poso); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
   @media (max-width: 39.99rem) {
     .paso-rej { grid-template-columns: 1fr; }

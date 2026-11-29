@@ -11,35 +11,38 @@ import SubastaTarjeta from '../components/SubastaTarjeta.astro';
 import { vivas } from '../lib/subastas';
 import { notas } from '../lib/diario';
 import { dePortada, existe, fotoDe, lienzos } from '../lib/obras';
-import { MENSAJES, SITE, wa } from '../lib/site';
+import { MENSAJES, wa } from '../lib/site';
 import { PRECIO_DESDE, TALLER } from '../content/talleres';
 import retrato from '../assets/carmen/carmen-paleta-estudio.jpg';
 import poster from '../assets/carmen/video-poster.jpg';
 import conPaleta from '../assets/carmen/carmen-paleta-selfi.jpg';
 
-const heroe = fotoDe('reflejos-del-atardecer', 1);
-const textura = fotoDe('cdr-2024-01', 3);
+// La portada es un tríptico, como los que pinta Carmen: la materia, su mano y un cuadro ya colgado.
+// En el móvil caben dos tablas, la textura y el vídeo.
+const materia = fotoDe('tres-piezas-para-un-cafe-de-madrid', 5);
+const colgado = fotoDe('playa-de-zarautz', 2);
+const espuma = fotoDe('cdr-2024-01', 3);
 const recientes = dePortada().length >= 3 ? dePortada() : lienzos.slice(0, 6);
-const posterVideo = await getImage({ src: poster, width: Math.min(poster.width, 720), format: 'webp', quality: 80 });
+const posterVideo = await getImage({ src: poster, width: poster.width, format: 'webp', quality: 80 });
 
 const puertas = [
   {
-    href: '/encargos/', titulo: 'Un cuadro de tu lugar', enlace: 'Cuadros por encargo',
-    texto: 'Puede ser una playa, una montaña o el sitio donde os prometisteis, pintado con textura para tu casa o para regalar.',
-    foto: fotoDe('santuario-de-santo-andre-de-teixido', 1),
+    href: '/encargos/', titulo: 'Cuadros por encargo',
+    texto: 'Te pinto con textura la playa, la montaña o el sitio donde os prometisteis, para tu casa o para regalar.',
+    foto: fotoDe('cielo-abierto', 3),
   },
   {
-    href: '/bodas/', titulo: 'Vuestra boda en acuarela', enlace: 'Papelería de boda',
+    href: '/bodas/', titulo: 'Papelería de boda',
     texto: 'Pinto la iglesia y los lugares de vuestra boda para la invitación, los meseros y los recordatorios.',
     foto: fotoDe('invitacion-iglesia-prioral', 1),
   },
   {
-    href: '/acuarelas/', titulo: 'Una acuarela para regalar', enlace: 'Acuarelas',
+    href: '/acuarelas/', titulo: 'Acuarelas',
     texto: 'Una ciudad, una fachada o una playa pintada sobre papel, que te puedo entregar ya enmarcada.',
     foto: fotoDe('playa-de-covas-viveiro', 2),
   },
   {
-    href: '/talleres/', titulo: 'Un taller en tu casa', enlace: 'Talleres de pintura',
+    href: '/talleres/', titulo: 'Talleres de pintura',
     texto: `Voy a tu casa, en Madrid, con todo el material, y pintáis en grupo ${TALLER.duracion} en un cumpleaños, una despedida o una tarde con amigos. Cuesta ${PRECIO_DESDE}.`,
     foto: { src: conPaleta },
   },
@@ -56,26 +59,36 @@ const formatos = [
   titulo="Carmen del Río | Cuadros con textura y acuarelas por encargo en Madrid"
   descripcion="Soy Carmen del Río y pinto por encargo cuadros con textura, marinas y acuarelas para bodas. Cuéntame qué lugar quieres y te lo pinto a mano en Madrid."
 >
-  <section class="contenedor portada">
-    <div class="portada-texto">
-      <h1>Cuadros con textura y acuarelas de tu lugar favorito</h1>
-      <p class="entradilla">Me cuentas qué sitio quieres tener en casa y yo lo pinto a mano en Madrid, en lienzo con textura o en acuarela.</p>
-      <div class="botones">
-        <a class="boton" href={wa(MENSAJES.lugar)} rel="noopener" data-wa="portada">Cuéntame tu lugar</a>
-        <a class="boton linea" href="/obra/">Ver la obra</a>
-      </div>
-      <p class="nota">Tengo los encargos abiertos. El botón abre WhatsApp y te contesto yo.</p>
+  <div class="portada">
+    <div class="tabla tabla-materia">
+      <Imagen src={materia.src} alt={materia.alt} sizes="(min-width: 56rem) 36vw, 50vw" prioridad maximo={1440} />
     </div>
-    <figure class="portada-foto">
-      <Imagen src={heroe.src} alt={heroe.alt} sizes="(min-width: 60rem) 40vw, 66vw" prioridad />
-      <figcaption class="nota">
-        Con {existe('reflejos-del-atardecer') ? <a href="/obra/reflejos-del-atardecer/">“Reflejos del atardecer”</a> : '“Reflejos del atardecer”'}, de 100 × 80 cm.
-      </figcaption>
+    <figure class="tabla tabla-video">
+      <video muted loop playsinline preload="none" poster={posterVideo.src} width={poster.width} height={poster.height} data-video>
+        <source src="/video/carmen-pintando.mp4" type="video/mp4" />
+      </video>
+      <button class="pausa" type="button" hidden data-pausa>
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path class="i-parar" d="M4 3h3v10H4zM9 3h3v10H9z" /><path class="i-ver" d="M5 2.5l8.5 5.5L5 13.5z" /></svg>
+        <span class="oculto-visual" data-etiqueta>Ver el vídeo</span>
+      </button>
+      <figcaption class="oculto-visual">Vídeo sin sonido de Carmen pintando unas montañas nevadas en su estudio.</figcaption>
     </figure>
+    <div class="tabla tabla-colgado">
+      <Imagen src={colgado.src} alt="El cuadro “Playa de Zarautz” visto de lado, donde se aprecia el relieve de la espuma" sizes="36vw" maximo={1440} />
+    </div>
+    <a class="portada-boton" href={wa(MENSAJES.lugar)} rel="noopener" data-wa="portada">Cuéntame tu lugar</a>
+  </div>
+
+  <section class="contenedor presentacion" aria-labelledby="t-portada">
+    <h1 id="t-portada">Cuadros con textura y acuarelas de tu lugar favorito</h1>
+    <div class="presentacion-texto">
+      <p class="entradilla">Me cuentas qué sitio quieres tener en casa y yo lo pinto a mano en Madrid, en lienzo con textura o en acuarela.</p>
+      <p class="nota">Tengo los encargos abiertos. <a href={wa(MENSAJES.lugar)} rel="noopener" data-wa="portada-texto">Escríbeme por WhatsApp</a> y te contesto yo.</p>
+    </div>
   </section>
 
   {vivas.length > 0 && (
-  <section class="contenedor en-subasta" aria-labelledby="t-subasta">
+  <section class="contenedor seccion-s" aria-labelledby="t-subasta">
     <div class="cabecera-seccion">
       <h2 id="t-subasta">En subasta</h2>
       <a class="enlace-fuerte" href="/subastas/">Cómo funcionan las subastas</a>
@@ -84,35 +97,36 @@ const formatos = [
   </section>
   )}
 
-  <section class="contenedor seccion" aria-labelledby="t-puertas">
-    <h2 id="t-puertas" class="oculto-visual">Qué puedo pintarte</h2>
-    <ul class="puertas" role="list">
-      {puertas.map((p) => (
-        <li class="puerta">
-          <div class="puerta-foto"><Imagen src={p.foto.src} alt="" sizes="(min-width: 68rem) 22vw, (min-width: 40rem) 46vw, 7rem" maximo={960} /></div>
-          <h3><a href={p.href}>{p.titulo}</a></h3>
-          <p>{p.texto}</p>
-          <p class="puerta-enlace" aria-hidden="true">{p.enlace}</p>
-        </li>
-      ))}
-    </ul>
-    <p class="para-regalar">Si es para regalar, mira cómo se encarga un cuadro <a href="/encargos/regalo-de-boda/">para una boda</a> o <a href="/encargos/regalo-de-cumpleanos/">para un cumpleaños</a>. Y si quieres saber qué sitios he pintado ya, están todos <a href="/lugares/">en un mapa</a>.</p>
-  </section>
-
   {recientes.length > 0 && (
   <section class="contenedor seccion-s" aria-labelledby="t-recientes">
     <div class="cabecera-seccion">
       <h2 id="t-recientes">Últimos cuadros</h2>
       <a class="enlace-fuerte" href="/obra/">Ver toda la obra</a>
     </div>
-    <div class="rejilla">
-      {recientes.map((o) => <ObraTarjeta obra={o} />)}
+    <div class="rejilla tres">
+      {recientes.map((o) => <ObraTarjeta obra={o} sizes="(min-width: 72rem) 25rem, (min-width: 48rem) 31vw, 47vw" />)}
     </div>
   </section>
   )}
 
+  <section class="contenedor seccion-s" aria-labelledby="t-puertas">
+    <div class="cabecera-seccion">
+      <h2 id="t-puertas">Qué puedo pintarte</h2>
+    </div>
+    <ul class="puertas" role="list">
+      {puertas.map((p) => (
+        <li class="puerta">
+          <div class="puerta-foto"><Imagen src={p.foto.src} alt="" sizes="(min-width: 68rem) 18rem, (min-width: 48rem) 23vw, 47vw" maximo={960} /></div>
+          <h3><a href={p.href}>{p.titulo}</a></h3>
+          <p>{p.texto}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="para-regalar">Si es para regalar, mira cómo se encarga un cuadro <a href="/encargos/regalo-de-boda/">para una boda</a> o <a href="/encargos/regalo-de-cumpleanos/">para un cumpleaños</a>. Y si quieres saber qué sitios he pintado ya, están todos <a href="/lugares/">en un mapa</a>.</p>
+  </section>
+
   <section class="materia" aria-labelledby="t-materia">
-    <div class="materia-foto"><Imagen src={textura.src} alt={textura.alt} sizes="(min-width: 60rem) 100vw, 90vw" maximo={1440} /></div>
+    <div class="materia-foto"><Imagen src={espuma.src} alt={espuma.alt} sizes="100vw" maximo={1440} /></div>
     <div class="contenedor">
       <div class="materia-texto">
         <h2 id="t-materia">Harina, azúcar, sal y arena</h2>
@@ -123,46 +137,40 @@ const formatos = [
     </div>
   </section>
 
-  <section class="banda seccion" aria-labelledby="t-escala">
-    <div class="contenedor">
-      <div class="escala-cabeza">
-        <h2 id="t-escala">Cuánto ocupa un cuadro</h2>
-        <p>Aquí tienes cuatro medidas que ya he pintado, dibujadas a escala encima de un sofá de 200 cm. Si no sabes cuál te conviene, <a href="/encargos/que-medida-elegir/">prueba con el ancho de tu sofá</a>, <a href="/encargos/en-tu-pared/">cuelga uno en una foto de tu pared</a> o mándame la foto.</p>
-      </div>
-      <ul class="formatos" role="list">
-        {formatos.map((f) => (
-          <li>
-            <Escala ancho={f.ancho} alto={f.alto} paneles={f.paneles} titulo={f.obra} compacto />
-            <p class="formato-nombre cifras">{f.nombre}</p>
-            <p class="nota">{existe(f.slug) ? <a href={`/obra/${f.slug}/`}>{f.obra}</a> : f.obra}</p>
-          </li>
-        ))}
-      </ul>
+  <section class="contenedor seccion-s" aria-labelledby="t-escala">
+    <div class="cabecera-seccion">
+      <h2 id="t-escala">Cuánto ocupa un cuadro</h2>
     </div>
+    <p class="escala-intro">Aquí tienes cuatro medidas que ya he pintado, dibujadas a escala encima de un sofá de 200 cm. Si no sabes cuál te conviene, <a href="/encargos/que-medida-elegir/">prueba con el ancho de tu sofá</a>, <a href="/encargos/en-tu-pared/">cuelga uno en una foto de tu pared</a> o mándame la foto.</p>
+    <ul class="formatos" role="list">
+      {formatos.map((f) => (
+        <li>
+          <Escala ancho={f.ancho} alto={f.alto} paneles={f.paneles} titulo={f.obra} compacto />
+          <p class="formato-nombre cifras">{f.nombre}</p>
+          <p class="nota">{existe(f.slug) ? <a href={`/obra/${f.slug}/`}>{f.obra}</a> : f.obra}</p>
+        </li>
+      ))}
+    </ul>
   </section>
 
-  <section class="contenedor seccion" aria-labelledby="t-proceso">
+  <section class="contenedor seccion-s" aria-labelledby="t-proceso">
+    <div class="cabecera-seccion">
+      <h2 id="t-proceso">Cómo es un encargo</h2>
+      <a class="enlace-fuerte" href="/encargos/">Todo sobre los encargos</a>
+    </div>
     <div class="proceso">
+      <p class="proceso-intro">Casi todo lo que ves en esta web empezó con un mensaje.</p>
       <div>
-        <h2 id="t-proceso">Cómo es un encargo</h2>
-        <p class="proceso-intro">Casi todo lo que ves en esta web empezó con un mensaje.</p>
         <Pasos />
         <Pendiente titulo="Por confirmar en el proceso">
           <p>Señal y forma de pago, plazo habitual, envío o entrega en mano, y si enseñas fotos mientras pintas. También que sigues con los encargos abiertos, porque lo digo arriba, en la portada.</p>
         </Pendiente>
-        <p class="proceso-mas"><a class="enlace-fuerte" href="/encargos/">Todo sobre los encargos</a></p>
       </div>
-      <figure class="video">
-        <video controls preload="none" playsinline poster={posterVideo.src} width="404" height="714" aria-label="Vídeo de Carmen pintando en su estudio">
-          <source src="/video/carmen-pintando.mp4" type="video/mp4" />
-        </video>
-        <figcaption class="nota">Pintando en el estudio. El vídeo no tiene voz.</figcaption>
-      </figure>
     </div>
   </section>
 
   {notas.length > 0 && (
-  <section class="contenedor seccion-s diario" aria-labelledby="t-diario">
+  <section class="contenedor seccion-s" aria-labelledby="t-diario">
     <div class="cabecera-seccion">
       <h2 id="t-diario">Del diario</h2>
       <a class="enlace-fuerte" href="/diario/">Ver todas las notas</a>
@@ -179,20 +187,18 @@ const formatos = [
   </section>
   )}
 
-  <section class="seccion quien-franja" aria-labelledby="t-carmen">
-    <div class="contenedor quien">
-      <div class="quien-foto"><Imagen src={retrato} alt="Carmen del Río en su estudio, con la paleta en la mano, delante de un lienzo en el caballete" sizes="(min-width: 56rem) 30vw, 60vw" maximo={960} /></div>
-      <div class="quien-texto">
-        <h2 id="t-carmen" class="oculto-visual">Quién pinta</h2>
-        <blockquote>
-          <p>A veces cuesta entregar los cuadros, les cojo cariño.</p>
-        </blockquote>
-        <p>Soy Carmen del Río, pinto por encargo desde 2022 y firmo mis cuadros como C.delri. Estudié Arquitectura, y de ahí vienen el cuaderno de viajes y las acuarelas de iglesias y fachadas.</p>
-        <p><a class="enlace-fuerte" href="/sobre-carmen/">Sobre Carmen</a></p>
-        <Pendiente titulo="Por confirmar">
-          <p>La frase de arriba la escribiste en Instagram en mayo de 2026. Dime si prefieres otra, y confirma que puedo decir que estudiaste Arquitectura.</p>
-        </Pendiente>
-      </div>
+  <section class="contenedor seccion quien" aria-labelledby="t-carmen">
+    <div class="quien-foto"><Imagen src={retrato} alt="Carmen del Río en su estudio, con la paleta en la mano, delante de un lienzo en el caballete" sizes="(min-width: 56rem) 30vw, 60vw" maximo={960} /></div>
+    <div class="quien-texto">
+      <h2 id="t-carmen" class="rotulo">Quién pinta</h2>
+      <blockquote>
+        <p>A veces cuesta entregar los cuadros, les cojo cariño.</p>
+      </blockquote>
+      <p>Soy Carmen del Río, pinto por encargo desde 2022 y firmo mis cuadros como C.delri. Estudié Arquitectura, y de ahí vienen el cuaderno de viajes y las acuarelas de iglesias y fachadas.</p>
+      <p><a class="enlace-fuerte" href="/sobre-carmen/">Sobre Carmen</a></p>
+      <Pendiente titulo="Por confirmar">
+        <p>La frase de arriba la escribiste en Instagram en mayo de 2026. Dime si prefieres otra, y confirma que puedo decir que estudiaste Arquitectura.</p>
+      </Pendiente>
     </div>
   </section>
 
@@ -206,49 +212,101 @@ const formatos = [
   />
 </Base>
 
+<script>
+  // El vídeo de la portada se mueve solo, sin sonido, mientras está a la vista.
+  // No arranca si el sistema pide menos movimiento o si el móvil va en ahorro de datos, y siempre se puede parar.
+  const video = document.querySelector<HTMLVideoElement>('[data-video]');
+  const boton = document.querySelector<HTMLButtonElement>('[data-pausa]');
+  const etiqueta = boton?.querySelector('[data-etiqueta]');
+  if (video && boton && etiqueta) {
+    const conexion = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    let quieto = matchMedia('(prefers-reduced-motion: reduce)').matches || conexion?.saveData === true;
+    const pinta = () => {
+      const enMarcha = !video.paused;
+      boton.classList.toggle('en-marcha', enMarcha);
+      etiqueta.textContent = enMarcha ? 'Parar el vídeo' : 'Ver el vídeo';
+    };
+    const arranca = () => {
+      video.preload = 'auto';
+      video.play().catch(pinta);
+    };
+    boton.hidden = false;
+    boton.addEventListener('click', () => {
+      if (video.paused) { quieto = false; arranca(); }
+      else { quieto = true; video.pause(); }
+    });
+    video.addEventListener('play', pinta);
+    video.addEventListener('pause', pinta);
+    // Espera a que la página termine de cargar, para que el vídeo no le quite ancho de banda a las fotos.
+    const mira = () => new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !quieto) arranca();
+      else if (!e.isIntersecting && !video.paused) video.pause();
+    }, { threshold: 0.25 }).observe(video);
+    if (document.readyState === 'complete') mira(); else addEventListener('load', mira, { once: true });
+    pinta();
+  }
+</script>
+
 <style>
-  /* ---------- portada ---------- */
-  .portada { display: grid; gap: clamp(2rem, 1rem + 4vw, 4rem); padding-top: clamp(2rem, 1rem + 4vw, 4.5rem); align-items: end; }
-  @media (min-width: 60rem) { .portada { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
-  .portada-texto { display: grid; gap: 1.5rem; padding-bottom: clamp(0rem, 2vw, 2rem); }
-  .portada h1 { font-size: clamp(2.6rem, 1.1rem + 5.4vw, 5rem); line-height: 1.02; letter-spacing: -0.018em; }
-  .portada .entradilla { max-width: 34rem; }
-  .portada-foto :global(img) { width: 100%; height: auto; }
-  .portada-foto figcaption { margin-top: 0.6rem; }
+  /* ---------- portada en tríptico ---------- */
+  /* Tres tablas a sangre: la textura de cerca, el vídeo de Carmen pintando y un cuadro colgado.
+     La del vídeo tiene la proporción del vídeo, así que se ve nítido también en una pantalla grande. */
+  .portada {
+    --alto: clamp(22rem, calc(100svh - 12rem), 54rem);
+    position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); height: var(--alto); background: var(--niebla-2);
+  }
+  @media (min-width: 56rem) {
+    .portada { --alto: clamp(24rem, calc(100svh - 9.5rem), 54rem); grid-template-columns: minmax(0, 1fr) calc(var(--alto) * 404 / 714) minmax(0, 1fr); }
+  }
+  .tabla { position: relative; overflow: hidden; min-width: 0; }
+  .tabla :global(picture), .tabla :global(img), .tabla video { width: 100%; height: 100%; object-fit: cover; }
+  .tabla-video video { background: var(--niebla-2); }
+  .tabla-colgado { display: none; }
+  @media (min-width: 56rem) { .tabla-colgado { display: block; } }
+  .portada-boton {
+    position: absolute; left: 50%; bottom: clamp(1.25rem, 4vh, 2.5rem); transform: translateX(-50%);
+    display: inline-flex; align-items: center; min-height: 3rem; padding: 0.75rem 1.5rem; white-space: nowrap;
+    background: var(--niebla); color: var(--noche); border: 1px solid var(--niebla);
+    font-size: var(--rotulo); font-weight: 500; letter-spacing: var(--rotulo-espacio); text-transform: uppercase; text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .portada-boton:hover { background: var(--noche); border-color: var(--noche); color: var(--niebla); }
+  .portada-boton:focus-visible { outline: 2px solid var(--niebla); outline-offset: 3px; box-shadow: 0 0 0 5px var(--noche); }
+  .pausa {
+    position: absolute; top: 0.75rem; left: 0.75rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0;
+    background: var(--niebla); color: var(--noche); border: 1px solid var(--niebla); border-radius: 0; cursor: pointer;
+  }
+  .pausa[hidden] { display: none; }
+  .pausa:hover { background: var(--noche); border-color: var(--noche); color: var(--niebla); }
+  .pausa:focus-visible { outline: 2px solid var(--niebla); outline-offset: 3px; box-shadow: 0 0 0 5px var(--noche); }
+  .pausa path { fill: currentColor; }
+  .pausa .i-parar, .pausa.en-marcha .i-ver { display: none; }
+  .pausa.en-marcha .i-parar { display: inline; }
+  @media (prefers-reduced-motion: reduce) { .portada-boton { transition: none; } }
 
-  /* ---------- subasta en curso ---------- */
-  .en-subasta { padding-top: var(--aire-s); }
+  /* ---------- presentación ---------- */
+  .presentacion { display: grid; gap: 1.5rem; padding-top: clamp(2.5rem, 1.5rem + 4vw, 5rem); padding-bottom: var(--aire-s); }
+  @media (min-width: 60rem) { .presentacion { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(3rem, 6vw, 6rem); align-items: end; } }
+  .presentacion h1 { font-size: var(--t-84); line-height: 1.04; letter-spacing: -0.02em; max-width: 16ch; }
+  .presentacion-texto { display: grid; gap: 1rem; max-width: 30rem; }
 
-  /* ---------- tres puertas ---------- */
-  .puertas { display: grid; gap: clamp(2rem, 1rem + 3vw, 3rem); }
-  @media (min-width: 40rem) { .puertas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 68rem) { .puertas { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; } }
+  /* ---------- qué puedo pintarte ---------- */
+  .puertas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 0.75rem; }
+  @media (min-width: 48rem) { .puertas { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem 1.5rem; } }
   .puerta { position: relative; display: grid; gap: 0.6rem; align-content: start; }
-  .puerta-foto { aspect-ratio: 4 / 5; overflow: hidden; background: var(--niebla-2); margin-bottom: 0.6rem; }
+  .puerta-foto { aspect-ratio: 4 / 5; overflow: hidden; background: var(--niebla-2); margin-bottom: 0.25rem; }
   .puerta-foto :global(picture), .puerta-foto :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .puerta h3 { font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem); font-variation-settings: 'opsz' 72; font-weight: 380; line-height: 1.1; letter-spacing: -0.01em; }
+  .puerta h3 { font-size: var(--rotulo); font-weight: 500; line-height: 1.4; letter-spacing: var(--rotulo-espacio); text-transform: uppercase; }
   .puerta h3 a { color: var(--noche); text-decoration: none; }
   .puerta h3 a::after { content: ''; position: absolute; inset: 0; }
   .puerta h3 a:focus-visible { outline: none; }
   .puerta:has(a:focus-visible) { outline: 2px solid var(--poso); outline-offset: 6px; }
-  .puerta p { max-width: 24rem; }
-  .puerta-enlace { font-weight: 520; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; margin-top: 0.2rem; }
-  .puerta:hover .puerta-enlace, .puerta:hover h3 a { color: var(--poso); }
-  .para-regalar { margin-top: clamp(1.5rem, 1rem + 2vw, 2.5rem); font-size: var(--t-20); max-width: 40rem; }
-  @media (max-width: 39.99rem) {
-    .puertas { gap: 0; }
-    .puerta { grid-template-columns: 6.75rem minmax(0, 1fr); column-gap: 1rem; row-gap: 0.2rem; padding-block: 1.1rem; border-top: 1px solid var(--linea); }
-    .puerta:last-child { border-bottom: 1px solid var(--linea); }
-    .puerta-foto { grid-row: 1 / span 3; margin: 0; align-self: start; }
-    .puerta h3 { font-size: 1.35rem; }
-    .puerta p { font-size: var(--t-15); line-height: 1.45; }
-  }
-
-  /* ---------- obra reciente ---------- */
-  .cabecera-seccion { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.75rem 2rem; margin-bottom: 2.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--noche); }
+  .puerta:hover h3 a { color: var(--poso); text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
+  .puerta p { font-size: var(--t-15); line-height: 1.5; color: var(--tenue); max-width: 24rem; }
+  .para-regalar { margin-top: clamp(2rem, 1rem + 2vw, 3rem); max-width: 40rem; }
 
   /* ---------- materia ---------- */
-  .materia { position: relative; margin-top: var(--aire-s); padding-block: clamp(3rem, 2rem + 8vw, 9rem); display: grid; }
+  .materia { position: relative; margin-block: var(--aire-s); padding-block: clamp(3rem, 2rem + 8vw, 9rem); display: grid; }
   .materia-foto { position: absolute; inset: 0; overflow: hidden; }
   .materia-foto :global(picture), .materia-foto :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .materia .contenedor { position: relative; }
@@ -257,43 +315,36 @@ const formatos = [
   .materia-texto p + p { margin-top: 0; }
 
   /* ---------- a escala ---------- */
-  .escala-cabeza { display: grid; gap: 1rem; margin-bottom: 3rem; }
-  @media (min-width: 56rem) { .escala-cabeza { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; align-items: end; } }
-  .escala-cabeza p { max-width: 30rem; }
+  .escala-intro { max-width: 40rem; margin-bottom: 2.5rem; }
   .formatos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1.5rem; align-items: start; }
   @media (min-width: 56rem) { .formatos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem; } }
-  .formato-nombre { font-family: var(--serif); font-variation-settings: 'opsz' 30; font-size: var(--t-20); margin-top: 0.9rem; }
+  .formato-nombre { font-size: var(--t-20); font-weight: 300; margin-top: 0.9rem; }
   .formatos .nota a { color: var(--tenue); }
   .formatos .nota a:hover { color: var(--poso); }
 
   /* ---------- proceso ---------- */
-  .proceso { display: grid; gap: 3rem; align-items: start; }
-  @media (min-width: 56rem) { .proceso { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(3rem, 6vw, 6rem); } }
-  .proceso-intro { font-size: var(--t-20); margin: 1rem 0 2rem; max-width: 30rem; }
+  .proceso { display: grid; gap: 2rem; align-items: start; }
+  @media (min-width: 56rem) { .proceso { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(3rem, 6vw, 6rem); } }
+  .proceso-intro { font-size: var(--t-32); font-weight: 300; line-height: 1.3; max-width: 18ch; text-wrap: balance; }
   .proceso :global(.pendiente) { margin-top: 1.5rem; }
-  .proceso-mas { margin-top: 2rem; }
-  .video { max-width: 22rem; justify-self: center; width: 100%; }
-  .video video { width: 100%; height: auto; background: var(--noche); }
-  .video figcaption { margin-top: 0.6rem; }
 
   /* ---------- diario ---------- */
-  .diario { padding-bottom: var(--aire); }
   .notas { display: grid; gap: 2rem clamp(1.5rem, 1rem + 3vw, 3.5rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
   .notas li { display: grid; gap: 0.5rem; align-content: start; }
-  .notas h3 { font-size: var(--t-24); line-height: 1.2; }
+  .notas h3 { font-size: var(--t-24); line-height: 1.25; }
   .notas h3 a { color: var(--noche); text-decoration: none; }
   .notas h3 a:hover { color: var(--poso); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
   .notas p + p { margin-top: 0; }
 
-  /* ---------- quien ---------- */
+  /* ---------- quién pinta ---------- */
   .quien { display: grid; gap: 2.5rem; align-items: center; }
   @media (min-width: 56rem) { .quien { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(3rem, 7vw, 7rem); } }
   .quien-foto { max-width: 26rem; }
   .quien-foto :global(img) { width: 100%; height: auto; }
   .quien-texto { display: grid; gap: 1.5rem; }
-  blockquote p { font-family: var(--serif); font-variation-settings: 'opsz' 144; font-weight: 340; font-size: var(--t-64); line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance; }
-  .quien-texto > p { max-width: 34rem; font-size: var(--t-20); line-height: 1.5; }
+  .quien-texto .rotulo { color: var(--tenue); }
+  blockquote p { font-weight: 300; font-size: var(--t-64); line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance; }
+  .quien-texto > p { max-width: 34rem; font-size: var(--t-20); line-height: 1.55; }
   .quien-texto > p + p { margin-top: 0; }
-  .quien-franja { border-top: 1px solid var(--linea); }
   .quien :global(.pendiente) { max-width: 34rem; }
 </style>

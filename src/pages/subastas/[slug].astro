@@ -308,8 +308,8 @@ const evento = {
   .marcador > div { padding: 1.1rem 0 1.2rem; display: grid; gap: 0.3rem; align-content: start; }
   .marcador > div + div { border-left: 1px solid var(--linea); padding-left: clamp(1rem, 0.5rem + 2vw, 1.75rem); }
   .rot { font-size: var(--t-15); color: var(--tenue); }
-  .cifra { font-family: var(--serif); font-variation-settings: 'opsz' 144; font-weight: 360; font-size: clamp(2.75rem, 1.6rem + 4.4vw, 4.25rem); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
-  .fecha { font-family: var(--serif); font-variation-settings: 'opsz' 36; font-size: var(--t-24); line-height: 1.2; }
+  .cifra { font-weight: 300; font-size: clamp(2.75rem, 1.6rem + 4.4vw, 4.25rem); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
+  .fecha { font-size: var(--t-24); line-height: 1.2; }
   .fecha::first-letter { text-transform: uppercase; }
   .marcador p + p { margin-top: 0; }
   .cuenta { font-size: var(--t-15); font-weight: 600; font-variant-numeric: tabular-nums lining-nums; }
@@ -321,7 +321,7 @@ const evento = {
 
   .pujar { display: grid; gap: 1.1rem; }
   .importe { display: grid; grid-template-columns: 3rem minmax(0, 1fr) 3rem; max-width: 18rem; }
-  .importe input { text-align: center; font-family: var(--serif); font-variation-settings: 'opsz' 36; font-size: var(--t-24); font-variant-numeric: lining-nums tabular-nums; border-inline: 0; padding-block: 0.4rem; }
+  .importe input { text-align: center; font-size: var(--t-24); font-variant-numeric: lining-nums tabular-nums; border-inline: 0; padding-block: 0.4rem; }
   .importe button { font: inherit; font-size: var(--t-24); line-height: 1; min-height: 3rem; background: var(--papel); color: var(--noche); border: 1px solid var(--bruma); border-radius: 0; cursor: pointer; }
   .importe button:hover { background: var(--noche); color: var(--niebla); border-color: var(--noche); }
   .pujar #nombre { max-width: 18rem; }
@@ -339,7 +339,7 @@ const evento = {
   .pujas { width: 100%; border-collapse: collapse; border-top: 1px solid var(--noche); }
   .pujas th { text-align: left; font-size: var(--t-15); font-weight: 400; color: var(--tenue); padding: 0.6rem 0.75rem 0.6rem 0; border-bottom: 1px solid var(--linea); }
   .pujas td { padding: 0.7rem 0.75rem 0.7rem 0; border-bottom: 1px solid var(--linea); }
-  .pujas td:first-child { font-family: var(--serif); font-variation-settings: 'opsz' 30; font-size: var(--t-20); font-variant-numeric: lining-nums tabular-nums; }
+  .pujas td:first-child { font-size: var(--t-20); font-variant-numeric: lining-nums tabular-nums; }
   .pujas .primera td:first-child { font-size: var(--t-32); line-height: 1.1; }
   .pujas td:last-child, .pujas th:last-child { text-align: right; padding-right: 0; color: var(--tenue); }
 

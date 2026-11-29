@@ -54,7 +54,7 @@ const jsonld = [{
     <Migas migas={migas} />
     <h1>Papelería de boda en acuarela</h1>
     <p class="entradilla medio">Pinto a mano la iglesia y los lugares de vuestra boda. Con esas acuarelas se hacen la invitación, los meseros y los recordatorios.</p>
-    <nav aria-label="En esta página" class="indice">
+    <nav aria-label="En esta página" class="indice-salas">
       <ul role="list">
         <li><a href="#invitaciones">Invitaciones</a></li>
         <li><a href="#meseros">Meseros y seating plan</a></li>
@@ -153,9 +153,6 @@ const jsonld = [{
 </Base>
 
 <style>
-  .indice ul { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .indice a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 1rem; border: 1px solid var(--bruma); color: var(--noche); text-decoration: none; font-size: var(--t-15); }
-  .indice a:hover { background: var(--noche); border-color: var(--noche); color: var(--niebla); }
   .bloque { display: grid; gap: clamp(2rem, 1rem + 4vw, 5rem); align-items: start; scroll-margin-top: 1rem; }
   @media (min-width: 60rem) {
     .bloque { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
