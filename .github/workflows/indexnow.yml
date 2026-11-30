@@ -32,4 +32,10 @@ jobs:
           git fetch -q --depth 2 "https://x-access-token:${TOKEN}@github.com/${REPO}.git" "${SHA}"
           git checkout -q FETCH_HEAD
       - name: Avisar de las páginas que han cambiado
-        run: node scripts/indexnow.mjs --cambios
+        run: |
+          # Un commit que solo apunta huellas (huellas.yml) no cambia ninguna página, y del cambio ya se avisó al publicarlo.
+          if [ "$(git diff --name-only HEAD^ HEAD 2>/dev/null)" = "src/data/huellas.json" ]; then
+            echo "Solo se han apuntado huellas, no hay nada nuevo de lo que avisar."
+            exit 0
+          fi
+          node scripts/indexnow.mjs --cambios

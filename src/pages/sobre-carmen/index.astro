@@ -8,6 +8,8 @@ import { fotoDe, obras } from '../../lib/obras';
 import { MENSAJES, SITE, enumera, wa } from '../../lib/site';
 import { LUGARES, ZONAS } from '../../content/lugares';
 import { cambio } from '../../lib/fechas';
+import { sobreCarmen as t } from '../../lib/textos';
+import { parrafos } from '../../lib/texto';
 import selfi from '../../assets/carmen/carmen-paleta-selfi.jpg';
 import estudio from '../../assets/carmen/estudio-lienzos.jpg';
 import pinceles from '../../assets/carmen/pinceles-al-sol.jpg';
@@ -15,6 +17,14 @@ import paleta from '../../assets/carmen/paleta.jpg';
 import firma from '../../assets/carmen/firma.webp';
 
 const migas = [{ nombre: 'Sobre Carmen', href: '/sobre-carmen/' }];
+// Los textos los cambia Carmen desde el panel de textos (src/content/textos/sobre-carmen.json). Cada línea es un párrafo.
+const comienzos = parrafos(t.comienzos.texto);
+const loQuePinto = parrafos(t.loQuePinto.texto);
+const arquitecta = parrafos(t.arquitecta.texto);
+const antesDeLaFirma = parrafos(t.comoPinto.antesDeLaFirma);
+const despuesDeLaFirma = parrafos(t.comoPinto.despuesDeLaFirma);
+const talleres = parrafos(t.talleres.texto);
+const dondeEncontrarme = parrafos(t.dondeEncontrarme.texto);
 const retrato = fotoDe('reflejos-del-atardecer', 3);
 const conLienzo = fotoDe('santuario-de-santo-andre-de-teixido', 3);
 const mesa = fotoDe('orilla-viva', 4);
@@ -41,19 +51,17 @@ const jsonld = [{ '@type': 'ProfilePage', '@id': `${url}#perfil`, url, name: 'So
       <figcaption class="nota">Con “Reflejos del atardecer”, 2025.</figcaption>
     </figure>
     <div class="prosa">
-      <p class="entradilla">Pinto en Madrid, casi siempre por encargo, y firmo como C.delri.</p>
+      <p class="entradilla">{t.entradilla}</p>
 
-      <h2>De la universidad al lienzo</h2>
-      <p>En marzo de 2022 escribí en Instagram que iba a dejar de usar la cuenta solo para los proyectos de la universidad. “Quiero que me sirva para compartir lo feliz que me hace el arte en todas sus formas”.</p>
-      <p>Dos días después subí un lienzo de 50 × 40 cm hecho con acrílico, harina y azúcar, y en junio entregué los primeros encargos, que fueron <a href="/dipticos-y-tripticos/">dípticos y trípticos</a> de mar y de desierto. Desde entonces, casi todo lo que pinto tiene dueño antes de empezar.</p>
+      <h2>{t.comienzos.titulo}</h2>
+      {comienzos.map((p) => <p>{p.map((x) => (x.href ? <a href={x.href} rel={x.externo ? 'noopener' : undefined}>{x.texto}</a> : x.texto))}</p>)}
       {encargos > 0 && <p>En esta web hay {encargos} de esos encargos, cada uno con su ficha.</p>}
 
-      <h2>Lo que pinto</h2>
-      <p>Lo que más he pintado es el mar del norte, en playas como Berria, Arnía, Zarautz, Andrín u Os Castelos. Después llegaron las montañas, las orillas africanas y, en 2026, tres piezas para una cafetería de Madrid.</p>
-      <p>Me encantan los encargos con significado, como el sitio donde una pareja se prometió, una familia entera esquiando con su perro o unos corzos para un amante del campo.</p>
+      <h2>{t.loQuePinto.titulo}</h2>
+      {loQuePinto.map((p) => <p>{p.map((x) => (x.href ? <a href={x.href} rel={x.externo ? 'noopener' : undefined}>{x.texto}</a> : x.texto))}</p>)}
 
-      <h2>Arquitecta</h2>
-      <p>Estudié Arquitectura, y de ahí vienen el cuaderno de viajes y las acuarelas de iglesias y fachadas que hoy van en invitaciones de boda.</p>
+      <h2>{t.arquitecta.titulo}</h2>
+      {arquitecta.map((p) => <p>{p.map((x) => (x.href ? <a href={x.href} rel={x.externo ? 'noopener' : undefined}>{x.texto}</a> : x.texto))}</p>)}
       <p><a class="enlace-fuerte" href={SITE.arquitectura} rel="noopener">Mi trabajo como arquitecta</a></p>
       <Pendiente titulo="Por confirmar">
         <p>Los datos de tu formación y sus fechas, cuándo empezaste a pintar, el primer encargo y por qué harina y sal. También vendría bien un retrato en el estudio que no sea un selfi.</p>
@@ -64,14 +72,13 @@ const jsonld = [{ '@type': 'ProfilePage', '@id': `${url}#perfil`, url, name: 'So
   <section class="contenedor seccion-s" aria-labelledby="t-como">
     <div class="panel como dos">
       <div class="prosa">
-        <h2 id="t-como" class="grande">Cómo pinto</h2>
-        <p>Pinto con acrílico y con cosas de la cocina, como harina, azúcar y sal gorda, y a veces también con arena o escayola. Nunca me canso de añadir capas.</p>
-        <p>Me gusta mucho pintar los bordes de los lienzos, porque así el cuadro se puede colgar sin marco. Todos llevan mi firma.</p>
+        <h2 id="t-como" class="grande">{t.comoPinto.titulo}</h2>
+        {antesDeLaFirma.map((p) => <p>{p.map((x) => (x.href ? <a href={x.href} rel={x.externo ? 'noopener' : undefined}>{x.texto}</a> : x.texto))}</p>)}
         <figure class="firma">
           <Imagen src={firma} alt="La firma “C.delri”, pintada en ocre claro sobre el azul de un cuadro" sizes="12rem" maximo={400} />
           <figcaption class="nota">La firma, en “Orilla viva”. De esa C sale el logo de la web.</figcaption>
         </figure>
-        <p>Pinto en casa, con un caballete, los lienzos apoyados en una balda y la paleta siempre a mano.</p>
+        {despuesDeLaFirma.map((p) => <p>{p.map((x) => (x.href ? <a href={x.href} rel={x.externo ? 'noopener' : undefined}>{x.texto}</a> : x.texto))}</p>)}
         <p><a class="enlace-fuerte" href="/cuadros-con-textura/">Ver cuadros con textura</a></p>
       </div>
       <div class="mosaico">
@@ -84,8 +91,8 @@ const jsonld = [{ '@type': 'ProfilePage', '@id': `${url}#perfil`, url, name: 'So
 
   <section class="contenedor seccion cita">
     <blockquote>
-      <p>A veces cuesta entregar los cuadros, les cojo cariño.</p>
-      <footer class="nota">Lo escribí en Instagram en mayo de 2026, cuando “Orilla viva” se iba a su nueva casa.</footer>
+      <p>{t.cita.frase}</p>
+      <footer class="nota">{t.cita.nota}</footer>
     </blockquote>
     <div class="cita-fotos">
       <figure><Imagen src={conLienzo.src} alt={conLienzo.alt} sizes="(min-width: 60rem) 20vw, 34vw" maximo={960} /></figure>
@@ -93,10 +100,10 @@ const jsonld = [{ '@type': 'ProfilePage', '@id': `${url}#perfil`, url, name: 'So
       <figure><Imagen src={estudio} alt="Lienzos apoyados en una balda y contra la pared, con montañas nevadas, mares y una orilla con veleros" sizes="(min-width: 60rem) 20vw, 34vw" maximo={960} /></figure>
     </div>
     <div class="prosa">
-      <h2>Talleres</h2>
-      <p>En mayo de 2025 di mi primer taller de pintura, y pintar con amigas me pareció el mejor plan. Ahora los llevo a casa de quien me lo pide, en Madrid, para cumpleaños, celebraciones y tardes con amigos. Mira los <a href="/talleres/">talleres a domicilio</a>.</p>
-      <h2>Dónde encontrarme</h2>
-      <p>En <a href={SITE.instagram} rel="noopener">Instagram, @c.delri</a>, enseño cómo voy pintando cada cuadro. Para los encargos es mejor que me escribas por WhatsApp.</p>
+      <h2>{t.talleres.titulo}</h2>
+      {talleres.map((p) => <p>{p.map((x) => (x.href ? <a href={x.href} rel={x.externo ? 'noopener' : undefined}>{x.texto}</a> : x.texto))}</p>)}
+      <h2>{t.dondeEncontrarme.titulo}</h2>
+      {dondeEncontrarme.map((p) => <p>{p.map((x) => (x.href ? <a href={x.href} rel={x.externo ? 'noopener' : undefined}>{x.texto}</a> : x.texto))}</p>)}
     </div>
   </section>
 

@@ -12,6 +12,7 @@ Es un sitio estático hecho con [Astro](https://astro.build). Cada obra es un ar
 | Aprobar una ficha | En `src/content/obras/<obra>.json`, cambiar `"aprobada": false` por `"aprobada": true` |
 | Marcar una obra como disponible | En su archivo: `"estado": "disponible"` y `"precio": 450` |
 | Cambiar un título, una medida o la historia | Editar su archivo en `src/content/obras/` |
+| Que Carmen cambie sus textos ella misma | Desde el panel, en app.pagescms.org (ver «El panel de textos de Carmen») |
 | Ver qué falta por confirmar | Abrir `PENDIENTE.md` (se regenera con `npm run pendientes`) |
 | Añadir una obra | Copiar un archivo de `src/content/obras/`, cambiar los datos y poner las fotos en `src/assets/obras/` |
 | Escribir una nota del diario | Seguir `src/content/diario/_LEEME.md` |
@@ -61,6 +62,7 @@ En local, `npm run dev` enseña la vista previa. Para ver la versión publicada:
 
 ```
 src/content/obras/        Una ficha por obra (datos)
+src/content/textos/       Los textos de la portada y de Sobre Carmen que Carmen cambia desde el panel
 src/content/colecciones.ts  Textos de las siete colecciones
 src/content/bodas.ts      Invitaciones, meseros y recordatorios: el texto de cada página
 src/content/guia.ts       Los servicios en una línea, para llms.txt, llms-full.txt y los datos estructurados
@@ -87,7 +89,8 @@ public/                   Iconos del logo, manifiesto, imagen para compartir, v�
 marca/                    El logo en vectorial y en 720 px para perfiles (ver LEEME.md)
 scripts/                  Las órdenes de mantenimiento (pendientes, subasta, pared, estilo, huellas, indexnow) y espacios.mjs, que al construir une las medidas con espacios duros
 vercel.json               Cabeceras, redirecciones de direcciones probadas de memoria y el alias /sitemap.xml
-.github/workflows/        El aviso automático a Bing al terminar cada publicación
+.pages.yml                Qué textos se pueden cambiar desde el panel de Carmen y cómo se ven en él
+.github/workflows/        El aviso automático a Bing al terminar cada publicación y las huellas de lo que cambia el panel
 ```
 
 ## Una ficha, campo a campo
@@ -141,6 +144,29 @@ Cuando Carmen tenga los archivos del móvil o fotos nuevas, se sustituyen con el
 ## El logo
 
 Es la C y el punto de la firma de Carmen, sacados de su firma en “Orilla viva”. En Google y en la pestaña del navegador va en azul sin fondo, y en el móvil y en los perfiles, en crema sobre azul. En la web sale junto al nombre en la cabecera y encima del nombre en el pie (`src/components/Firma.astro`). Las versiones, los colores y qué hacer si se cambia están en `marca/LEEME.md`.
+
+## El panel de textos de Carmen
+
+Carmen cambia algunos textos ella misma, sin tocar el código, con [Pages CMS](https://pagescms.org), un panel gratuito que edita los archivos de este repositorio. Entra en app.pagescms.org con el email al que la invita Pelayo y funciona también en el móvil. Lo que se puede cambiar está en `.pages.yml`.
+
+- **Portada.** La frase junto a su foto y la presentación de debajo (`src/content/textos/portada.json`).
+- **Sobre Carmen.** La primera frase, los títulos y textos de cada apartado y la cita (`src/content/textos/sobre-carmen.json`).
+- **Cuadros.** De cada ficha, el título, si es provisional, la historia, el estado y el precio. Nada más, ni fotos, ni medidas, ni colecciones.
+- **Diario.** El título, la descripción, el resumen y el texto de las notas que ya hay. Las notas nuevas y las fotos siguen pasando por aquí.
+
+Cómo funciona.
+
+- Al guardar, el panel hace un commit en `main` y Vercel publica en un minuto. Si la web no se pudiera construir, Vercel sigue enseñando la versión anterior.
+- `.github/workflows/huellas.yml` apunta después qué páginas han cambiado (lo mismo que `npm run huellas`) y sube `src/data/huellas.json`. Esa construcción no procesa las fotos (`HUELLAS_SIN_FOTOS=1`) y tarda segundos. El aviso a Bing no se repite por ese commit.
+- En los textos del panel cada línea es un párrafo, y un enlace se escribe `[lo que se lee](/ruta/)`. Las direcciones que no empiezan por `/`, `https://`, `http://`, `mailto:` o `#` se quedan como texto. Lo hace `src/lib/texto.ts`, sin pasar HTML a la página.
+- Si falta un texto de `src/content/textos/`, la web no se construye y el error dice cuál (`src/lib/textos.ts`). El panel no deja guardar campos vacíos.
+
+Cuidado al tocarlo.
+
+- `settings.content.merge: true` es imprescindible. Sin él, al guardar una ficha desde el panel se borrarían las fotos, las medidas y todo lo que no está en sus campos.
+- No se añaden al panel campos que sean listas, como `imagenes` o `colecciones`, con solo una parte de sus datos. Una lista se guarda entera tal como sale del formulario.
+- Los textos de `src/content/textos/` y lo que Carmen escribe en el panel son suyos. No se reescriben sin preguntarle, aunque `npm run estilo` avise de un dos puntos.
+- Para que Carmen pueda cambiar otro texto, se pasa a un archivo de `src/content/textos/`, se pinta con `parrafos()`, se añade a la comprobación de `src/lib/textos.ts` y se describe en `.pages.yml`.
 
 ## El estilo
 

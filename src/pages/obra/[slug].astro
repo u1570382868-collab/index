@@ -8,6 +8,7 @@ import ObraTarjeta from '../../components/ObraTarjeta.astro';
 import {
   COLECCIONES, CONJUNTOS, HUECO, anchoTotal, botonDe, esConjunto, esGrande, imagenTarjeta, obras, paraMenores, tecnicaYMedidas, textoEstado, textoFormato, textoMedidas, textoTecnica, vecinas, type Obra,
 } from '../../lib/obras';
+import { parrafos } from '../../lib/texto';
 import { MENSAJES, enLetras, enviar, fechaLarga, wa } from '../../lib/site';
 import { paraCompartir } from '../../lib/compartir';
 import { notasDe } from '../../lib/diario';
@@ -142,7 +143,8 @@ const pared = enPared(obra.slug) ? `/encargos/en-tu-pared/?obra=${obra.slug}` : 
         {obra.historia && (
           <div class="historia">
             <h2 class="rotulo">Sobre este cuadro</h2>
-            {obra.historia.split('\n').map((p) => <p>{p}</p>)}
+            {/* La historia la puede cambiar Carmen desde el panel de textos. Cada línea es un párrafo y admite enlaces [texto](/ruta/). */}
+            {parrafos(obra.historia).map((p) => <p>{p.map((x) => (x.href ? <a href={x.href} rel={x.externo ? 'noopener' : undefined}>{x.texto}</a> : x.texto))}</p>)}
           </div>
         )}
         <div>

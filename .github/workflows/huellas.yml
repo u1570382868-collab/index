@@ -1,0 +1,65 @@
+# Cuando Carmen cambia un texto desde el panel (Pages CMS, ver .pages.yml), apunta en src/data/huellas.json
+# qué páginas han cambiado. Es lo mismo que «npm run build && npm run huellas», pero hecho aquí, para que
+# el sitemap guarde el día real de cada cambio y el aviso a Bing (indexnow.yml) no repita páginas.
+#
+# Construye la web sin procesar las fotos (HUELLAS_SIN_FOTOS=1), porque las huellas solo miran el texto, y
+# esa construcción no se publica. Si no ha cambiado nada, no hace nada. Si ha cambiado, sube solo
+# huellas.json. Vercel vuelve a publicar con él, para que la fecha de cambio de los datos para buscadores
+# y de las guías en texto quede al día, y indexnow.yml no avisa otra vez a Bing por ese commit.
+# Para quitarlo basta con borrar este archivo.
+name: Apuntar las páginas que cambia el panel
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/content/textos/**'
+      - 'src/content/obras/**'
+      - 'src/content/diario/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Si Carmen guarda varias veces seguidas, solo cuenta la última.
+concurrency:
+  group: huellas
+  cancel-in-progress: true
+
+jobs:
+  apuntar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Solo git y la acción oficial de GitHub para Node, la misma versión que usa Vercel.
+      - name: Bajar main
+        env:
+          REPO: ${{ github.repository }}
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${REPO}.git"
+          git fetch -q --depth 1 origin main
+          git checkout -q -B main FETCH_HEAD
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Instalar
+        run: npm ci --no-audit --no-fund
+      - name: Construir sin fotos
+        env:
+          VISTA_PREVIA: '0'
+          HUELLAS_SIN_FOTOS: '1'
+        run: npx astro build --outDir "$RUNNER_TEMP/web"
+      - name: Apuntar las huellas
+        run: node scripts/huellas.mjs "$RUNNER_TEMP/web"
+      - name: Subir huellas.json si ha cambiado
+        run: |
+          if git diff --quiet -- src/data/huellas.json; then
+            echo "Ninguna página ha cambiado de texto, no hay nada que apuntar."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Huellas de las páginas cambiadas desde el panel de textos" -- src/data/huellas.json
+          # Si main ha cambiado mientras tanto, se apuntará en la siguiente vuelta o con «npm run huellas».
+          git push -q origin HEAD:main || echo "main ha cambiado mientras tanto, no subo nada."
