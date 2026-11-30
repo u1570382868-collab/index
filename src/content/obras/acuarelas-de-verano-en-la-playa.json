@@ -7,14 +7,9 @@
   "soporte": "papel",
   "tecnica": "Acuarela en cuaderno",
   "formato": "serie",
-  "medidas": null,
   "paneles": 1,
-  "medidasTexto": null,
   "estado": "obra-de-estudio",
-  "precio": null,
-  "ocasion": null,
-  "lugar": null,
-  "historia": "Acuarelas de este verano en la playa, con un atardecer en el mar y pruebas de colores con cangrejos.",
+  "historia": "Acuarelas de este verano en la playa, con un atardecer en el mar y pruebas de colores con cangrejos. Prueba del panel.",
   "colecciones": [
     "acuarelas"
   ],
@@ -22,19 +17,15 @@
     {
       "archivo": "acuarelas-de-verano-en-la-playa-01.jpg",
       "tipo": "obra",
-      "alt": "Página de cuaderno llena de cangrejos en acuarela, cada uno de un color",
-      "pie": null
+      "alt": "Página de cuaderno llena de cangrejos en acuarela, cada uno de un color"
     },
     {
       "archivo": "acuarelas-de-verano-en-la-playa-02.jpg",
       "tipo": "obra",
-      "alt": "Página de cuaderno con un atardecer en la playa y unas figuras en la orilla",
-      "pie": null
+      "alt": "Página de cuaderno con un atardecer en la playa y unas figuras en la orilla"
     }
   ],
   "tarjeta": 0,
-  "portada": null,
   "instagram": "DAkzTBmi_33",
-  "aprobada": true,
-  "pendiente": []
+  "aprobada": true
 }
