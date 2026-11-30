@@ -164,6 +164,7 @@ Cómo funciona.
 Cuidado al tocarlo.
 
 - `settings.content.merge: true` es imprescindible. Sin él, al guardar una ficha desde el panel se borrarían las fotos, las medidas y todo lo que no está en sus campos.
+- `.pages.yml` tiene que valer en la versión 2.1 de Pages CMS, la que corre hoy en app.pagescms.org, y en la 3. Por eso las operaciones se apagan con `{ create: false, rename: false, delete: false }` y no con `operations: false`, y la colección de cuadros lleva `filename: '{primary}.json'`, sin el que la versión 2 solo lista archivos `.md`.
 - No se añaden al panel campos que sean listas, como `imagenes` o `colecciones`, con solo una parte de sus datos. Una lista se guarda entera tal como sale del formulario.
 - Los textos de `src/content/textos/` y lo que Carmen escribe en el panel son suyos. No se reescriben sin preguntarle, aunque `npm run estilo` avise de un dos puntos.
 - Para que Carmen pueda cambiar otro texto, se pasa a un archivo de `src/content/textos/`, se pinta con `parrafos()`, se añade a la comprobación de `src/lib/textos.ts` y se describe en `.pages.yml`.
