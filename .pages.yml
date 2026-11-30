@@ -3,6 +3,9 @@
 # Cada vez que guarda se hace un commit en main y Vercel publica la web en un minuto. Si algo fallara
 # al construirla, Vercel sigue enseñando la versión anterior. Lo que no está aquí no se puede cambiar desde el panel.
 #
+# Está escrito para que valga en la versión 2.1 de Pages CMS, la que corre en app.pagescms.org en noviembre de 2026,
+# y en la 3. Por eso las operaciones van como objeto y no como «operations: false», que solo entiende la 3.
+#
 # OJO al tocar este archivo. Sin «merge: true», al guardar una ficha se borrarían los datos que no están
 # en «fields» (fotos, medidas, colecciones…). Y no hay que añadir aquí campos que son listas (imagenes,
 # colecciones) con solo una parte de sus datos, porque una lista se guarda entera tal como sale del formulario.
@@ -22,7 +25,7 @@ content:
     type: file
     path: src/content/textos/portada.json
     format: json
-    operations: false
+    operations: { create: false, delete: false }
     fields:
       - name: frase
         label: Frase
@@ -40,7 +43,7 @@ content:
     type: file
     path: src/content/textos/sobre-carmen.json
     format: json
-    operations: false
+    operations: { create: false, delete: false }
     fields:
       - name: entradilla
         label: Primera frase
@@ -103,8 +106,10 @@ content:
     type: collection
     path: src/content/obras
     format: json
+    # La versión 2 de Pages CMS solo lista los archivos con la extensión de «filename» (por defecto .md).
+    filename: '{primary}.json'
     subfolders: false
-    operations: false
+    operations: { create: false, rename: false, delete: false }
     view:
       primary: titulo
       fields: [titulo, estado]
@@ -147,9 +152,10 @@ content:
     label: Diario
     type: collection
     path: src/content/diario
+    filename: '{primary}.md'
     exclude: [_LEEME.md]
     subfolders: false
-    operations: false
+    operations: { create: false, rename: false, delete: false }
     view:
       primary: titulo
       fields: [titulo]
