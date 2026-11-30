@@ -12,6 +12,8 @@ import { notas } from '../lib/diario';
 import { dePortada, fotoDe, lienzos } from '../lib/obras';
 import { MENSAJES, wa } from '../lib/site';
 import { PRECIO_DESDE, TALLER } from '../content/talleres';
+import { portada } from '../lib/textos';
+import { parrafos } from '../lib/texto';
 import poster from '../assets/carmen/video-poster.jpg';
 import conPaleta from '../assets/carmen/carmen-paleta-selfi.jpg';
 
@@ -93,10 +95,11 @@ const puertas = [
     <div class="carmen-foto"><Imagen src={conCarmen.src} alt={conCarmen.alt} sizes="100vw" maximo={1440} /></div>
     <div class="contenedor carmen-texto">
       <h2 id="t-carmen" class="oculto-visual">Quién pinta</h2>
+      {/* La frase y la presentación las cambia Carmen desde el panel de textos (src/content/textos/portada.json). */}
       <blockquote>
-        <p>A veces cuesta entregar los cuadros, les cojo cariño.</p>
+        <p>{portada.frase}</p>
       </blockquote>
-      <p>Soy Carmen del Río, pinto por encargo desde 2022 y firmo mis cuadros como C.delri. Estudié Arquitectura, y de ahí vienen el cuaderno de viajes y las acuarelas de iglesias y fachadas.</p>
+      {parrafos(portada.presentacion).map((p) => <p>{p.map((t) => (t.href ? <a href={t.href} rel={t.externo ? 'noopener' : undefined}>{t.texto}</a> : t.texto))}</p>)}
       <p><a class="boton" href="/sobre-carmen/">Sobre Carmen</a></p>
       <Pendiente titulo="Por confirmar">
         <p>La frase de arriba la escribiste en Instagram en mayo de 2026. Dime si prefieres otra, y confirma que puedo decir que estudiaste Arquitectura.</p>

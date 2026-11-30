@@ -7,6 +7,7 @@ import { GRUPO, OCASIONES, PRECIO_DESDE, TALLER } from '../content/talleres';
 import { fechaNota, notas } from '../lib/diario';
 import { fraseUltimoCambio } from '../lib/fechas';
 import { medidasCortas, obras, textoEstado, textoTecnica } from '../lib/obras';
+import { sinEnlaces } from '../lib/texto';
 import { SITE, enumera } from '../lib/site';
 import { cierreEfectivo, dia, vivas } from '../lib/subastas';
 
@@ -100,7 +101,7 @@ export const GET: APIRoute = ({ site }) => {
     ...obras.map((o) => {
       const medidas = medidasCortas(o);
       const datos = [o.referencia, textoTecnica(o), medidas && medidas.charAt(0).toUpperCase() + medidas.slice(1), o.anio, o.lugar, o.ocasion, textoEstado(o)].filter(Boolean).join('. ');
-      return `- [${o.titulo}](${u(`/obra/${o.slug}/`)}). ${datos}.${o.historia ? ` ${punto(o.historia.replace(/\s*\n+\s*/g, ' '))}` : ''}`;
+      return `- [${o.titulo}](${u(`/obra/${o.slug}/`)}). ${datos}.${o.historia ? ` ${punto(sinEnlaces(o.historia).replace(/\s*\n+\s*/g, ' '))}` : ''}`;
     }),
     '',
   ];

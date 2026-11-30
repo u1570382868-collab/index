@@ -24,13 +24,17 @@ export default defineConfig({
   image: {
     // Calidad por formato. AVIF a 64 pesa un 20 % menos que WebP a 82 con una fidelidad parecida.
     // El original, sin tocar, sigue disponible al ampliar cada foto de una ficha.
-    service: {
-      entrypoint: 'astro/assets/services/sharp',
-      config: {
-        avif: { quality: 64, effort: 2 },
-        webp: { quality: 82 },
-        jpeg: { quality: 82, mozjpeg: true },
+    // HUELLAS_SIN_FOTOS=1 lo usa .github/workflows/huellas.yml: las huellas solo miran el texto, así que allí
+    // las fotos no se procesan y la web se construye en segundos. Esa construcción no se publica nunca.
+    service: process.env.HUELLAS_SIN_FOTOS === '1'
+      ? { entrypoint: 'astro/assets/services/noop' }
+      : {
+        entrypoint: 'astro/assets/services/sharp',
+        config: {
+          avif: { quality: 64, effort: 2 },
+          webp: { quality: 82 },
+          jpeg: { quality: 82, mozjpeg: true },
+        },
       },
-    },
   },
 });

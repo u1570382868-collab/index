@@ -1,0 +1,178 @@
+# Panel de textos de Carmen, con Pages CMS (https://app.pagescms.org).
+# Carmen entra con el email al que la invita Pelayo y cambia estos textos sin tocar el código.
+# Cada vez que guarda se hace un commit en main y Vercel publica la web en un minuto. Si algo fallara
+# al construirla, Vercel sigue enseñando la versión anterior. Lo que no está aquí no se puede cambiar desde el panel.
+#
+# OJO al tocar este archivo. Sin «merge: true», al guardar una ficha se borrarían los datos que no están
+# en «fields» (fotos, medidas, colecciones…). Y no hay que añadir aquí campos que son listas (imagenes,
+# colecciones) con solo una parte de sus datos, porque una lista se guarda entera tal como sale del formulario.
+
+settings:
+  content:
+    merge: true
+  # Carmen no ve el editor de esta configuración. Se cambia aquí, en el repositorio.
+  config: false
+  commit:
+    templates:
+      update: 'Panel de textos: {path}'
+
+content:
+  - name: portada
+    label: Portada
+    type: file
+    path: src/content/textos/portada.json
+    format: json
+    operations: false
+    fields:
+      - name: frase
+        label: Frase
+        type: string
+        required: true
+        description: La frase grande que va junto a tu foto en blanco y negro. Mejor corta, de una o dos líneas.
+      - name: presentacion
+        label: Presentación
+        type: text
+        required: true
+        description: El texto que va debajo de la frase. Cada línea es un párrafo. Para poner un enlace escribe [lo que se lee](/ruta/).
+
+  - name: sobre-carmen
+    label: Sobre Carmen
+    type: file
+    path: src/content/textos/sobre-carmen.json
+    format: json
+    operations: false
+    fields:
+      - name: entradilla
+        label: Primera frase
+        type: string
+        required: true
+        description: La frase grande del principio, junto a tu foto.
+      - name: comienzos
+        label: Primer apartado
+        type: object
+        required: true
+        fields:
+          - { name: titulo, label: Título, type: string, required: true }
+          - { name: texto, label: Texto, type: text, required: true, description: 'Cada línea es un párrafo. Para poner un enlace escribe [lo que se lee](/ruta/). Debajo la web añade sola cuántos encargos hay en ella.' }
+      - name: loQuePinto
+        label: Segundo apartado
+        type: object
+        required: true
+        fields:
+          - { name: titulo, label: Título, type: string, required: true }
+          - { name: texto, label: Texto, type: text, required: true, description: 'Cada línea es un párrafo.' }
+      - name: arquitecta
+        label: Tercer apartado
+        type: object
+        required: true
+        fields:
+          - { name: titulo, label: Título, type: string, required: true }
+          - { name: texto, label: Texto, type: text, required: true, description: 'Cada línea es un párrafo. Debajo va siempre el enlace a tu trabajo como arquitecta.' }
+      - name: comoPinto
+        label: Cómo pinto (la hoja con filete)
+        type: object
+        required: true
+        fields:
+          - { name: titulo, label: Título, type: string, required: true }
+          - { name: antesDeLaFirma, label: Texto antes de la foto de la firma, type: text, required: true, description: 'Cada línea es un párrafo.' }
+          - { name: despuesDeLaFirma, label: Texto después de la foto de la firma, type: text, required: true, description: 'Cada línea es un párrafo.' }
+      - name: cita
+        label: Cita
+        type: object
+        required: true
+        fields:
+          - { name: frase, label: Frase, type: string, required: true }
+          - { name: nota, label: Dónde y cuándo la escribiste, type: string, required: true }
+      - name: talleres
+        label: Talleres
+        type: object
+        required: true
+        fields:
+          - { name: titulo, label: Título, type: string, required: true }
+          - { name: texto, label: Texto, type: text, required: true, description: 'Cada línea es un párrafo. Para poner un enlace escribe [lo que se lee](/ruta/).' }
+      - name: dondeEncontrarme
+        label: Dónde encontrarme
+        type: object
+        required: true
+        fields:
+          - { name: titulo, label: Título, type: string, required: true }
+          - { name: texto, label: Texto, type: text, required: true, description: 'Cada línea es un párrafo. Para poner un enlace escribe [lo que se lee](https://…).' }
+
+  - name: cuadros
+    label: Cuadros
+    type: collection
+    path: src/content/obras
+    format: json
+    subfolders: false
+    operations: false
+    view:
+      primary: titulo
+      fields: [titulo, estado]
+      search: [titulo, historia]
+      sort: [titulo]
+    fields:
+      - name: titulo
+        label: Título
+        type: string
+        required: true
+        description: Cambiarlo no cambia la dirección de la página.
+      - name: provisional
+        label: El título es provisional
+        type: boolean
+        description: Quítalo cuando el título sea el definitivo.
+      - name: historia
+        label: Sobre este cuadro
+        type: text
+        description: Lo que cuentas del cuadro en su ficha. Cada línea es un párrafo. Para poner un enlace escribe [lo que se lee](/ruta/). Sin nombres de niños ni de clientes.
+      - name: estado
+        label: Estado
+        type: select
+        required: true
+        options:
+          values:
+            - { value: disponible, label: 'Disponible, a la venta' }
+            - { value: reservada, label: Reservada }
+            - { value: vendida, label: 'Vendida, sale como en colección particular' }
+            - { value: encargo-entregado, label: Encargo entregado }
+            - { value: obra-de-estudio, label: 'Obra de estudio, no está en venta' }
+            - { value: por-confirmar, label: 'Sin decidir, no se enseña nada' }
+      - name: precio
+        label: Precio
+        type: number
+        options:
+          min: 0
+        description: En euros, IVA incluido. Solo se enseña si el cuadro está disponible. Déjalo vacío si prefieres no poner precio.
+
+  - name: diario
+    label: Diario
+    type: collection
+    path: src/content/diario
+    exclude: [_LEEME.md]
+    subfolders: false
+    operations: false
+    view:
+      primary: titulo
+      fields: [titulo]
+      search: [titulo, resumen]
+    fields:
+      - name: titulo
+        label: Título
+        type: string
+        required: true
+      - name: descripcion
+        label: Descripción para Google
+        type: text
+        required: true
+        description: Sale en Google debajo del título. Unas 150 letras.
+      - name: resumen
+        label: Resumen
+        type: text
+        required: true
+        description: Sale en la lista del diario y en la portada.
+      - name: body
+        label: Nota
+        type: rich-text
+        required: true
+        options:
+          media: false
+        description: Los apartados van con Título 2. Las fotos de la nota se cambian aparte, pídeselo a Pelayo.
